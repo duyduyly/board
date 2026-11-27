@@ -1,0 +1,3067 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Lộ trình học Kiến trúc phần mềm",
+    "description": "Dự án mẫu đầy đủ về Timeline: nhóm, board con, Mind Map và nhóm lồng nhau."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "ta-root",
+      "title": "Lộ trình học Kiến trúc phần mềm",
+      "summary": "Tám tuần đi từ nền tảng, thực hành đến dự án cuối.",
+      "type": "note",
+      "tags": [
+        "lộ-trình"
+      ],
+      "position": {
+        "x": 0,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Lộ trình học Kiến trúc phần mềm\nMục tiêu\nĐọc và vẽ được kiến trúc một hệ thống thật, rồi viết tài liệu cho nó.\nBa giai đoạn\nNền tảng: HTTP, đọc mã nguồn, vẽ sơ đồ\nThực hành: API, dữ liệu, review\nDự án cuối: tài liệu, demo",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Lộ trình học Kiến trúc phần mềm"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Mục tiêu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Đọc và vẽ được kiến trúc một hệ thống thật, rồi viết tài liệu cho nó."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ba giai đoạn"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Nền tảng: HTTP, đọc mã nguồn, vẽ sơ đồ"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thực hành: API, dữ liệu, review"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dự án cuối: tài liệu, demo"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-07",
+          "end": "2027-01-29"
+        }
+      }
+    },
+    {
+      "id": "ta-phase-1",
+      "title": "Giai đoạn 1 · Nền tảng",
+      "summary": "Hiểu cách các hệ thống nói chuyện với nhau.",
+      "type": "note",
+      "tags": [
+        "giai-đoạn"
+      ],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Giai đoạn 1 · Nền tảng\nNội dung\nBa việc nhỏ làm nền cho mọi bài sau: giao thức, mã nguồn và sơ đồ.\nGiai đoạn đã hoàn thành đúng hạn.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Giai đoạn 1 · Nền tảng"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Ba việc nhỏ làm nền cho mọi bài sau: giao thức, mã nguồn và sơ đồ."
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-success"
+              },
+              "children": [
+                "Giai đoạn đã hoàn thành đúng hạn."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-07",
+          "end": "2026-12-18"
+        }
+      }
+    },
+    {
+      "id": "ta-phase-2",
+      "title": "Giai đoạn 2 · Thực hành",
+      "summary": "Thiết kế API, dữ liệu và buổi review chéo.",
+      "type": "note",
+      "tags": [
+        "giai-đoạn"
+      ],
+      "position": {
+        "x": 380,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Giai đoạn 2 · Thực hành\nNội dung\nÁp dụng kiến thức vào một dịch vụ nhỏ và nhờ bạn học review.\nViệc \"Thiết kế dữ liệu\" đang bị chặn, xem bình luận của note đó.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Giai đoạn 2 · Thực hành"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Áp dụng kiến thức vào một dịch vụ nhỏ và nhờ bạn học review."
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-info"
+              },
+              "children": [
+                "Việc \"Thiết kế dữ liệu\" đang bị chặn, xem bình luận của note đó."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-21",
+          "end": "2027-01-08"
+        }
+      }
+    },
+    {
+      "id": "ta-phase-3",
+      "title": "Giai đoạn 3 · Dự án cuối",
+      "summary": "Viết tài liệu, cân nhắc bản di động và demo.",
+      "type": "note",
+      "tags": [
+        "giai-đoạn"
+      ],
+      "position": {
+        "x": 380,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Giai đoạn 3 · Dự án cuối\nNội dung\nGói kiến thức thành bộ tài liệu và trình bày kết quả.\nBộ tài liệu kiến trúc\nBản di động (đã hủy)\nBuổi demo ngày 29/01",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Giai đoạn 3 · Dự án cuối"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Gói kiến thức thành bộ tài liệu và trình bày kết quả."
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bộ tài liệu kiến trúc"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bản di động (đã hủy)"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Buổi demo ngày 29/01"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "new"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-11",
+          "end": "2027-01-29"
+        }
+      }
+    },
+    {
+      "id": "ta-p1-http",
+      "title": "Nắm vững HTTP",
+      "summary": "Phương thức, mã trạng thái và header.",
+      "type": "note",
+      "tags": [
+        "http"
+      ],
+      "position": {
+        "x": 760,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Nắm vững HTTP\nCần nhớ\nMãÝ nghĩa\n\n200Thành công\n404Không tìm thấy\n429Quá nhiều yêu cầu",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Nắm vững HTTP"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cần nhớ"
+              ]
+            },
+            {
+              "tag": "table",
+              "attributes": {
+                "class": "table table-bordered table-sm"
+              },
+              "children": [
+                {
+                  "tag": "thead",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Mã"
+                          ]
+                        },
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Ý nghĩa"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "200"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Thành công"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "404"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Không tìm thấy"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "429"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Quá nhiều yêu cầu"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-07"
+        }
+      }
+    },
+    {
+      "id": "ta-p1-codebase",
+      "title": "Đọc một codebase thật",
+      "summary": "Tìm điểm vào, các module chính và luồng dữ liệu.",
+      "type": "note",
+      "tags": [
+        "mã-nguồn"
+      ],
+      "position": {
+        "x": 1140,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Đọc một codebase thật\nCách đọc\nMở tệp khởi động\nLần theo một yêu cầu từ đầu đến cuối\nGhi lại tên module vào sơ đồ",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Đọc một codebase thật"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách đọc"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở tệp khởi động"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Lần theo một yêu cầu từ đầu đến cuối"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ghi lại tên module vào sơ đồ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-08",
+          "end": "2026-12-14"
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "ta-p1-codebase-c0",
+              "createdAt": "2026-11-20T09:00:00.000Z",
+              "text": "Chọn dự án nhỏ thì dễ theo dõi hơn: mất hai buổi thay vì cả tuần."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-p1-diagram",
+      "title": "Vẽ sơ đồ ngữ cảnh",
+      "summary": "Một trang cho thấy hệ thống và những gì xung quanh.",
+      "type": "note",
+      "tags": [
+        "sơ-đồ"
+      ],
+      "position": {
+        "x": 1520,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Vẽ sơ đồ ngữ cảnh\nGồm\nNgười dùng và vai trò\nHệ thống đang xét\nDịch vụ bên ngoài\n\nSơ đồ này là tài liệu tham khảo cho bộ tài liệu ở giai đoạn 3.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Vẽ sơ đồ ngữ cảnh"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gồm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Người dùng và vai trò"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hệ thống đang xét"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dịch vụ bên ngoài"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Sơ đồ này là tài liệu tham khảo cho bộ tài liệu ở giai đoạn 3."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-18"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api",
+      "title": "Thiết kế API",
+      "summary": "Board con có Mind Map riêng cho các quyết định API.",
+      "type": "note",
+      "tags": [
+        "api",
+        "board-con"
+      ],
+      "position": {
+        "x": 760,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thiết kế API\nBên trong\nMở board của note này để xem Mind Map về URL, trạng thái, phân trang và phiên bản.\nBoard con chỉ hiện khi bạn mở nó từ Timeline hoặc Xem tất cả.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thiết kế API"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Bên trong"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở board của note này để xem Mind Map về URL, trạng thái, phân trang và phiên bản."
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-info"
+              },
+              "children": [
+                "Board con chỉ hiện khi bạn mở nó từ Timeline hoặc Xem tất cả."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-21",
+          "end": "2027-01-01"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-data",
+      "title": "Thiết kế dữ liệu",
+      "summary": "Bảng, khóa và chỉ mục cho dịch vụ mẫu.",
+      "type": "note",
+      "tags": [
+        "dữ-liệu"
+      ],
+      "position": {
+        "x": 1140,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thiết kế dữ liệu\nThực thể\nBảngKhóa chính\n\nusersid\nordersid\n\n\nĐang bị chặn bởi dữ liệu mẫu.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thiết kế dữ liệu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thực thể"
+              ]
+            },
+            {
+              "tag": "table",
+              "attributes": {
+                "class": "table table-bordered table-sm"
+              },
+              "children": [
+                {
+                  "tag": "thead",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Bảng"
+                          ]
+                        },
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Khóa chính"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "users"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "id"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "orders"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "id"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-warning"
+              },
+              "children": [
+                "Đang bị chặn bởi dữ liệu mẫu."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "blocked"
+        },
+        "card-atlas:schedule": {
+          "start": "2026-12-24",
+          "end": "2027-01-05"
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "ta-p2-data-c0",
+              "createdAt": "2026-11-20T09:00:00.000Z",
+              "text": "Đang chờ dữ liệu mẫu từ nhóm bên cạnh, dự kiến có đầu tuần sau."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-p2-review",
+      "title": "Review chéo kiến trúc",
+      "summary": "Đổi bài với bạn học và nhận góp ý có cấu trúc.",
+      "type": "note",
+      "tags": [
+        "review"
+      ],
+      "position": {
+        "x": 1520,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Review chéo kiến trúc\nHai lượt\nMỗi lượt là một note con có ngày riêng, Timeline gom chúng thành một nhóm lồng nhau.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Review chéo kiến trúc"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Hai lượt"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mỗi lượt là một note con có ngày riêng, Timeline gom chúng thành một nhóm lồng nhau."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-04",
+          "end": "2027-01-08"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-review-a",
+      "title": "Lượt review A",
+      "summary": "Góp ý về ranh giới module.",
+      "type": "note",
+      "tags": [
+        "review"
+      ],
+      "position": {
+        "x": 1900,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Lượt review A\nCâu hỏi\nRanh giới module đã rõ chưa?\nPhụ thuộc nào có thể bỏ?",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Lượt review A"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Câu hỏi"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ranh giới module đã rõ chưa?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Phụ thuộc nào có thể bỏ?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-04",
+          "end": "2027-01-05"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-review-b",
+      "title": "Lượt review B",
+      "summary": "Góp ý về dữ liệu và API.",
+      "type": "note",
+      "tags": [
+        "review"
+      ],
+      "position": {
+        "x": 2280,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Lượt review B\nCâu hỏi\nAPI có nhất quán không?\nChỉ mục đã đủ cho truy vấn chính?",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Lượt review B"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Câu hỏi"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "API có nhất quán không?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chỉ mục đã đủ cho truy vấn chính?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "new"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-06",
+          "end": "2027-01-08"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs",
+      "title": "Bộ tài liệu kiến trúc",
+      "summary": "Board con có các nhóm lồng nhau và mũi tên vào nhóm.",
+      "type": "note",
+      "tags": [
+        "tài-liệu",
+        "board-con"
+      ],
+      "position": {
+        "x": 760,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Bộ tài liệu kiến trúc\nBên trong\nBoard gồm sơ đồ ngữ cảnh, sơ đồ container, ADR, runbook và checklist.\nMở board để xem nhóm \"Bộ tài liệu\" và nhóm con \"Sơ đồ\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Bộ tài liệu kiến trúc"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Bên trong"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Board gồm sơ đồ ngữ cảnh, sơ đồ container, ADR, runbook và checklist."
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-info"
+              },
+              "children": [
+                "Mở board để xem nhóm \"Bộ tài liệu\" và nhóm con \"Sơ đồ\"."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "new"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-11",
+          "end": "2027-01-22"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-mobile",
+      "title": "Bản di động",
+      "summary": "Đã hủy: ngoài phạm vi khóa học.",
+      "type": "note",
+      "tags": [
+        "di-động"
+      ],
+      "position": {
+        "x": 1140,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Bản di động\nLý do hủy\nKhóa học tập trung vào kiến trúc dịch vụ, không phải ứng dụng khách.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Bản di động"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Lý do hủy"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khóa học tập trung vào kiến trúc dịch vụ, không phải ứng dụng khách."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "cancelled"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-15",
+          "end": "2027-01-22"
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "ta-p3-mobile-c0",
+              "createdAt": "2026-11-20T09:00:00.000Z",
+              "text": "Hủy vì thiếu thời gian, để lại làm ý tưởng mở rộng."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-p3-demo",
+      "title": "Buổi demo cuối khóa",
+      "summary": "Trình bày kiến trúc trong 15 phút.",
+      "type": "note",
+      "tags": [
+        "demo"
+      ],
+      "position": {
+        "x": 1520,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Buổi demo cuối khóa\nChuẩn bị\nBa sơ đồ chính\nMột quyết định đáng nhớ\nCâu hỏi cho người nghe",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Buổi demo cuối khóa"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Chuẩn bị"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ba sơ đồ chính"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Một quyết định đáng nhớ"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Câu hỏi cho người nghe"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "new"
+        },
+        "card-atlas:schedule": {
+          "start": "2027-01-29"
+        }
+      }
+    },
+    {
+      "id": "ta-later",
+      "title": "Ý tưởng mở rộng",
+      "summary": "Những việc chưa có ngày, để dành sau.",
+      "type": "note",
+      "tags": [
+        "ý-tưởng"
+      ],
+      "position": {
+        "x": 0,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Ý tưởng mở rộng\nCó thể làm sau\nBản di động\nThêm kiểm thử tải\nViết bài chia sẻ",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Ý tưởng mở rộng"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Có thể làm sau"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bản di động"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thêm kiểm thử tải"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Viết bài chia sẻ"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-guide",
+      "title": "Thử nhanh ví dụ này",
+      "summary": "Năm thao tác để khám phá Timeline, board con và Xem tất cả.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thử nhanh ví dụ này\nNăm thao tác thử\nTrên Timeline, bấm một chip lọc trạng thái (ví dụ \"Bị chặn\" / \"Blocked\") rồi bấm \"Tất cả trạng thái\" / \"All statuses\" để bỏ lọc.\nBấm \"Mở board\" / \"Open board\" ở note \"Thiết kế API\", rồi chọn Mind Map trong board để xem sơ đồ các quyết định.\nBấm \"Quay lại Timeline\" / \"Back to Timeline\" để trở về.\nBấm \"Xem tất cả\" / \"View all\" để thấy mọi board con cạnh nhau.\nBấm tiêu đề Timeline để sửa tên và mô tả, rồi Áp dụng.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thử nhanh ví dụ này"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Năm thao tác thử"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Trên Timeline, bấm một chip lọc trạng thái (ví dụ \"Bị chặn\" / \"Blocked\") rồi bấm \"Tất cả trạng thái\" / \"All statuses\" để bỏ lọc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Mở board\" / \"Open board\" ở note \"Thiết kế API\", rồi chọn Mind Map trong board để xem sơ đồ các quyết định."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Quay lại Timeline\" / \"Back to Timeline\" để trở về."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Xem tất cả\" / \"View all\" để thấy mọi board con cạnh nhau."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm tiêu đề Timeline để sửa tên và mô tả, rồi Áp dụng."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api-root",
+      "title": "Bản đồ API",
+      "summary": "Bốn quyết định cho API của dịch vụ mẫu.",
+      "type": "note",
+      "tags": [
+        "api"
+      ],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Bản đồ API\nQuyết định\nBốn nhánh dưới đây là những lựa chọn cần chốt trước khi viết mã.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Bản đồ API"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Quyết định"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Bốn nhánh dưới đây là những lựa chọn cần chốt trước khi viết mã."
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p2-api"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api-urls",
+      "title": "URL theo tài nguyên",
+      "summary": "Danh từ số nhiều, không động từ.",
+      "type": "note",
+      "tags": [
+        "api"
+      ],
+      "position": {
+        "x": 0,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "URL theo tài nguyên\nVí dụ\n/orders\n/orders/42",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "URL theo tài nguyên"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "/orders"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "/orders/42"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p2-api"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api-status",
+      "title": "Mã trạng thái",
+      "summary": "Dùng đúng mã thay vì luôn trả 200.",
+      "type": "note",
+      "tags": [
+        "api"
+      ],
+      "position": {
+        "x": 380,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Mã trạng thái\nVí dụ\n201 khi tạo mới\n422 khi dữ liệu sai",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Mã trạng thái"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "201 khi tạo mới"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "422 khi dữ liệu sai"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p2-api"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api-paging",
+      "title": "Phân trang",
+      "summary": "Giới hạn kết quả mỗi lần gọi.",
+      "type": "note",
+      "tags": [
+        "api"
+      ],
+      "position": {
+        "x": 760,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Phân trang\nVí dụ\nlimit và cursor\nTrả về nextCursor",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Phân trang"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "limit và cursor"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Trả về nextCursor"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p2-api"
+        }
+      }
+    },
+    {
+      "id": "ta-p2-api-version",
+      "title": "Phiên bản",
+      "summary": "Đổi tương thích phải có phiên bản mới.",
+      "type": "note",
+      "tags": [
+        "api"
+      ],
+      "position": {
+        "x": 1140,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Phiên bản\nVí dụ\nTiền tố /v1\nGiữ bản cũ 6 tháng",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Phiên bản"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tiền tố /v1"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Giữ bản cũ 6 tháng"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p2-api"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs-context",
+      "title": "Sơ đồ ngữ cảnh",
+      "summary": "Hệ thống và các bên liên quan.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Sơ đồ ngữ cảnh\nGồm\nNgười dùng\nHệ thống\nDịch vụ ngoài",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Sơ đồ ngữ cảnh"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gồm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Người dùng"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hệ thống"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dịch vụ ngoài"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p3-docs"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs-container",
+      "title": "Sơ đồ container",
+      "summary": "Các thành phần triển khai được.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Sơ đồ container\nGồm\nAPI\nCơ sở dữ liệu\nHàng đợi",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Sơ đồ container"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gồm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "API"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cơ sở dữ liệu"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hàng đợi"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p3-docs"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs-adr",
+      "title": "ADR",
+      "summary": "Ghi lại từng quyết định kiến trúc.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 0,
+        "y": 380
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "ADR\nMẫu\nMụcNội dung\n\nBối cảnhVì sao cần chọn\nQuyết địnhChọn gì\nHệ quảĐánh đổi",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "ADR"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Mẫu"
+              ]
+            },
+            {
+              "tag": "table",
+              "attributes": {
+                "class": "table table-bordered table-sm"
+              },
+              "children": [
+                {
+                  "tag": "thead",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Mục"
+                          ]
+                        },
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Nội dung"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Bối cảnh"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Vì sao cần chọn"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Quyết định"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Chọn gì"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Hệ quả"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Đánh đổi"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p3-docs"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs-runbook",
+      "title": "Runbook",
+      "summary": "Cách xử lý sự cố thường gặp.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 380,
+        "y": 380
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Runbook\nKhi API chậm\nKiểm tra bảng điều khiển\nXem truy vấn chậm\nTăng bộ nhớ đệm",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Runbook"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi API chậm"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Kiểm tra bảng điều khiển"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Xem truy vấn chậm"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tăng bộ nhớ đệm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p3-docs"
+        }
+      }
+    },
+    {
+      "id": "ta-p3-docs-checklist",
+      "title": "Checklist trước demo",
+      "summary": "Đọc lại trước ngày 29/01.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 900,
+        "y": 200
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Checklist trước demo\nKiểm tra\nSơ đồ khớp mã nguồn\nADR đã có người duyệt\nRunbook chạy thử được\n\nMũi tên của note này trỏ vào nhóm \"Bộ tài liệu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Checklist trước demo"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Kiểm tra"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Sơ đồ khớp mã nguồn"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "ADR đã có người duyệt"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Runbook chạy thử được"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-success"
+              },
+              "children": [
+                "Mũi tên của note này trỏ vào nhóm \"Bộ tài liệu\"."
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ta-p3-docs"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ta-r0",
+      "source": "ta-root",
+      "target": "ta-phase-1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r1",
+      "source": "ta-root",
+      "target": "ta-phase-2",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r2",
+      "source": "ta-root",
+      "target": "ta-phase-3",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r3",
+      "source": "ta-root",
+      "target": "ta-later",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r4",
+      "source": "ta-root",
+      "target": "ta-guide",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r5",
+      "source": "ta-phase-1",
+      "target": "ta-p1-http",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r6",
+      "source": "ta-phase-1",
+      "target": "ta-p1-codebase",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r7",
+      "source": "ta-phase-1",
+      "target": "ta-p1-diagram",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r8",
+      "source": "ta-phase-2",
+      "target": "ta-p2-api",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r9",
+      "source": "ta-phase-2",
+      "target": "ta-p2-data",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r10",
+      "source": "ta-phase-2",
+      "target": "ta-p2-review",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r11",
+      "source": "ta-phase-3",
+      "target": "ta-p3-docs",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r12",
+      "source": "ta-phase-3",
+      "target": "ta-p3-mobile",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r13",
+      "source": "ta-phase-3",
+      "target": "ta-p3-demo",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r14",
+      "source": "ta-p2-review",
+      "target": "ta-p2-review-a",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r15",
+      "source": "ta-p2-review",
+      "target": "ta-p2-review-b",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r16",
+      "source": "ta-p2-api-root",
+      "target": "ta-p2-api-urls",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r17",
+      "source": "ta-p2-api-root",
+      "target": "ta-p2-api-status",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r18",
+      "source": "ta-p2-api-root",
+      "target": "ta-p2-api-paging",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r19",
+      "source": "ta-p2-api-root",
+      "target": "ta-p2-api-version",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ta-r20",
+      "source": "ta-p3-docs-context",
+      "target": "ta-p3-docs-container",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ta-r21",
+      "source": "ta-p1-diagram",
+      "target": "ta-p3-docs",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:timeline": {
+      "version": 1,
+      "title": "Lộ trình học Kiến trúc phần mềm",
+      "description": "Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ nhánh Mind Map, board con có Mind Map và nhóm lồng nhau."
+    },
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "ta-g-docs",
+          "title": "Bộ tài liệu",
+          "description": "Mọi tài liệu cần nộp cuối khóa.",
+          "cardIds": [
+            "ta-p3-docs-adr",
+            "ta-p3-docs-runbook"
+          ],
+          "links": [
+            {
+              "id": "ta-g-docs-link",
+              "source": "ta-p3-docs-checklist"
+            }
+          ]
+        },
+        {
+          "id": "ta-g-diagrams",
+          "title": "Sơ đồ",
+          "description": "Hai sơ đồ nền của bộ tài liệu.",
+          "parentId": "ta-g-docs",
+          "cardIds": [
+            "ta-p3-docs-context",
+            "ta-p3-docs-container"
+          ]
+        }
+      ]
+    },
+    "card-atlas:mind-map": {
+      "rootId": "ta-root",
+      "boardRoots": {
+        "ta-p2-api": "ta-p2-api-root"
+      }
+    },
+    "card-atlas:views": {
+      "mindMap": {
+        "sizes": {
+          "ta-root": {
+            "width": 320,
+            "height": 120
+          },
+          "ta-phase-1": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-phase-2": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-phase-3": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p1-http": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p1-codebase": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p1-diagram": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-api": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-data": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-review": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-review-a": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-review-b": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p3-docs": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p3-mobile": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p3-demo": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-later": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-guide": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-api-root": {
+            "width": 320,
+            "height": 120
+          },
+          "ta-p2-api-urls": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-api-status": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-api-paging": {
+            "width": 260,
+            "height": 100
+          },
+          "ta-p2-api-version": {
+            "width": 260,
+            "height": 100
+          }
+        },
+        "positions": {
+          "ta-root": {
+            "x": 0,
+            "y": 400
+          },
+          "ta-guide": {
+            "x": 199.28388277184126,
+            "y": -221.77605140704543
+          },
+          "ta-later": {
+            "x": 492.49216863520405,
+            "y": -52.49216863520422
+          },
+          "ta-phase-1": {
+            "x": 661.7760514070454,
+            "y": 579.2838827718411
+          },
+          "ta-phase-2": {
+            "x": -297.03134868762476,
+            "y": 976.4349115947402
+          },
+          "ta-phase-3": {
+            "x": -432.4921686352042,
+            "y": -52.49216863520405
+          },
+          "ta-p1-codebase": {
+            "x": 988.8074000946704,
+            "y": 153.0883314476485
+          },
+          "ta-p1-diagram": {
+            "x": 988.8074000946704,
+            "y": 666.9116685523511
+          },
+          "ta-p1-http": {
+            "x": 731.8957315423193,
+            "y": 1111.895731542319
+          },
+          "ta-p2-api": {
+            "x": 286.9116685523517,
+            "y": 1368.8074000946704
+          },
+          "ta-p2-data": {
+            "x": -226.9116685523507,
+            "y": 1368.8074000946704
+          },
+          "ta-p2-review": {
+            "x": -829.6431974581025,
+            "y": 906.3152314594671
+          },
+          "ta-p3-demo": {
+            "x": -928.8074000946705,
+            "y": 153.08833144764913
+          },
+          "ta-p3-docs": {
+            "x": -671.8957315423193,
+            "y": -291.895731542319
+          },
+          "ta-p3-mobile": {
+            "x": -226.91166855235116,
+            "y": -548.8074000946704
+          },
+          "ta-p2-review-a": {
+            "x": -911.2992944494331,
+            "y": 1351.299294449435
+          },
+          "ta-p2-review-b": {
+            "x": -1255.8387487822952,
+            "y": 754.5394543328623
+          },
+          "ta-p2-api-root": {
+            "x": 380,
+            "y": 0
+          },
+          "ta-p2-api-paging": {
+            "x": 671.7454446250997,
+            "y": -251.7454446250996
+          },
+          "ta-p2-api-status": {
+            "x": 671.7454446250997,
+            "y": 271.7454446250996
+          },
+          "ta-p2-api-urls": {
+            "x": 148.2545553749004,
+            "y": 271.74544462509965
+          },
+          "ta-p2-api-version": {
+            "x": 148.2545553749003,
+            "y": -251.7454446250996
+          }
+        }
+      }
+    }
+  }
+}

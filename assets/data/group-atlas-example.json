@@ -1,0 +1,1101 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Nhóm lồng nhau",
+    "description": "Ví dụ nhóm 3 cấp có mô tả và mũi tên chỉ vào nhóm: kéo, sửa hoặc rã nhóm để thử."
+  },
+  "canvas": {
+    "zoom": 0.35,
+    "position": {
+      "x": 80,
+      "y": 240
+    }
+  },
+  "cards": [
+    {
+      "id": "ga-goal",
+      "title": "Mục tiêu sản phẩm",
+      "summary": "Mũi tên của note này chỉ vào cả nhóm “Sản phẩm”.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 0,
+        "y": -560
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Mục tiêu sản phẩm\nMũi tên của note này chỉ vào cả nhóm “Sản phẩm”.\nCần đạt\nRa mắt bản đầu tiên trong quý\nGiữ trải nghiệm đơn giản",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Mục tiêu sản phẩm"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mũi tên của note này chỉ vào cả nhóm “Sản phẩm”."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cần đạt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ra mắt bản đầu tiên trong quý"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Giữ trải nghiệm đơn giản"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-feedback",
+      "title": "Phản hồi người dùng",
+      "summary": "Mũi tên chỉ thẳng vào nhóm “Giao diện”, không vào từng note.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 1400,
+        "y": -560
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Phản hồi người dùng\nMũi tên chỉ thẳng vào nhóm “Giao diện”, không vào từng note.\nĐiều đã nghe\nChữ hơi nhỏ trên màn hình hẹp\nCần trạng thái rỗng rõ hơn",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Phản hồi người dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mũi tên chỉ thẳng vào nhóm “Giao diện”, không vào từng note."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Điều đã nghe"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chữ hơi nhỏ trên màn hình hẹp"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cần trạng thái rỗng rõ hơn"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-guide",
+      "title": "Thử nhanh",
+      "summary": "Thử các thao tác nhóm ngay trên board này.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 2000,
+        "y": 520
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thử nhanh\nThử các thao tác nhóm ngay trên board này.\nGợi ý\nChọn từ hai note chưa có nhóm rồi bấm Tạo nhóm.\nThêm vào nhóm… đưa các note đang chọn vào một nhóm có sẵn; Bỏ khỏi nhóm đưa chúng ra. Trên từng note cũng có nút nhóm ở dải trạng thái: + để thêm vào nhóm, − để bỏ khỏi nhóm.\nKéo chấm nối của note rồi thả lên khung nhóm để vẽ mũi tên chỉ vào nhóm.\nSửa nhóm để đổi tên, thêm Mô tả ngắn hoặc bỏ mũi tên.\nRã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thử nhanh"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Thử các thao tác nhóm ngay trên board này."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn từ hai note chưa có nhóm rồi bấm Tạo nhóm."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thêm vào nhóm… đưa các note đang chọn vào một nhóm có sẵn; Bỏ khỏi nhóm đưa chúng ra. Trên từng note cũng có nút nhóm ở dải trạng thái: + để thêm vào nhóm, − để bỏ khỏi nhóm."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Kéo chấm nối của note rồi thả lên khung nhóm để vẽ mũi tên chỉ vào nhóm."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Sửa nhóm để đổi tên, thêm Mô tả ngắn hoặc bỏ mũi tên."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Rã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-d-research",
+      "title": "Nghiên cứu",
+      "summary": "Tìm hiểu người dùng và nhu cầu thật.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Nghiên cứu\nTìm hiểu người dùng và nhu cầu thật.\nViệc cần làm\nPhỏng vấn 5 người\nTóm tắt vấn đề chính",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Nghiên cứu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Tìm hiểu người dùng và nhu cầu thật."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Phỏng vấn 5 người"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tóm tắt vấn đề chính"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        }
+      }
+    },
+    {
+      "id": "ga-d-wireframe",
+      "title": "Khung sườn",
+      "summary": "Phác thảo luồng màn hình chính.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Khung sườn\nPhác thảo luồng màn hình chính.\nViệc cần làm\nVẽ 3 màn hình\nChốt luồng chính",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Khung sườn"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Phác thảo luồng màn hình chính."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Vẽ 3 màn hình"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chốt luồng chính"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-u-palette",
+      "title": "Bảng màu",
+      "summary": "Chọn màu và chữ cho giao diện.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 0,
+        "y": 420
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Bảng màu\nChọn màu và chữ cho giao diện.\nViệc cần làm\nHai chế độ sáng và tối\nKiểm tra độ tương phản",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Bảng màu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Chọn màu và chữ cho giao diện."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hai chế độ sáng và tối"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Kiểm tra độ tương phản"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "ga-u-palette-c0",
+              "createdAt": "2026-06-01T09:00:00.000Z",
+              "text": "Nên thử thêm một màu nhấn dịu hơn."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-u-states",
+      "title": "Trạng thái",
+      "summary": "Mô tả các trạng thái rỗng, lỗi và đang tải.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 320,
+        "y": 420
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Trạng thái\nMô tả các trạng thái rỗng, lỗi và đang tải.\nViệc cần làm\nViết nội dung cho từng trạng thái\nThêm gợi ý bước tiếp theo",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Trạng thái"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mô tả các trạng thái rỗng, lỗi và đang tải."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Viết nội dung cho từng trạng thái"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thêm gợi ý bước tiếp theo"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-b-api",
+      "title": "Giao diện lập trình",
+      "summary": "Dựng các điểm cuối cho dữ liệu chính.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 900,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Giao diện lập trình\nDựng các điểm cuối cho dữ liệu chính.\nViệc cần làm\nĐịnh nghĩa cấu trúc dữ liệu\nTrả lỗi dễ hiểu",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Giao diện lập trình"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Dựng các điểm cuối cho dữ liệu chính."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Định nghĩa cấu trúc dữ liệu"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Trả lỗi dễ hiểu"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        }
+      }
+    },
+    {
+      "id": "ga-b-tests",
+      "title": "Kiểm thử",
+      "summary": "Bảo vệ các hành vi quan trọng.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 1220,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Kiểm thử\nBảo vệ các hành vi quan trọng.\nViệc cần làm\nTest luồng chính\nChạy tự động mỗi lần đẩy mã",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Kiểm thử"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Bảo vệ các hành vi quan trọng."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Test luồng chính"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chạy tự động mỗi lần đẩy mã"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "ga-b-tests-c0",
+              "createdAt": "2026-06-01T09:00:00.000Z",
+              "text": "Thêm test cho trường hợp dữ liệu rỗng."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-o-deploy",
+      "title": "Phát hành",
+      "summary": "Đưa bản mới đến người dùng.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 2000,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Phát hành\nĐưa bản mới đến người dùng.\nViệc cần làm\nChuẩn bị ghi chú phát hành\nCó sẵn đường lui",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Phát hành"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Đưa bản mới đến người dùng."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chuẩn bị ghi chú phát hành"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Có sẵn đường lui"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "blocked"
+        }
+      }
+    },
+    {
+      "id": "ga-o-monitor",
+      "title": "Theo dõi",
+      "summary": "Quan sát sau khi phát hành.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 2320,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Theo dõi\nQuan sát sau khi phát hành.\nViệc cần làm\nĐặt cảnh báo lỗi\nXem lại sau một tuần",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Theo dõi"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Quan sát sau khi phát hành."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đặt cảnh báo lỗi"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Xem lại sau một tuần"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ga-r0",
+      "source": "ga-d-research",
+      "target": "ga-d-wireframe",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r1",
+      "source": "ga-d-wireframe",
+      "target": "ga-u-palette",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r2",
+      "source": "ga-u-palette",
+      "target": "ga-u-states",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r3",
+      "source": "ga-b-api",
+      "target": "ga-b-tests",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r4",
+      "source": "ga-d-wireframe",
+      "target": "ga-b-api",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r5",
+      "source": "ga-b-tests",
+      "target": "ga-o-deploy",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ga-r6",
+      "source": "ga-o-deploy",
+      "target": "ga-o-monitor",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "ga-g-product",
+          "title": "Sản phẩm",
+          "description": "Nhóm ngoài cùng: không có note trực tiếp, chỉ chứa hai nhóm con.",
+          "cardIds": [],
+          "links": [
+            {
+              "id": "ga-l-goal",
+              "source": "ga-goal"
+            }
+          ]
+        },
+        {
+          "id": "ga-g-design",
+          "title": "Thiết kế",
+          "description": "Nhóm cấp 2 chứa nhóm con “Giao diện”.",
+          "parentId": "ga-g-product",
+          "cardIds": [
+            "ga-d-research",
+            "ga-d-wireframe"
+          ]
+        },
+        {
+          "id": "ga-g-ui",
+          "title": "Giao diện",
+          "description": "Cấp 3: mức lồng sâu nhất.",
+          "parentId": "ga-g-design",
+          "cardIds": [
+            "ga-u-palette",
+            "ga-u-states"
+          ],
+          "links": [
+            {
+              "id": "ga-l-feedback",
+              "source": "ga-feedback"
+            }
+          ]
+        },
+        {
+          "id": "ga-g-build",
+          "title": "Xây dựng",
+          "parentId": "ga-g-product",
+          "cardIds": [
+            "ga-b-api",
+            "ga-b-tests"
+          ]
+        },
+        {
+          "id": "ga-g-ops",
+          "title": "Vận hành",
+          "description": "Nhóm ngoài cùng thứ hai, không lồng.",
+          "cardIds": [
+            "ga-o-deploy",
+            "ga-o-monitor"
+          ]
+        }
+      ]
+    }
+  }
+}

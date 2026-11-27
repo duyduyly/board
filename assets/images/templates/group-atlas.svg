@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="-240 -700 3000 1760">
+<rect x="-240" y="-700" width="3000" height="1760" fill="#f8f5ec"/>
+<rect x="-120" y="-160" width="1720" height="960" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>
+<text x="-100" y="-124" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">Sản phẩm</text>
+<rect x="-80" y="-120" width="740" height="880" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>
+<text x="-60" y="-84" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">Thiết kế</text>
+<rect x="-40" y="340" width="660" height="380" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>
+<text x="-20" y="376" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">Giao diện</text>
+<rect x="860" y="-80" width="660" height="380" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>
+<text x="880" y="-44" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">Xây dựng</text>
+<rect x="1960" y="-80" width="660" height="380" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>
+<text x="1980" y="-44" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">Vận hành</text>
+<path d="M130,130 L450,130" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M450,130 L130,550" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M130,550 L450,550" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M1030,130 L1350,130" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M450,130 L1030,130" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M1350,130 L2130,130" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M2130,130 L2450,130" fill="none" stroke="#719a88" stroke-width="5"/>
+<path d="M130,-300 L130,-140" fill="none" stroke="#b08a4a" stroke-width="5" stroke-dasharray="14 10"/>
+<path d="M1530,-300 L1530,-140" fill="none" stroke="#b08a4a" stroke-width="5" stroke-dasharray="14 10"/>
+<rect x="0" y="-560" width="260" height="260" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="3"/>
+<text x="14" y="-522" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Mục tiêu sản phẩm</text>
+<rect x="1400" y="-560" width="260" height="260" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="3"/>
+<text x="1414" y="-522" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Phản hồi người dùng</text>
+<rect x="2000" y="520" width="260" height="260" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="3"/>
+<text x="2014" y="558" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Thử nhanh</text>
+<rect x="0" y="0" width="260" height="260" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="3"/>
+<text x="14" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Nghiên cứu</text>
+<rect x="320" y="0" width="260" height="260" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="3"/>
+<text x="334" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Khung sườn</text>
+<rect x="0" y="420" width="260" height="260" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="3"/>
+<text x="14" y="458" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Bảng màu</text>
+<rect x="320" y="420" width="260" height="260" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="3"/>
+<text x="334" y="458" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Trạng thái</text>
+<rect x="900" y="0" width="260" height="260" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="3"/>
+<text x="914" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Giao diện lập trình</text>
+<rect x="1220" y="0" width="260" height="260" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="3"/>
+<text x="1234" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Kiểm thử</text>
+<rect x="2000" y="0" width="260" height="260" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="3"/>
+<text x="2014" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Phát hành</text>
+<rect x="2320" y="0" width="260" height="260" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="3"/>
+<text x="2334" y="38" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">Theo dõi</text>
+</svg>

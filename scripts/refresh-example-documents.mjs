@@ -15,14 +15,17 @@ const VIETNAMESE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽ
 const h = (tag, attributes = {}, ...children) => ({ tag, attributes, children: children.flat() });
 
 const GUIDE = [
-  'Note Board: select a note, then use Format on the right for text, tags, paper and arrows. Page settings apply only to existing unlocked elements.',
-  'Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with a library of ready-made elements.',
+  'Views: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date.',
+  'Note Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup.',
+  'Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library.',
   'Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the "Detail components" note for a live sample.',
-  'Groups: select notes and group them. A group can carry a description, receive arrows and nest up to three levels.',
+  'Groups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels.',
   'Convert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.',
   'Mind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.',
-  'Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip) for reading and printing.',
-  'Apply saves and shows success feedback. Undo reverses a command. Export JSON to keep your work; examples are fresh copies when reopened.',
+  'Timeline: set a start (and optional end) date with Edit schedule, create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches.',
+  'Node boards: Open board on a Timeline note shows its own notes under a board header; Back to Timeline returns. A board can hold its own Mind Map; View all shows every board, and Back to View all returns.',
+  'Status and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned.',
+  'Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened.',
 ];
 
 const TEXT = {
@@ -345,10 +348,12 @@ for (const entry of catalog) {
 
   const base = guideCard ?? project.cards[0];
   const id = base.id + SHOWCASE_ID_SUFFIX;
+  // A rerun keeps the sample where it already is; geometry is computed only for a new card.
+  const existing = project.cards.find((c) => c.id === id);
   project.cards = project.cards.filter((c) => c.id !== id);
   const language = VIETNAMESE.test(project.cards.map((c) => c.title).join(' ')) ? 'vi' : 'en';
   const x = TEXT[language];
-  const size = { ...base.size };
+  const size = existing ? { ...existing.size } : { ...base.size };
   const boxes = project.cards.map((c) => ({ ...c.position, ...c.size }));
   const doc = showcaseDocument(x);
   project.cards.push({
@@ -357,7 +362,10 @@ for (const entry of catalog) {
     summary: x.summary,
     type: 'note',
     tags: ['example'],
-    position: { x: right(boxes) + GAP + size.width / 2, y: top(boxes) + size.height / 2 },
+    position: existing?.position ?? {
+      x: right(boxes) + GAP + size.width / 2,
+      y: top(boxes) + size.height / 2,
+    },
     size,
     style: { ...base.style },
     content: documentText(doc),
@@ -388,17 +396,18 @@ for (const entry of catalog) {
     });
   if (mind?.positions) {
     const sizes = mind.sizes ?? {};
-    const mindBoxes = Object.entries(mind.positions).map(([key, p]) => ({
-      ...p,
-      ...(sizes[key] ?? { width: 280, height: 140 }),
-    }));
-    const mindSize = sizes[base.id] ?? { width: 280, height: 140 };
-    delete mind.positions[id];
-    mind.positions[id] = {
-      x: right(mindBoxes) + GAP + mindSize.width / 2,
-      y: top(mindBoxes) + mindSize.height / 2,
-    };
-    mind.sizes = { ...sizes, [id]: mindSize };
+    if (!mind.positions[id]) {
+      const mindBoxes = Object.entries(mind.positions).map(([key, p]) => ({
+        ...p,
+        ...(sizes[key] ?? { width: 280, height: 140 }),
+      }));
+      const mindSize = sizes[base.id] ?? { width: 280, height: 140 };
+      mind.positions[id] = {
+        x: right(mindBoxes) + GAP + mindSize.width / 2,
+        y: top(mindBoxes) + mindSize.height / 2,
+      };
+      mind.sizes = { ...sizes, [id]: mindSize };
+    }
   } else if (mind?.sizes) mind.sizes[id] = mind.sizes[base.id] ?? { width: 280, height: 140 };
 
   const result = stage(JSON.stringify(project));
