@@ -1,5 +1,4 @@
 import { discardDraft } from './ui-driver.mjs';
-import { setDraftTitle, expectDraftTitle } from './overview-test-helpers.mjs';
 import { openSearch } from './ui-driver.mjs';
 import { projectAction, locale, theme, view, openRow } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
@@ -12,6 +11,19 @@ async function sample(page) {
   await view(page, 'mind');
   await projectAction(page, 'fit');
 }
+const FORMAT_TAB = 2;
+// Detail draft path: the Format tab opens the nonmodal dock; its form fields edit the unapplied draft.
+async function openFormatDraft(page, id) {
+  await openRow(page, page.locator('.card-row[data-card-id="' + id + '"]'));
+  await page.locator('#panel-tabs button').nth(FORMAT_TAB).click();
+  await expect(page.locator('#format-inspector')).toBeVisible();
+}
+async function setDraftWidth(page, value) {
+  await page.locator('[name=width]').fill(value);
+  await expect(page.locator('[name=width]')).toHaveValue(value);
+}
+// The docked Detail keeps the canvas toolbar reachable; project actions go through it directly.
+const arrange = (page) => page.locator('[data-action=layout]').click();
 async function state(page) {
   return page.evaluate(async () => {
     const { store, layoutPreview } = await import('/assets/js/app.js');
@@ -38,13 +50,13 @@ async function collapse(page, id) {
 }
 test('radial preview Cancel Reset Apply and one Undo preserve model and Card Map', async ({
   page,
+  baseURL,
 }) => {
   const errors = [],
     requests = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('request', (r) => {
-    if (r.url().startsWith('http') && !r.url().startsWith('http://127.0.0.1:4173'))
-      requests.push(r.url());
+    if (r.url().startsWith('http') && !r.url().startsWith(baseURL)) requests.push(r.url());
   });
   await sample(page);
   const before = await state(page);
@@ -85,18 +97,25 @@ test('radial preview Cancel Reset Apply and one Undo preserve model and Card Map
 });
 test('layout draft guards and switch cancellation keep drafts and viewport', async ({ page }) => {
   await sample(page);
-  await select(page, 'english-s-use');
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await setDraftTitle(page, 'Unapplied title');
-  await projectAction(page, 'layout');
+  const initial = await state(page);
+  await openFormatDraft(page, 'english-s-use');
+  await setDraftWidth(page, '310');
+  await arrange(page);
   await expect(page.locator('#modal')).toBeVisible();
   await page.locator('[data-choice=cancel]').click();
-  await expectDraftTitle(page, 'Unapplied title');
+  await expect(page.locator('[name=width]')).toHaveValue('310');
+  expect((await state(page)).project).toEqual(initial.project);
   expect((await state(page)).preview).toBe(false);
-  await projectAction(page, 'layout');
+  await arrange(page);
   await page.locator('[data-choice=apply]').click();
+  await expect(page.locator('#detail-panel')).toBeHidden();
+  // The outside click that raised the guard is consumed; the user is told to repeat it.
+  await expect(page.locator('#toast')).toContainText('Click the action you wanted again');
+  await arrange(page);
+  await expect(page.locator('#layout-preview-bar')).toBeVisible();
+  await page.locator('[data-action=layout-cancel]').click();
   const before = await state(page);
-  expect(before.project.cards.find((c) => c.id === 'english-s-use').title).toBe('Unapplied title');
+  expect(before.project).not.toEqual(initial.project);
   await view(page, 'card');
   expect((await state(page)).preview).toBe(false);
   await expect(page.locator('#layout-preview-bar')).toBeHidden();
@@ -108,9 +127,10 @@ test('preview locks mutations, drag, export and keyboard history; Escape cancels
 }) => {
   await sample(page);
   await select(page, 'english-overview');
-  await page.getByRole('button', { name: 'Format', exact: true }).click();
+  await page.locator('#panel-tabs button').nth(FORMAT_TAB).click();
+  await expect(page.locator('#format-inspector')).toBeVisible();
   const before = await state(page);
-  await projectAction(page, 'layout');
+  await arrange(page);
   await expect(page.locator('[data-action=export]')).toBeDisabled();
   await expect(page.locator('[data-palette-kind=card]')).toBeDisabled();
   expect(await page.locator('#panel-body').evaluate((e) => e.inert)).toBe(true);
@@ -202,8 +222,14 @@ test('missing Root does not layout and collapsed state stays session only after 
   await expect(page.locator('.graph-card[data-id=card-user-api]')).toBeVisible();
   await locale(page, 'en');
   await view(page, 'mind');
+  // Converting picks a Root, so reach the rootless state through Format > Clear Root like a user.
+  await page.locator('.graph-card.selected').first().focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(FORMAT_TAB).click();
+  await page.locator('#clear-root').click();
+  await expect(page.locator('#clear-root')).toBeDisabled();
   const before = await state(page);
-  await projectAction(page, 'layout');
+  await arrange(page);
   await expect(page.locator('#toast')).toContainText('set it as Root');
   expect((await state(page)).project).toEqual(before.project);
   expect((await state(page)).preview).toBe(false);
@@ -234,7 +260,13 @@ test('keyboard collapse, preview locale Escape and compact desktop controls', as
   await theme(page);
   await page.screenshot({ path: 'planning/design/radial-light-1050.png' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('.mobile-notice')).toBeVisible();
+  // Narrow screens keep the compact workspace usable instead of showing a desktop-only notice.
+  await expect(page.locator('.mobile-notice')).toBeHidden();
+  await expect(page.locator('#canvas-region')).toBeVisible();
+  await expect(page.locator('[data-map-view=mind]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
 });
 test('collapsed recovery restores full graph and draft; relation Focus reveals both endpoints', async ({
   page,
@@ -246,22 +278,25 @@ test('collapsed recovery restores full graph and draft; relation Focus reveals b
     const { adapter } = await import('/assets/js/app.js');
     await adapter.callbacks.select({ kind: 'relation', id: 'cross-1' });
   });
-  await projectAction(page, 'focus');
+  await page.locator('[data-action=focus]').click();
   await expect(page.locator('.graph-card[data-id=english-s-sounds]')).toBeVisible();
   await expect(page.locator('.graph-card[data-id=english-ed-sounds]')).toBeVisible();
   await collapse(page, 'english-s-use');
-  await openRow(page, page.locator('.card-row[data-card-id=english-s-use]'));
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await setDraftTitle(page, 'Recovered collapsed draft');
+  // Enable recovery first: opening the menu with an unapplied draft would raise the draft guard.
   await projectAction(page, 'recovery');
   await page.locator('[data-choice=enable]').click();
+  await openFormatDraft(page, 'english-s-use');
+  await setDraftWidth(page, '310');
   await page.waitForTimeout(800);
   await page.reload();
   await page.locator('[data-choice=restore]').click();
-  await expectDraftTitle(page, 'Recovered collapsed draft');
+  await expect(page.locator('#detail-panel')).toBeVisible();
+  await expect(page.locator('[name=width]')).toHaveValue('310');
   expect((await state(page)).collapsed).toEqual([]);
-  expect((await state(page)).project.cards).toHaveLength(12);
+  expect((await state(page)).project.cards).toHaveLength(13);
   await discardDraft(page);
+  await page.locator('#inspector-close').click();
+  await expect(page.locator('#detail-panel')).toBeHidden();
   await projectAction(page, 'recovery');
   await page.locator('[data-choice=disable]').click();
 });

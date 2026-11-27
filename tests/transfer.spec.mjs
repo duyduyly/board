@@ -1,9 +1,7 @@
-import { applyAndContinue } from './ui-driver.mjs';
-import { setDraftTitle, readDraftTitle, expectDraftTitle } from './overview-test-helpers.mjs';
-import { openSearch } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
-import { projectAction, theme, view } from './ui-driver.mjs';
+import { openSearch, projectAction, theme, view } from './ui-driver.mjs';
+import { DOCUMENT, documentText } from '../assets/js/graph/html-document.js';
 const gif = {
   name: 'cover.gif',
   mimeType: 'image/gif',
@@ -12,6 +10,7 @@ const gif = {
 const imageNS = 'card-atlas:images',
   nodeNS = 'card-atlas:node',
   viewsNS = 'card-atlas:views';
+const CARD = 'card-user-service';
 const readProject = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.project);
 async function start(page, fixture = null) {
@@ -24,22 +23,29 @@ async function start(page, fixture = null) {
     });
     await page.locator('[data-choice=apply]').click();
   } else await page.locator('[data-template=architecture]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await openSearch(page);
-  await page.locator('.card-row[data-card-id=card-user-service]').click();
+  await page.locator('.card-row[data-card-id=' + CARD + ']').click();
+}
+const editorFrame = (page) => page.frameLocator('#block-editor .gjs-frame');
+// The Detail Edit tab is the block editor: a draft is a typed change to the first paragraph.
+async function typeDraft(page, text) {
+  await page.locator('#panel-tabs button').nth(1).click();
+  await editorFrame(page).locator('p').first().dblclick();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.insertText(text);
+  await expect(editorFrame(page).locator('body')).toContainText(text);
 }
 async function tools(page) {
   if (!(await page.locator('.node-transfer-tools').evaluate((e) => e.open)))
     await page.locator('.node-transfer-tools summary').click();
 }
-async function upload(page, kind, value) {
+async function upload(page, value) {
   await tools(page);
-  await page.locator('#import-' + kind + '-file').setInputFiles({
-    name: kind === 'node' ? 'node.json' : 'document.md',
-    mimeType: kind === 'node' ? 'application/json' : 'text/markdown',
-    buffer: Buffer.isBuffer(value)
-      ? value
-      : Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)),
+  await page.locator('#import-node-file').setInputFiles({
+    name: 'node.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)),
   });
   await expect(page.locator('#modal')).toBeVisible();
 }
@@ -54,10 +60,15 @@ async function exportFile(page, draft = false) {
   const download = await pending;
   return JSON.parse(await fs.readFile(await download.path(), 'utf8'));
 }
+const htmlDocument = (...components) => ({ version: 1, format: 'html-bs5', components });
+const element = (tag, children = [], attributes = {}) => ({ tag, attributes, children });
+function setDocument(card, doc) {
+  card.extensions[DOCUMENT] = doc;
+  card.content = documentText(doc);
+}
 async function imageFixture() {
   const fixture = JSON.parse(await fs.readFile('assets/data/example.json', 'utf8'));
-  const card = fixture.cards.find((c) => c.id === 'card-user-service');
-  card.content = '![Used](attachment:body)';
+  const card = fixture.cards.find((c) => c.id === CARD);
   card.extensions = {
     'test:extra': { old: true },
     [nodeNS]: { kind: 'image-text', coverImageId: 'cover' },
@@ -71,6 +82,14 @@ async function imageFixture() {
       unused: { ...gif, name: 'unused.gif' },
     },
   };
+  setDocument(
+    card,
+    htmlDocument(
+      element('h1', ['User Service']),
+      element('p', ['Original paragraph.']),
+      element('img', [], { src: 'attachment:body', alt: 'Used' }),
+    ),
+  );
   return fixture;
 }
 function incoming(card) {
@@ -85,7 +104,14 @@ function incoming(card) {
   source.extensions['card-atlas:appearance'] = { radius: 35 };
   source.extensions['test:extra'] = { new: true };
   source.extensions['test:new'] = { enabled: true };
-  source.content = '# Imported\n\n![New cover](attachment:cover)';
+  setDocument(
+    source,
+    htmlDocument(
+      element('h1', ['Imported']),
+      element('p', ['Imported paragraph.']),
+      element('img', [], { src: 'attachment:cover', alt: 'New cover' }),
+    ),
+  );
   return {
     version: '1.0',
     cards: [source],
@@ -93,93 +119,18 @@ function incoming(card) {
     extensions: { [viewsNS]: { mindMap: { sizes: { foreign: { width: 350, height: 230 } } } } },
   };
 }
-test('Markdown preview Replace/Append, locale, unsafe source and Apply/Undo', async ({ page }) => {
-  const external = [];
-  const consoleIssues = [];
-  page.on('pageerror', (e) => consoleIssues.push(e.message));
-  page.on('console', (m) => {
-    if (['error', 'warning'].includes(m.type())) consoleIssues.push(m.text());
-  });
-  page.on('request', (r) => {
-    if (/evil\.invalid/.test(r.url())) external.push(r.url());
-  });
-  await start(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('textarea[name=content]').fill('# Existing draft');
-  const before = await readProject(page),
-    title = await readDraftTitle(page);
-  const text =
-    '# Imported tiếng Việt\n\n![Local][pic]\n\n[pic]: ./photo.png\n\n![Remote](https://evil.invalid/a.png)\n\n<script>window.bad=1</script>\n\n```mermaid\nflowchart LR\n A-->B\n```';
-  await upload(page, 'markdown', text);
-  await expect(page.locator('#modal')).toHaveAccessibleName('Xem trước Markdown');
-  await expect(page.locator('.transfer-warning')).toContainText(['./photo.png', 'evil.invalid']);
-  await expect(page.locator('.transfer-preview .diagram svg')).toBeVisible();
-  await expect(page.locator('[data-choice=accept]')).toBeInViewport();
-  await page.screenshot({ path: 'planning/design/feedback-02-markdown-preview.png' });
-  await page.setViewportSize({ width: 1050, height: 900 });
-  await expect(page.locator('[data-choice=accept]')).toBeInViewport();
-  expect(
-    await page.evaluate(
-      () =>
-        document.querySelector('#modal').scrollWidth <=
-        document.querySelector('#modal').clientWidth,
-    ),
-  ).toBe(true);
-  await page.screenshot({ path: 'planning/design/feedback-02-markdown-1050.png' });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.keyboard.press('Escape');
-  await expect(page.locator('textarea[name=content]')).toHaveValue('# Existing draft');
-  await upload(page, 'markdown', text);
-  await page.locator('#transfer-md-mode').selectOption('append');
-  await expect(page.locator('#modal-locale')).toHaveCount(0);
-  await expect(page.locator('#transfer-md-mode')).toHaveValue('append');
-  await page.locator('[data-choice=accept]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('# Existing draft\n\n' + text);
-  await expectDraftTitle(page, title);
-  expect(await readProject(page)).toEqual(before);
-  expect(external).toEqual([]);
-  expect(consoleIssues).toEqual([]);
-  expect(await page.evaluate(() => window.bad)).toBeUndefined();
-  await applyAndContinue(page, page.locator('.editor button[type=submit]'));
-  expect(
-    (await readProject(page)).cards.find((c) => c.id === 'card-user-service').content,
-  ).toContain('Imported tiếng Việt');
-  await projectAction(page, 'undo');
-  expect(await readProject(page)).toEqual(before);
-});
-test('Markdown bad UTF8, limits and append overflow leave draft/model unchanged', async ({
-  page,
-}) => {
-  await start(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('textarea[name=content]').fill('Keep draft');
-  const before = await readProject(page);
-  for (const bytes of [
-    Buffer.from([0xc3, 0x28]),
-    Buffer.from('x'.repeat(100001)),
-    Buffer.alloc(10 * 1024 * 1024 + 1, 120),
-  ]) {
-    await upload(page, 'markdown', bytes);
-    await expect(page.locator('#modal h2')).toContainText('Không thể');
-    await page.locator('[data-choice=cancel]').click();
-    await expect(page.locator('textarea[name=content]')).toHaveValue('Keep draft');
-  }
-  await page.locator('textarea[name=content]').fill('x'.repeat(99999));
-  await upload(page, 'markdown', 'abc');
-  await page.locator('#transfer-md-mode').selectOption('append');
-  await expect(page.locator('[data-choice=accept]')).toBeDisabled();
-  await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('x'.repeat(99999));
-  expect(await readProject(page)).toEqual(before);
-});
+// Apply closes the Detail panel; the model is read afterwards.
+async function applyDraft(page) {
+  await page.locator('#panel-body [type=submit]').click();
+  await expect(page.locator('#detail-panel')).not.toBeVisible();
+}
 test('Node export applied/draft, project exclusion consent and unused image option', async ({
   page,
 }) => {
   const fixture = await imageFixture();
   fixture.extensions = { 'test:project': { foreignRef: 'card-user-api' } };
   await start(page, fixture);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await setDraftTitle(page, 'Unapplied title');
+  await typeDraft(page, 'Unapplied paragraph');
   const before = await readProject(page);
   await tools(page);
   await page.locator('#export-node').click();
@@ -189,7 +140,9 @@ test('Node export applied/draft, project exclusion consent and unused image opti
   const applied = await exportFile(page),
     draft = await exportFile(page, true);
   expect(applied.cards[0].title).toBe('User Service');
-  expect(draft.cards[0].title).toBe('Unapplied title');
+  expect(applied.cards[0].content).toContain('Original paragraph.');
+  expect(applied.cards[0].content).not.toContain('Unapplied paragraph');
+  expect(draft.cards[0].content).toContain('Unapplied paragraph');
   expect(applied.cards).toHaveLength(1);
   expect(applied.relations).toEqual([]);
   expect(applied.extensions?.['test:project']).toBeUndefined();
@@ -204,7 +157,7 @@ test('Node export applied/draft, project exclusion consent and unused image opti
   const pruned = JSON.parse(await fs.readFile(await (await wait).path(), 'utf8'));
   expect(Object.keys(pruned.cards[0].extensions[imageNS])).toEqual(['cover', 'body']);
   expect(await readProject(page)).toEqual(before);
-  await expectDraftTitle(page, 'Unapplied title');
+  await expect(editorFrame(page).locator('body')).toContainText('Unapplied paragraph');
 });
 test('Node Update remaps image collision and preserves cover/geometry/relations with one Apply undo', async ({
   page,
@@ -212,25 +165,26 @@ test('Node Update remaps image collision and preserves cover/geometry/relations 
   const fixture = await imageFixture();
   await start(page, fixture);
   const before = await readProject(page),
-    current = before.cards.find((c) => c.id === 'card-user-service'),
+    current = before.cards.find((c) => c.id === CARD),
     source = incoming(current);
-  await upload(page, 'node', source);
+  await upload(page, source);
   await expect(page.locator('.transfer-result')).toContainText('cover-import-1');
   await page.screenshot({ path: 'planning/design/feedback-02-node-preview.png' });
   await expect(page.locator('#modal-locale')).toHaveCount(0);
   await page.locator('[data-choice=accept]').click();
   expect(await readProject(page)).toEqual(before);
-  await expectDraftTitle(page, 'Imported node');
-  await applyAndContinue(page, page.locator('.editor button[type=submit]'));
+  await expect(editorFrame(page).locator('body')).toContainText('Imported paragraph.');
+  await applyDraft(page);
   const after = await readProject(page),
     updated = after.cards.find((c) => c.id === current.id);
+  expect(updated.title).toBe('Imported node');
   expect(updated.position).toEqual(current.position);
   expect(updated.size).toEqual(current.size);
   expect(updated.style).toEqual(current.style);
   expect(after.relations).toEqual(before.relations);
   expect(updated.extensions[nodeNS].coverImageId).toBe('cover');
   expect(updated.extensions[imageNS].cover.name).toBe('cover.gif');
-  expect(updated.content).toContain('attachment:cover-import-1');
+  expect(JSON.stringify(updated.extensions[DOCUMENT])).toContain('attachment:cover-import-1');
   expect(updated.extensions['test:extra']).toEqual({ old: true });
   expect(updated.extensions['test:new']).toEqual({ enabled: true });
   await projectAction(page, 'undo');
@@ -243,15 +197,20 @@ test('Node format opt-in affects only active view and explicitly replaces confli
 }) => {
   await start(page, await imageFixture());
   await view(page, 'mind');
+  // Converting to Mind Map closes Detail; reopen the note from the search drawer.
+  if (!(await page.locator('#detail-panel').isVisible())) {
+    await openSearch(page);
+    await page.locator('.card-row[data-card-id=' + CARD + ']').click();
+  }
   const before = await readProject(page),
-    current = before.cards.find((c) => c.id === 'card-user-service');
+    current = before.cards.find((c) => c.id === CARD);
   await theme(page);
-  await upload(page, 'node', incoming(current));
+  await upload(page, incoming(current));
   await page.locator('#transfer-format').check();
   await page.locator('#transfer-unknown').check();
   await page.screenshot({ path: 'planning/design/feedback-02-node-preview-dark.png' });
   await page.locator('[data-choice=accept]').click();
-  await applyAndContinue(page, page.locator('.editor button[type=submit]'));
+  await applyDraft(page);
   const after = await readProject(page),
     card = after.cards.find((c) => c.id === current.id);
   expect(card.size).toEqual(current.size);
@@ -269,21 +228,20 @@ test('Node Add preview then draft guard Cancel/Discard, independent ID and atomi
   await start(page, await imageFixture());
   const before = await readProject(page),
     source = incoming(before.cards[1]);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('textarea[name=content]').fill('Keep dirty draft');
-  await upload(page, 'node', source);
+  await typeDraft(page, 'Keep dirty draft');
+  await upload(page, source);
   await page.locator('#transfer-node-mode').selectOption('add');
   await expect(page.locator('#transfer-format')).toBeDisabled();
   await page.locator('[data-choice=accept]').click();
   await page.locator('[data-choice=cancel]').click();
   expect(await readProject(page)).toEqual(before);
-  await expect(page.locator('textarea[name=content]')).toHaveValue('Keep dirty draft');
-  await upload(page, 'node', source);
+  await expect(editorFrame(page).locator('body')).toContainText('Keep dirty draft');
+  await upload(page, source);
   await page.locator('#transfer-node-mode').selectOption('add');
   await page.locator('[data-choice=accept]').click();
   await page.locator('[data-choice=discard]').click();
   const after = await readProject(page);
-  expect(after.cards).toHaveLength(4);
+  expect(after.cards).toHaveLength(5);
   expect(after.relations).toEqual(before.relations);
   const added = after.cards.at(-1);
   expect(added.id).not.toBe('foreign');
@@ -298,74 +256,37 @@ test('Node invalid/dangling files preserve draft and project, unknown project im
   page,
 }) => {
   await start(page, await imageFixture());
-  await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('textarea[name=content]').fill('Keep');
+  await typeDraft(page, 'Keep');
   const before = await readProject(page),
     source = incoming(before.cards[1]);
-  const dangling = structuredClone(source);
-  dangling.cards[0].content = '![Missing](attachment:not-there)';
-  const malformed = structuredClone(source);
-  malformed.cards[0].content = '![Wrong ID](attachment:cover.bad)';
+  const withImage = (src) => {
+    const copy = structuredClone(source);
+    setDocument(copy.cards[0], htmlDocument(element('img', [], { src, alt: 'Image' })));
+    return copy;
+  };
+  const dangling = withImage('attachment:not-there');
+  const malformed = withImage('attachment:cover.bad');
   for (const invalid of ['{', before, dangling, malformed]) {
-    await upload(page, 'node', invalid);
+    await upload(page, invalid);
     await expect(page.locator('#modal h2')).toContainText('Không thể');
     await page.locator('[data-choice=cancel]').click();
-    await expect(page.locator('textarea[name=content]')).toHaveValue('Keep');
+    await expect(editorFrame(page).locator('body')).toContainText('Keep');
     expect(await readProject(page)).toEqual(before);
   }
   source.extensions['test:project'] = { secret: 'do not merge' };
-  await upload(page, 'node', source);
+  await upload(page, source);
   await expect(page.locator('[data-choice=accept]')).toBeDisabled();
   await page.locator('#transfer-acknowledge').check();
   await expect(page.locator('[data-choice=accept]')).toBeEnabled();
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('Keep');
+  await expect(editorFrame(page).locator('body')).toContainText('Keep');
   expect(await readProject(page)).toEqual(before);
-});
-test('Self-contained Markdown images reimport offline and imported draft recovers only with opt-in', async ({
-  page,
-}) => {
-  const requests = [];
-  page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1:4173') && !r.url().startsWith('data:'))
-      requests.push(r.url());
-  });
-  await start(page, await imageFixture());
-  await page.locator('#panel-tabs button').nth(1).click();
-  const download = page.waitForEvent('download');
-  await page.locator('#download-markdown').click();
-  const text = await fs.readFile(await (await download).path(), 'utf8');
-  await upload(page, 'markdown', text);
-  await page.locator('[data-choice=accept]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue(/attachment:markdown-image-/);
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
-  await projectAction(page, 'recovery');
-  await page.locator('[data-choice=enable]').click();
-  await expect
-    .poll(() =>
-      page.evaluate(
-        async () =>
-          (await (await import('/assets/js/store/recovery.js')).readRecovery())?.draft?.content,
-      ),
-    )
-    .toMatch(/attachment:markdown-image-/);
-  page.on('dialog', (d) => d.accept());
-  await page.reload();
-  await page.locator('[data-choice=restore]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue(/attachment:markdown-image-/);
-  await applyAndContinue(page, page.locator('.editor button[type=submit]'));
-  await page.locator('#panel-tabs button').nth(0).click();
-  await expect(page.locator('.markdown img')).toBeVisible();
-  expect(requests).toEqual([]);
-  await projectAction(page, 'recovery');
-  await page.locator('[data-choice=disable]').click();
-  await expect.poll(() => page.evaluate(() => localStorage.length)).toBe(0);
 });
 
 test('Async file read refuses stale drafts and Format Guide downloads standalone example', async ({
   page,
 }) => {
-  await start(page);
+  await start(page, await imageFixture());
   await page.locator('#panel-tabs button').nth(1).click();
   const before = await readProject(page);
   await tools(page);
@@ -378,17 +299,17 @@ test('Async file read refuses stale drafts and Format Guide downloads standalone
       return original.call(this);
     };
   });
-  await page.locator('#import-markdown-file').setInputFiles({
-    name: 'delayed.md',
-    mimeType: 'text/markdown',
-    buffer: Buffer.from('# Late content'),
+  await page.locator('#import-node-file').setInputFiles({
+    name: 'delayed.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(incoming(before.cards[1]))),
   });
   await expect.poll(() => page.evaluate(() => typeof window.releaseTransferRead)).toBe('function');
-  await page.locator('textarea[name=content]').fill('Newer draft');
+  await typeDraft(page, 'Newer draft');
   await page.evaluate(() => window.releaseTransferRead());
   await expect(page.locator('#modal')).toContainText('đã thay đổi');
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('Newer draft');
+  await expect(editorFrame(page).locator('body')).toContainText('Newer draft');
   expect(await readProject(page)).toEqual(before);
   await projectAction(page, 'format');
   await expect(page.locator('#modal')).toContainText('Trao đổi offline');
@@ -398,5 +319,5 @@ test('Async file read refuses stale drafts and Format Guide downloads standalone
   expect(example.cards).toHaveLength(1);
   expect(example.relations).toEqual([]);
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('Newer draft');
+  await expect(editorFrame(page).locator('body')).toContainText('Newer draft');
 });

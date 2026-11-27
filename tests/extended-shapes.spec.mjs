@@ -1,7 +1,26 @@
 import { view as switchMapView } from './ui-driver.mjs';
-import { applyAndContinue } from './ui-driver.mjs';
-import { setDraftFontSize } from './overview-test-helpers.mjs';
 import { test, expect } from '@playwright/test';
+const FORMAT_TAB = 2;
+// Typography is edited in the canvas overview popup; it commits directly, outside the Format draft.
+async function setCanvasFontSize(page, card, field, size, text) {
+  // Keyboard path: earlier Fit-grown cards may overlap the next card's summary on the canvas.
+  await card.locator('[data-overview-field="' + field + '"]').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#overview-field').selectOption(field);
+  await page.locator('#overview-text').fill(text);
+  await page.locator('#overview-size').fill(size);
+  await page.locator('[data-overview-apply]').click();
+  await expect(page.locator('#card-overview-editor')).not.toBeVisible();
+}
+// The Format tab docks Detail; its Apply closes Detail again.
+async function setSizeMode(page, card, mode) {
+  await card.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(FORMAT_TAB).click();
+  await page.locator('[name=appearance-sizeMode]').selectOption(mode);
+  await page.locator('#panel-body form button[type=submit]').click();
+  await expect(page.locator('#detail-panel')).toBeHidden();
+}
 const extended = ['star', 'heart', 'octagon', 'arrow', 'isosceles-triangle', 'right-triangle'];
 test('extended shapes Fit72, shared anchors, active view and safe content round-trip', async ({
   page,
@@ -15,15 +34,15 @@ test('extended shapes Fit72, shared anchors, active view and safe content round-
   await expect(page.locator('.graph-card[data-shape]')).toHaveCount(14);
   for (const view of ['card', 'mind']) {
     await switchMapView(page, view);
+    await page.locator('[data-action=fit]').click();
     for (const shape of extended) {
       const card = page.locator('.graph-card[data-id="shape-' + shape + '"]');
-      await card.focus();
-      await page.keyboard.press('Enter');
-      await page.getByRole('button', { name: 'Định dạng', exact: true }).click();
-      await setDraftFontSize(page, '72', 'summary', 'Fit');
-      await page.locator('[name=appearance-sizeMode]').selectOption('fit');
-      await applyAndContinue(page, page.locator('#panel-body form button[type=submit]'));
-      await page.locator('[data-action=close]').click();
+      // Size mode and typography are shared by both views, and a canvas text edit refits a Fit card.
+      // The Mind pass therefore starts from Manual and changes the text so the edit is real, then
+      // Fit measures the Mind geometry (a longer text would exceed the Mind frame at 72).
+      if (view === 'mind') await setSizeMode(page, card, 'manual');
+      await setCanvasFontSize(page, card, 'summary', '72', view === 'card' ? 'Fi' : 'Fit');
+      await setSizeMode(page, card, 'fit');
       await expect(card).toHaveAttribute('data-size-mode', 'fit');
       const fit = await card.locator('.card-summary').evaluate((el) => ({
         w: el.clientWidth,

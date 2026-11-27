@@ -1,8 +1,7 @@
 import { discardDraft } from './ui-driver.mjs';
 import { applyAndContinue } from './ui-driver.mjs';
-import { setDraftTitle, expectDraftTitle, setDraftFontSize } from './overview-test-helpers.mjs';
 import { openSearch } from './ui-driver.mjs';
-import { projectAction, locale, theme, view, openRow } from './ui-driver.mjs';
+import { projectAction, locale, theme, view, openRow, exportMenuAction } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 const example = await fs.readFile('assets/data/example.json', 'utf8');
@@ -12,15 +11,48 @@ const legacyEnglish = (
 async function sample(page) {
   await page.goto('/');
   await page.locator('[data-action=example]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
 }
+const READER = 'iframe.html-document-frame';
+const EDITOR_FRAME = '#block-editor .gjs-frame';
+const SUBMIT = '#panel-body [type=submit]';
+// Detail edit tab is the GrapesJS block editor; HTML source mode is the visible way to enter markup.
+async function openEditTab(page) {
+  await page.locator('#panel-tabs button').nth(1).click();
+  await expect(page.locator('[data-editor-mode=visual]')).toBeEnabled();
+}
+async function setDocumentHtml(page, html) {
+  await page.locator('[data-editor-mode=html]').click();
+  await page.locator('[data-editor-source]').fill(html);
+  await page.locator('[data-editor-mode=visual]').click();
+  await expect(page.frameLocator(EDITOR_FRAME).locator('body')).not.toBeEmpty();
+}
+const committedContent = (page, id = 'card-user-service') =>
+  page.evaluate(async (cardId) => {
+    const { store } = await import('/assets/js/app.js');
+    return store.project.cards.find((c) => c.id === cardId).content;
+  }, id);
+async function openLastRelation(page) {
+  const point = await page.evaluate(async () => {
+    const { adapter } = await import('/assets/js/app.js');
+    return adapter.cy.edges().last().renderedMidpoint();
+  });
+  const rect = await page.locator('#canvas-region').boundingBox();
+  await page.mouse.click(rect.x + point.x, rect.y + point.y);
+  await expect(page.locator('input[name=label]')).toBeVisible();
+}
+const IMAGE_INPUT =
+  '#block-editor input[type=file][accept^="image/"]:not([data-image-replace-file])';
 async function selectService(page) {
   await openRow(page, page.locator('.card-row[data-card-id="card-user-service"]'));
   await expect(page.locator('#panel-title')).toHaveText('User Service');
 }
 async function exportData(page) {
   const downloadPromise = page.waitForEvent('download');
-  await projectAction(page, 'export');
+  // A docked Detail (Format tab, relation editor) hides its own tools; use the toolbar menu then.
+  if (await page.locator('#detail-panel.inspector-docked').isVisible())
+    await exportMenuAction(page, 'export');
+  else await projectAction(page, 'export');
   const d = await downloadPromise;
   return JSON.parse(await fs.readFile(await d.path(), 'utf8'));
 }
@@ -30,8 +62,9 @@ test('primary screen, documentation and vi/en without content changes', async ({
   page.on('pageerror', (e) => errors.push(e.message));
   await sample(page);
   await selectService(page);
-  await expect(page.locator('.diagram svg')).toBeVisible();
-  await expect(page.locator('.diagram')).toContainText('User Service');
+  const diagram = page.frameLocator(READER).locator('figure.board-mermaid svg');
+  await expect(diagram).toBeVisible();
+  await expect(diagram).toContainText('User Service');
   await expect(page.locator('#relations-list')).toContainText('Quan hệ đi vào');
   const a = await exportData(page);
   await locale(page, 'en');
@@ -46,20 +79,19 @@ test('primary screen, documentation and vi/en without content changes', async ({
 test('editor draft guard cancel/discard and Apply use the global language', async ({ page }) => {
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await setDraftTitle(page, 'Changed Service');
+  await openEditTab(page);
+  await setDocumentHtml(page, '<p>Changed Service</p>');
   await expect(page.locator('#detail-locale')).toHaveCount(0);
-  await expectDraftTitle(page, 'Changed Service');
   await openRow(page, page.locator('.card-row[data-card-id="card-database"]'));
   await expect(page.locator('#modal')).toBeVisible();
   await expect(page.locator('#modal-locale')).toHaveCount(0);
   await expect(page.locator('#modal')).toContainText('Giữ các chỉnh sửa?');
   await page.locator('[data-choice=cancel]').click();
-  await expectDraftTitle(page, 'Changed Service');
+  await expect(page.frameLocator(EDITOR_FRAME).locator('p')).toHaveText('Changed Service');
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
-  await expect(page.locator('#panel-title')).toHaveText('Changed Service');
+  expect(await committedContent(page)).toContain('Changed Service');
   await projectAction(page, 'undo');
-  await expect(page.locator('#panel-title')).toHaveText('User Service');
+  expect(await committedContent(page)).not.toContain('Changed Service');
 });
 
 test('drag card one undo, duplicate and cascade deletion', async ({ page }) => {
@@ -77,13 +109,13 @@ test('drag card one undo, duplicate and cascade deletion', async ({ page }) => {
   const restored = await exportData(page);
   expect(restored.cards).toEqual(before.cards);
   await c.locator('.card-open').click();
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
+  await openEditTab(page);
   await page.locator('#duplicate').click();
-  await expect(page.locator('.graph-card')).toHaveCount(4);
+  await expect(page.locator('.graph-card')).toHaveCount(5);
   await page.locator('#delete').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
-  await projectAction(page, 'undo');
   await expect(page.locator('.graph-card')).toHaveCount(4);
+  await projectAction(page, 'undo');
+  await expect(page.locator('.graph-card')).toHaveCount(5);
 });
 
 test('connector empty drop creates card and relation atomically', async ({ page }) => {
@@ -97,11 +129,11 @@ test('connector empty drop creates card and relation atomically', async ({ page 
   await page.mouse.down();
   await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + 90, { steps: 6 });
   await page.mouse.up();
-  await expect(page.locator('.graph-card')).toHaveCount(4);
+  await expect(page.locator('.graph-card')).toHaveCount(5);
   const p = await exportData(page);
   expect(p.relations).toHaveLength(3);
   await projectAction(page, 'undo');
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   const restored = await exportData(page);
   expect(restored.relations).toHaveLength(2);
 });
@@ -114,7 +146,7 @@ test('invalid import preserves active project and valid import round-trip', asyn
   await expect(page.locator('#modal')).toContainText('Cú pháp JSON');
   await expect(page.locator('[data-choice=apply]')).toBeDisabled();
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   const p = await exportData(page);
   await page.locator('#file-input').setInputFiles({
     name: 'good.json',
@@ -131,47 +163,50 @@ test('invalid import preserves active project and valid import round-trip', asyn
 test('applied export keeps draft; replacement cancel retains work', async ({ page }) => {
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await page.locator('textarea[name=content]').fill('# Unsaved Draft');
+  await openEditTab(page);
+  await setDocumentHtml(page, '<h1>Unsaved Draft</h1>');
   const dl = page.waitForEvent('download');
   await projectAction(page, 'export');
   await page.locator('[data-choice=applied]').click();
   await dl;
-  await expect(page.locator('textarea[name=content]')).toHaveValue('# Unsaved Draft');
+  await expect(page.frameLocator(EDITOR_FRAME).locator('h1')).toHaveText('Unsaved Draft');
   await projectAction(page, 'new');
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await projectAction(page, 'new');
   await page.locator('[data-choice=cancel]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
 });
 
-test('Markdown safety, blocked images, invalid Mermaid and no external requests', async ({
-  page,
-}) => {
+test('HTML safety, invalid Mermaid and no external requests', async ({ page, baseURL }) => {
   const external = [];
+  const origin = new URL(baseURL).origin;
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1:4173') && !r.url().startsWith('blob:'))
-      external.push(r.url());
+    if (!r.url().startsWith(origin) && !r.url().startsWith('blob:')) external.push(r.url());
   });
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await page
-    .locator('textarea[name=content]')
-    .fill(
-      '# Safe\n\n<script>window.hacked=true</script>\n\n[evil](javascript:alert(1))\n\n![test](https://example.com/private.png)\n\n' +
-        String.fromCharCode(96).repeat(3) +
-        'mermaid\nnot a diagram\n' +
-        String.fromCharCode(96).repeat(3),
-    );
+  await openEditTab(page);
+  const before = await committedContent(page);
+  await setDocumentHtml(
+    page,
+    '<h1>Safe</h1><script>window.hacked=true</script><p><a href="javascript:alert(1)">evil</a></p>',
+  );
+  // Active content is refused at the editor: Apply stays disabled and nothing is committed.
+  await expect(page.locator(SUBMIT)).toBeDisabled();
+  expect(await committedContent(page)).toBe(before);
+  await setDocumentHtml(
+    page,
+    '<h1>Safe</h1><pre><code class="language-mermaid">not a diagram</code></pre>',
+  );
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-  await expect(page.locator('.blocked-image')).toBeVisible();
-  await expect(page.locator('.form-errors')).toContainText('Không thể render');
+  const reader = page.frameLocator(READER);
+  await expect(reader.locator('h1')).toHaveText('Safe');
+  await expect(reader.locator('p.board-mermaid-status')).toContainText('Không vẽ được');
+  await expect(reader.locator('script')).toHaveCount(0);
   expect(await page.evaluate(() => window.hacked)).toBeUndefined();
-  expect(await page.locator('.markdown a[href^="javascript:"]').count()).toBe(0);
   expect(external).toEqual([]);
   expect(
     await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length })),
@@ -185,21 +220,24 @@ test('search, keyboard input isolation, panel resize, desktop notice', async ({ 
   await expect(page.locator('.card-row')).toHaveCount(1);
   await openRow(page, page.locator('.card-row'));
   await expect(page.locator('#panel-title')).toHaveText('Database');
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await page.locator('textarea[name=content]').focus();
+  await openEditTab(page);
+  await page.locator('[data-editor-mode=html]').click();
+  await page.locator('[data-editor-source]').focus();
   await page.keyboard.press('Delete');
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await page.locator('[data-action=expand]').click();
   expect((await page.locator('#detail-panel').boundingBox()).width).toBe(1440);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('.mobile-notice')).toBeVisible();
+  // The compact workspace replaced the desktop-only notice: it never shows and the page does not overflow.
+  await expect(page.locator('.mobile-notice')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('Format Guide example/schema downloads keep dirty state', async ({ page }) => {
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await setDraftTitle(page, 'changed');
+  await openEditTab(page);
+  await setDocumentHtml(page, '<p>changed</p>');
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await projectAction(page, 'format');
   const d = page.waitForEvent('download');
@@ -225,54 +263,22 @@ test('connector drag, relation editor endpoints and style, self-loop rejected', 
   const data = await exportData(page);
   expect(data.relations).toHaveLength(3);
   await projectAction(page, 'fit');
-  const edgePoint = await page.evaluate(async () => {
-    const { adapter } = await import('/assets/js/app.js');
-    const edge = adapter.cy.edges().last();
-    return edge.renderedMidpoint();
-  });
-  const rect = await page.locator('#canvas-region').boundingBox();
-  await page.mouse.click(rect.x + edgePoint.x, rect.y + edgePoint.y);
-  await expect(page.locator('input[name=label]')).toBeVisible();
+  await openLastRelation(page);
   await page.locator('input[name=label]').fill('optional');
   await page.locator('select[name=line]').selectOption('dashed');
   await page.locator('select[name=arrow]').selectOption('both');
-  await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
+  // Apply closes the relation editor; it is reopened from the edge, like a user would.
+  await page.getByRole('button', { name: 'Áp dụng', exact: true }).click();
+  await expect(page.locator('#detail-panel')).not.toBeVisible();
   const edited = await exportData(page);
   expect(edited.relations.at(-1).style).toMatchObject({ line: 'dashed', arrow: 'both' });
+  await openLastRelation(page);
   await page.locator('select[name=target]').selectOption(edited.relations.at(-1).source);
-  await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
+  await page.getByRole('button', { name: 'Áp dụng', exact: true }).click();
   await expect(page.locator('.form-errors')).toContainText('chính note');
   await discardDraft(page);
   await page.locator('#delete').click();
   expect((await exportData(page)).relations).toHaveLength(2);
-});
-
-test('image opt-in only after click and fresh session resets it', async ({ page }) => {
-  let requests = 0;
-  await page.route('https://example.com/**', async (route) => {
-    requests++;
-    await route.fulfill({
-      status: 200,
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>',
-    });
-  });
-  await sample(page);
-  await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await page.locator('textarea[name=content]').fill('![test](https://example.com/image.svg)');
-  await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
-  await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-  await expect(page.locator('.blocked-image')).toBeVisible();
-  expect(requests).toBe(0);
-  await page.locator('#allow-images').click();
-  await expect(page.locator('.markdown img')).toBeVisible();
-  await expect.poll(() => requests).toBe(1);
-  page.once('dialog', (d) => d.accept());
-  await page.reload();
-  await page.locator('[data-action=example]').click();
-  await selectService(page);
-  await expect(page.locator('#allow-images')).toBeVisible();
 });
 
 test('normalization warning, dirty state and beforeunload only for content', async ({ page }) => {
@@ -320,18 +326,18 @@ test('English workflow import, edit, search and export guards', async ({ page })
   await openSearch(page);
   await page.locator('#search').fill('storage');
   await openRow(page, page.locator('.card-row'));
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await setDraftTitle(page, 'Database Updated');
+  await openEditTab(page);
+  await setDocumentHtml(page, '<p>Database Updated</p>');
   await applyAndContinue(page, page.getByRole('button', { name: 'Apply', exact: true }));
   await expect(page.locator('#save-state')).toContainText('Unsaved changes');
-  await page.locator('textarea[name=content]').fill('# New English Draft');
+  await setDocumentHtml(page, '<h1>New English Draft</h1>');
   await projectAction(page, 'export');
   await expect(page.locator('#modal')).toContainText('Export with unapplied edits?');
   await page.locator('#modal').getByRole('button', { name: 'Cancel', exact: true }).click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('# New English Draft');
+  await expect(page.frameLocator(EDITOR_FRAME).locator('h1')).toHaveText('New English Draft');
   await discardDraft(page);
   const data = await exportData(page);
-  expect(data.cards.find((c) => c.id === 'card-database').title).toBe('Database Updated');
+  expect(data.cards.find((c) => c.id === 'card-database').content).toContain('Database Updated');
   await expect(page.locator('#save-state')).toContainText('Export initiated');
 });
 
@@ -357,8 +363,8 @@ test('wheel zoom and Space drag pan preserve card data', async ({ page }) => {
 test('failed export preserves dirty and Escape cancels connector creation', async ({ page }) => {
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await setDraftTitle(page, 'Must keep');
+  await openEditTab(page);
+  await setDocumentHtml(page, '<p>Must keep</p>');
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await page.evaluate(() => {
     window.originalAnchorClick = HTMLAnchorElement.prototype.click;
@@ -379,28 +385,35 @@ test('failed export preserves dirty and Escape cancels connector creation', asyn
   await page.mouse.move(canvas.x + 100, canvas.y + 100);
   await page.keyboard.press('Escape');
   await page.mouse.up();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   expect((await exportData(page)).relations).toHaveLength(2);
 });
 
-test('Mermaid embedded resources and configuration blocked before rendering', async ({ page }) => {
+test('Mermaid embedded resources and configuration blocked before rendering', async ({
+  page,
+  baseURL,
+}) => {
   const external = [];
+  const origin = new URL(baseURL).origin;
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1:4173') && !r.url().startsWith('blob:'))
-      external.push(r.url());
+    if (!r.url().startsWith(origin) && !r.url().startsWith('blob:')) external.push(r.url());
   });
   await sample(page);
   await selectService(page);
-  const fence = String.fromCharCode(96).repeat(3);
   for (const source of [
     '%%{init: {"themeCSS":"@import url(https://example.com/style.css)"}}%%\nflowchart LR\n A-->B',
     'flowchart LR\n A@{ img: "https://example.com/image.png" }',
   ]) {
-    await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-    await page.locator('textarea[name=content]').fill(fence + 'mermaid\n' + source + '\n' + fence);
+    await openEditTab(page);
+    await setDocumentHtml(
+      page,
+      '<pre><code class="language-mermaid">' + source.replace(/>/g, '&gt;') + '</code></pre>',
+    );
     await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
     await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-    await expect(page.locator('.form-errors')).toContainText('V1 không cho');
+    const reader = page.frameLocator(READER);
+    await expect(reader.locator('p.board-mermaid-status')).toContainText('không được hỗ trợ');
+    await expect(reader.locator('figure.board-mermaid')).toHaveCount(0);
   }
   expect(external).toEqual([]);
 });
@@ -411,15 +424,15 @@ test('English endings example opens, renders and round-trips in both locales', a
   await page.goto('/');
   await locale(page, 'en');
   await page.locator('[data-action=english-example]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(12);
+  await expect(page.locator('.graph-card')).toHaveCount(13);
   await openRow(page, page.locator('.card-row[data-card-id="english-overview"]'));
-  await expect(page.locator('#panel-body')).toContainText('Lộ trình học');
+  await expect(page.frameLocator(READER).locator('body')).toContainText('Lộ trình học');
   await locale(page, 'vi');
   await openRow(page, page.locator('.card-row[data-card-id="english-ed-sounds"]'));
-  await expect(page.locator('#panel-body')).toContainText('/ɪd/');
+  await expect(page.frameLocator(READER).locator('body')).toContainText('/ɪd/');
   const exported = await exportData(page);
-  expect(exported.cards).toHaveLength(12);
-  expect(exported.relations).toHaveLength(12);
+  expect(exported.cards).toHaveLength(13);
+  expect(exported.relations).toHaveLength(13);
   await page.locator('#file-input').setInputFiles({
     name: 'lesson.json',
     mimeType: 'application/json',
@@ -430,15 +443,17 @@ test('English endings example opens, renders and round-trips in both locales', a
   // Sidebar selection intentionally focuses the node; viewport is session state.
   expect({ ...reexported, canvas: exported.canvas }).toEqual(exported);
   await openRow(page, page.locator('.card-row[data-card-id="english-s-sounds"]'));
-  await expect(page.locator('#panel-body')).toContainText('/ɪz/');
+  await expect(page.frameLocator(READER).locator('body')).toContainText('/ɪz/');
   await view(page, 'mind');
+  // 12 text nodes plus the Detail components sample, which keeps its paper-note kind.
   await expect(page.locator('.graph-card[data-node-kind=text]')).toHaveCount(12);
+  await expect(page.locator('.graph-card')).toHaveCount(13);
   expect(exported.extensions['card-atlas:mind-map'].rootId).toBe('english-overview');
   expect(
     exported.relations.filter((r) => r.extensions['card-atlas:mind-map'].kind === 'branch'),
-  ).toHaveLength(11);
+  ).toHaveLength(12);
   await openRow(page, page.locator('.card-row[data-card-id=english-practice]'));
-  await expect(page.locator('#panel-body ol li')).toHaveCount(12);
+  await expect(page.frameLocator(READER).locator('ol li')).toHaveCount(12);
   await page.screenshot({ path: 'planning/design/english-endings-example.png' });
   expect(errors).toEqual([]);
 });
@@ -477,17 +492,22 @@ test('Badges, theme and Fit/Focus preserve project, history and drafts', async (
   const frame = await page.locator('#canvas-region').boundingBox();
   expect(Math.abs(cardBox.x + cardBox.width / 2 - frame.x - frame.width / 2)).toBeLessThan(3);
   expect(Math.abs(cardBox.y + cardBox.height / 2 - frame.y - frame.height / 2)).toBeLessThan(3);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await setDraftTitle(page, 'Unsaved grammar draft');
-  await theme(page);
+  // This legacy fixture has no HTML document, so the unapplied draft is made in the Format tab.
+  // The Format tab docks Detail beside the canvas and hides its header/tools: use the toolbar.
+  await page.locator('#panel-tabs button').nth(2).click();
+  await page.locator('[name=appearance-radius]').fill('24');
+  await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await expectDraftTitle(page, 'Unsaved grammar draft');
+  await expect(page.locator('[name=appearance-radius]')).toHaveValue('24');
   await expect(page.locator('#detail-locale')).toHaveCount(0);
-  await expectDraftTitle(page, 'Unsaved grammar draft');
-  await projectAction(page, 'fit');
+  // Fit leaves the docked draft, so it asks before closing; Cancel keeps the draft untouched.
+  await page.locator('[data-action=fit]').click();
+  await expect(page.locator('#modal')).toContainText('Giữ các chỉnh sửa?');
+  await page.locator('#modal [data-choice=cancel]').click();
+  await expect(page.locator('[name=appearance-radius]')).toHaveValue('24');
   expect(await snapshot()).toEqual(baseline);
-  await theme(page);
+  await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await snapshot()).toEqual(baseline);
   await discardDraft(page);
@@ -496,7 +516,7 @@ test('Badges, theme and Fit/Focus preserve project, history and drafts', async (
   await expect(page.locator('.graph-card')).toHaveCount(0);
 });
 
-test('Focus relation fits both endpoints after panel resize', async ({ page }) => {
+test('Focus relation fits both endpoints with the docked relation editor', async ({ page }) => {
   await sample(page);
   await projectAction(page, 'fit');
   const point = await page.evaluate(async () => {
@@ -506,8 +526,8 @@ test('Focus relation fits both endpoints after panel resize', async ({ page }) =
   const initialFrame = await page.locator('#canvas-region').boundingBox();
   await page.mouse.click(initialFrame.x + point.x, initialFrame.y + point.y);
   await expect(page.locator('input[name=label]')).toBeVisible();
-  await page.locator('[data-action=expand]').click();
-  await projectAction(page, 'focus');
+  // The relation editor is docked (no expand button); Focus is the toolbar action.
+  await page.locator('[data-action=focus]').click();
   const frame = await page.locator('#canvas-region').boundingBox();
   for (const id of ['card-user-api', 'card-user-service']) {
     const box = await page.locator('.graph-card[data-id="' + id + '"]').boundingBox();
@@ -516,8 +536,10 @@ test('Focus relation fits both endpoints after panel resize', async ({ page }) =
     expect(box.y).toBeGreaterThanOrEqual(frame.y);
     expect(box.y + box.height).toBeLessThanOrEqual(frame.y + frame.height);
   }
-  await page.locator('[data-action=close]').click();
-  await expect(page.locator('[data-action=focus]')).toBeEnabled();
+  // Escape dismisses the docked editor together with the relation selection.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detail-panel')).not.toBeVisible();
+  await expect(page.locator('[data-action=focus]')).toBeDisabled();
 });
 
 test('New Project names blank projects and preserves work when replacement is cancelled', async ({
@@ -584,11 +606,13 @@ test('New Project remains visible and usable at smaller desktop widths', async (
 
 test('embedded image upload is portable in JSON and Detail needs no external request', async ({
   page,
+  baseURL,
 }) => {
   const external = [],
     errors = [];
+  const origin = new URL(baseURL).origin;
   page.on('request', (request) => {
-    if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:4173'))
+    if (/^https?:/.test(request.url()) && !request.url().startsWith(origin))
       external.push(request.url());
   });
   page.on('pageerror', (error) => errors.push(error.message));
@@ -596,12 +620,11 @@ test('embedded image upload is portable in JSON and Detail needs no external req
   await sample(page);
   await locale(page, 'en');
   await selectService(page);
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.locator('textarea[name=content]').fill('# Image in JSON');
+  await openEditTab(page);
   await page
-    .locator('#embedded-image-input')
+    .locator(IMAGE_INPUT)
     .setInputFiles({ name: 'english-endings.png', mimeType: 'image/png', buffer: bytes });
-  await expect(page.locator('textarea[name=content]')).toContainText('attachment:image-');
+  await expect(page.frameLocator(EDITOR_FRAME).locator('figure img')).toBeVisible();
   const beforeApply = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
     return store.project.cards.find((c) => c.id === 'card-user-service').extensions?.[
@@ -610,11 +633,15 @@ test('embedded image upload is portable in JSON and Detail needs no external req
   });
   expect(beforeApply).toBeUndefined();
   await theme(page);
-  await expect(page.locator('.attachment-row')).toContainText('english-endings.png');
   await applyAndContinue(page, page.getByRole('button', { name: 'Apply', exact: true }));
   await page.getByRole('button', { name: 'Overview', exact: true }).click();
   await expect
-    .poll(() => page.locator('.embedded-image').evaluate((image) => image.naturalWidth))
+    .poll(() =>
+      page
+        .frameLocator(READER)
+        .locator('img')
+        .evaluate((image) => image.naturalWidth),
+    )
     .toBe(640);
   const exported = await exportData(page);
   const card = exported.cards.find((c) => c.id === 'card-user-service');
@@ -634,7 +661,12 @@ test('embedded image upload is portable in JSON and Detail needs no external req
   await page.locator('[data-choice=apply]').click();
   await selectService(page);
   await expect
-    .poll(() => page.locator('.embedded-image').evaluate((image) => image.naturalWidth))
+    .poll(() =>
+      page
+        .frameLocator(READER)
+        .locator('img')
+        .evaluate((image) => image.naturalWidth),
+    )
     .toBe(640);
   expect(await exportData(page)).toEqual(exported);
   await theme(page);
@@ -649,50 +681,49 @@ test('embedded image drafts cancel, removal undoes and SVG upload is rejected', 
   const png = await fs.readFile('tests/fixtures/english-endings.png');
   await sample(page);
   await selectService(page);
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  const original = await page.locator('textarea[name=content]').inputValue();
-  await page.locator('#embedded-image-input').setInputFiles({
+  await openEditTab(page);
+  const editorImages = page.frameLocator(EDITOR_FRAME).locator('img');
+  const readerImages = page.frameLocator(READER).locator('img');
+  await expect(editorImages).toHaveCount(0);
+  await page.locator(IMAGE_INPUT).setInputFiles({
     name: 'bad.svg',
     mimeType: 'image/svg+xml',
     buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
   });
-  await expect(page.locator('#toast')).toContainText('Ảnh không hợp lệ');
-  await expect(page.locator('textarea[name=content]')).toHaveValue(original);
+  await expect(page.locator('.block-editor-notice')).toContainText('Ảnh không hợp lệ');
+  await expect(editorImages).toHaveCount(0);
   await page
-    .locator('#embedded-image-input')
+    .locator(IMAGE_INPUT)
     .setInputFiles({ name: 'chart.png', mimeType: 'image/png', buffer: png });
-  await expect(page.locator('.attachment-row')).toHaveCount(1);
+  await expect(editorImages).toHaveCount(1);
   await discardDraft(page);
-  await expect(page.locator('.attachment-row')).toHaveCount(0);
-  await expect(page.locator('textarea[name=content]')).toHaveValue(original);
-  await page.locator('textarea[name=content]').fill('# Chart');
+  await expect(editorImages).toHaveCount(0);
+  await setDocumentHtml(page, '<h1>Chart</h1>');
   await page
-    .locator('#embedded-image-input')
+    .locator(IMAGE_INPUT)
     .setInputFiles({ name: 'chart.png', mimeType: 'image/png', buffer: png });
-  await expect(page.locator('.attachment-row')).toHaveCount(1);
+  await expect(editorImages).toHaveCount(1);
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-  await expect(page.locator('.embedded-image')).toBeVisible();
+  await expect(readerImages).toBeVisible();
   await projectAction(page, 'undo');
-  await expect(page.locator('.embedded-image')).toHaveCount(0);
+  await expect(readerImages).toHaveCount(0);
   await projectAction(page, 'redo');
-  await expect(page.locator('.embedded-image')).toBeVisible();
-  await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();
-  await page.locator('[data-remove-image]').click();
-  await expect(page.locator('textarea[name=content]')).not.toContainText('attachment:');
+  await expect(readerImages).toBeVisible();
+  await openEditTab(page);
+  await editorImages.click();
+  await page.keyboard.press('Delete');
+  await expect(editorImages).toHaveCount(0);
   await applyAndContinue(page, page.getByRole('button', { name: 'Áp dụng', exact: true }));
   await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-  await expect(page.locator('.embedded-image')).toHaveCount(0);
+  await expect(readerImages).toHaveCount(0);
   await projectAction(page, 'undo');
-  await expect(page.locator('.embedded-image')).toBeVisible();
+  await expect(readerImages).toBeVisible();
 });
 
 test('Card action opens overview without movement and click image fits naturally', async ({
   page,
 }) => {
-  await page.route('**/assets/data/english-endings-example.json', (route) =>
-    route.fulfill({ contentType: 'application/json', body: legacyEnglish }),
-  );
   await page.goto('/');
   await page.locator('[data-action=english-example]').click();
   const snapshot = () =>
@@ -701,21 +732,22 @@ test('Card action opens overview without movement and click image fits naturally
       return { project: store.project, undo: store.undoStack.length, dirty: store.dirty };
     });
   const before = await snapshot();
-  const open = page.locator('.graph-card[data-id="english-overview"] .card-open');
+  const open = page.locator('.graph-card[data-id="english-overview-detail-components"] .card-open');
   await open.click();
-  await expect(page.locator('#panel-title')).toHaveText('Đuôi -s/-es và -ed');
+  await expect(page.locator('#panel-title')).toHaveText('Thành phần Detail');
   await expect(page.getByRole('button', { name: 'Tổng quan', exact: true })).toHaveClass(/active/);
-  await expect(page.locator('.diagram svg')).toBeVisible();
-  const image = page.locator('.embedded-image');
+  const reader = page.frameLocator(READER);
+  await expect(reader.locator('figure.board-mermaid svg')).toBeVisible();
+  const image = reader.locator('img').first();
   await image.scrollIntoViewIfNeeded();
-  await expect.poll(() => image.evaluate((i) => i.naturalWidth)).toBe(640);
+  await expect.poll(() => image.evaluate((i) => i.naturalWidth)).toBe(240);
   await image.hover();
   await expect(page.locator('.image-preview')).toHaveCount(0);
   await image.click();
   const preview = page.locator('.image-preview');
   await expect(preview).toBeVisible();
-  await expect(page.locator('.image-preview-image')).toHaveCSS('width', '640px');
-  await expect(page.locator('.image-preview-image')).toHaveCSS('height', '280px');
+  await expect(page.locator('.image-preview-image')).toHaveCSS('width', '240px');
+  await expect(page.locator('.image-preview-image')).toHaveCSS('height', '163px');
   await expect(preview).toContainText('100%');
   const box = await preview.boundingBox();
   expect(box.x).toBeGreaterThanOrEqual(0);
@@ -724,21 +756,18 @@ test('Card action opens overview without movement and click image fits naturally
   await page.keyboard.press('Escape');
   await expect(preview).toHaveCount(0);
   await theme(page);
-  await expect(page.locator('.diagram svg')).toBeVisible();
-  await page.locator('.embedded-image').scrollIntoViewIfNeeded();
-  const imageBox = await page.locator('.embedded-image').boundingBox();
-  await page.mouse.move(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
-  await page.locator('.embedded-image').click();
+  await expect(reader.locator('figure.board-mermaid svg')).toBeVisible();
+  await image.scrollIntoViewIfNeeded();
+  await image.click();
   await expect(preview).toBeVisible();
   await page.screenshot({ path: 'planning/design/card-image-hover-dark.png' });
   await page.keyboard.press('Escape');
   await expect(preview).toHaveCount(0);
   expect(await snapshot()).toEqual(before);
   await locale(page, 'en');
-  await expect(page.locator('.graph-card[data-id="english-overview"] .card-open')).toHaveAttribute(
-    'aria-label',
-    'Open Detail: Đuôi -s/-es và -ed',
-  );
+  await expect(
+    page.locator('.graph-card[data-id="english-overview-detail-components"] .card-open'),
+  ).toHaveAttribute('aria-label', 'Open Detail: Thành phần Detail');
 });
 
 test('Oversized click image defaults Fit and explicit 100 percent scrolls', async ({ page }) => {
@@ -755,10 +784,17 @@ test('Oversized click image defaults Fit and explicit 100 percent scrolls', asyn
     'Understanding the complete authentication workflow across several services';
   project.cards[0].summary =
     'This card describes authentication, authorization and the responsibility of each service in a distributed project.';
-  project.cards[0].content = '![Large](attachment:image-large)';
+  project.cards[0].content = 'Large';
   project.cards[0].extensions = {
     'card-atlas:images': {
       'image-large': { name: 'large.png', mimeType: 'image/png', data: imageData },
+    },
+    'card-atlas:document': {
+      version: 1,
+      format: 'html-bs5',
+      components: [
+        { tag: 'img', attributes: { src: 'attachment:image-large', alt: 'Large' }, children: [] },
+      ],
     },
   };
   await page.locator('#file-input').setInputFiles({
@@ -772,9 +808,9 @@ test('Oversized click image defaults Fit and explicit 100 percent scrolls', asyn
     '-webkit-line-clamp',
     '2',
   );
-  const imageBox = await page.locator('.embedded-image').boundingBox();
-  await page.mouse.move(imageBox.x + imageBox.width / 2, imageBox.y + imageBox.height / 2);
-  await page.locator('.embedded-image').click();
+  const image = page.frameLocator(READER).locator('img');
+  await expect.poll(() => image.evaluate((i) => i.naturalWidth)).toBe(1800);
+  await image.click();
   const fitBox = await page.locator('.image-preview-image').boundingBox();
   expect(fitBox.width).toBeLessThanOrEqual(1080);
   expect(fitBox.height).toBeLessThanOrEqual(675);
@@ -799,41 +835,39 @@ test('Oversized click image defaults Fit and explicit 100 percent scrolls', asyn
   await expect(page.locator('.image-preview')).toHaveCount(0);
 });
 
-test('Writing workspace inherits global locale, preserves caret across theme and previews safely', async ({
+test('Writing workspace inherits global locale, preserves scroll across theme and previews safely', async ({
   page,
 }) => {
   await sample(page);
   await locale(page, 'en');
   await selectService(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  const input = page.locator('textarea[name=content]');
+  await openEditTab(page);
+  await page.locator('[data-editor-mode=html]').click();
+  const input = page.locator('[data-editor-source]');
   const text =
-    '# Draft document\n\n## First section\n\nUniqueInsideBodyOnly\n\n## Second section\n\n' +
-    'Long paragraph.\n\n'.repeat(100);
+    '<h1>Draft document</h1><h2>First section</h2><p>UniqueInsideBodyOnly</p><h2>Second section</h2>' +
+    '<p>Long paragraph.</p>'.repeat(100);
   await input.fill(text);
-  await input.evaluate(async (e) => {
-    e.selectionStart = 80;
-    e.selectionEnd = 90;
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    e.scrollTop = 250;
-  });
+  // The source editor grows with its text, so the panel body is the scroll container.
+  const body = page.locator('#panel-body');
+  await body.evaluate((e) => (e.scrollTop = 250));
   const before = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
     return { project: store.project, undo: store.undoStack.length };
   });
   await theme(page);
-  expect(await input.evaluate((e) => [e.selectionStart, e.selectionEnd, e.scrollTop])).toEqual([
-    80, 90, 250,
-  ]);
-  expect(await input.evaluate((e) => [e.selectionStart, e.selectionEnd, e.scrollTop])).toEqual([
-    80, 90, 250,
-  ]);
-  await page.locator('#writing-toggle').click();
+  expect(await body.evaluate((e) => e.scrollTop)).toBe(250);
+  await expect(page.locator('#html-writing-toggle')).toHaveAttribute(
+    'aria-label',
+    'Focused writing',
+  );
+  await page.locator('#html-writing-toggle').click();
   await expect(page.locator('html')).toHaveClass(/writing-mode/);
   expect((await input.boundingBox()).width).toBeGreaterThan(700);
-  await page.locator('#draft-preview-toggle').click();
-  await expect(page.locator('.draft-preview')).toContainText('UniqueInsideBodyOnly');
-  await expect(page.locator('.document-contents button')).toHaveCount(3);
+  await page.locator('[data-editor-mode=visual]').click();
+  await expect(page.frameLocator(EDITOR_FRAME).locator('p').first()).toHaveText(
+    'UniqueInsideBodyOnly',
+  );
   expect(
     await page.evaluate(async () => {
       const { store } = await import('/assets/js/app.js');
@@ -841,16 +875,11 @@ test('Writing workspace inherits global locale, preserves caret across theme and
     }),
   ).toEqual(before);
   await page.screenshot({ path: 'planning/design/writing-preview-dark.png' });
-  await page.locator('#draft-preview-toggle').click();
-  await expect(input).toHaveValue(text);
-  expect(await input.evaluate((e) => [e.selectionStart, e.selectionEnd])).toEqual([80, 90]);
-  await page.locator('#template-select').selectOption('guide');
-  await expect(input).toHaveValue(
-    text + '\n\n# Guide\n\n## Goal\n\n## Prerequisites\n\n## Steps\n\n## Verify results\n\n',
-  );
+  await page.locator('[data-editor-mode=html]').click();
+  await expect(input).toHaveText(text);
   await page.locator('#writing-exit').click();
   await expect(page.locator('html')).not.toHaveClass(/writing-mode/);
-  await applyAndContinue(page, page.locator('.editor [type=submit]'));
+  await applyAndContinue(page, page.locator('#panel-body [type=submit]'));
   await page.locator('[data-action=close]').click();
   await openSearch(page);
   await page.locator('#search').fill('UniqueInsideBodyOnly');
@@ -858,59 +887,33 @@ test('Writing workspace inherits global locale, preserves caret across theme and
   await expect(page.locator('.search-excerpt mark')).toHaveText('UniqueInsideBodyOnly');
 });
 
-test('Markdown export includes draft text and embedded images without changing project', async ({
-  page,
-}) => {
-  await page.route('**/assets/data/english-endings-example.json', (route) =>
-    route.fulfill({ contentType: 'application/json', body: legacyEnglish }),
-  );
-  await page.goto('/');
-  await page.locator('[data-action=english-example]').click();
-  await openRow(page, page.locator('.card-row[data-card-id="english-overview"]'));
-  await page.locator('#panel-tabs button').nth(1).click();
-  const promise = page.waitForEvent('download');
-  await page.locator('#download-markdown').click();
-  const download = await promise;
-  const content = await fs.readFile(await download.path(), 'utf8');
-  expect(download.suggestedFilename()).toMatch(/\.md$/);
-  expect(content).toContain('data:image/png;base64,');
-  expect(content).not.toContain('attachment:');
-});
-
 test('Local recovery is opt-in, restores draft after reload and deletes data when disabled', async ({
   page,
 }) => {
+  const recoveredSource = () =>
+    page.evaluate(async () => {
+      const { readRecovery } = await import('/assets/js/store/recovery.js');
+      return (await readRecovery())?.editorSource?.source;
+    });
+  const draft = '<p>Unapplied recovery draft</p>';
   await sample(page);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   await selectService(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('textarea[name=content]').fill('# Unapplied recovery draft');
+  await openEditTab(page);
+  await page.locator('[data-editor-mode=html]').click();
+  await page.locator('[data-editor-source]').fill(draft);
   await projectAction(page, 'recovery');
   await page.locator('[data-choice=enable]').click();
   await expect(page.locator('#recovery-status')).toContainText('khôi phục');
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const { readRecovery } = await import('/assets/js/store/recovery.js');
-        return (await readRecovery())?.draft?.content;
-      }),
-    )
-    .toBe('# Unapplied recovery draft');
+  await expect.poll(recoveredSource).toBe(draft);
   page.on('dialog', (dialog) => dialog.accept());
   await page.reload();
   await expect(page.locator('[data-choice=restore]')).toBeVisible();
   await page.locator('[data-choice=restore]').click();
-  await expect(page.locator('textarea[name=content]')).toHaveValue('# Unapplied recovery draft');
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('[data-editor-source]')).toHaveText(draft);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await discardDraft(page);
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const { readRecovery } = await import('/assets/js/store/recovery.js');
-        return (await readRecovery())?.draft?.content;
-      }),
-    )
-    .not.toBe('# Unapplied recovery draft');
+  await expect.poll(recoveredSource).not.toBe(draft);
   await projectAction(page, 'recovery');
   await page.locator('[data-choice=disable]').click();
   await expect.poll(() => page.evaluate(() => localStorage.length)).toBe(0);
@@ -932,26 +935,24 @@ test('Recovery failure is visible and export remains available', async ({ page }
   await page.locator('[data-choice=enable]').click();
   await expect(page.locator('#recovery-status')).toContainText('Không lưu');
   const data = await exportData(page);
-  expect(data.cards).toHaveLength(3);
+  expect(data.cards).toHaveLength(4);
 });
 
-test('Format shares draft, previews appearance and applies one undo with portable JSON', async ({
+test('Format previews appearance in the draft and applies one undo with portable JSON', async ({
   page,
 }) => {
   await sample(page);
   await selectService(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  await setDraftTitle(page, 'Styled service');
+  // The Format tab docks Detail beside the canvas and hides its header/tools: use the toolbar.
   await page.locator('#panel-tabs button').nth(2).click();
   await expect(page.locator('#modal')).not.toBeVisible();
   await page.locator('[name=width]').fill('360');
   await page.locator('[name=height]').fill('230');
   await page.locator('[name=appearance-radius]').fill('24');
   await page.locator('[name=appearance-borderWidth]').fill('3');
-  await setDraftFontSize(page, '18');
   await page.locator('[name=appearance-align]').selectOption('center');
   await expect(page.locator('#format-card-preview .graph-card')).toHaveCSS('border-radius', '24px');
-  await expect(page.locator('#format-card-preview h3')).toHaveText('Styled service');
+  await expect(page.locator('#format-card-preview h3')).toHaveText('User Service');
   await expect(page.locator('#cards-layer .graph-card[data-id="card-user-service"]')).toHaveCSS(
     'width',
     '260px',
@@ -961,61 +962,58 @@ test('Format shares draft, previews appearance and applies one undo with portabl
   const card = page.locator('#cards-layer .graph-card[data-id="card-user-service"]');
   await expect(card).toHaveCSS('width', '360px');
   await expect(card).toHaveCSS('border-radius', '24px');
-  await expect(card.locator('h3')).toHaveCSS('font-size', '18px');
-  await projectAction(page, 'undo');
+  await page.locator('[data-action=undo]').first().click();
   await expect(card).toHaveCSS('width', '260px');
   await expect(card.locator('h3')).toHaveText('User Service');
-  await projectAction(page, 'redo');
+  await page.locator('[data-action=redo]').first().click();
+  await expect(card).toHaveCSS('width', '360px');
   const data = await exportData(page);
   expect(
     data.cards.find((c) => c.id === 'card-user-service').extensions['card-atlas:appearance'].radius,
   ).toBe(24);
+  // Undo/Redo close the docked Format panel; reopen it from the card.
+  await card.locator('.card-open').click();
   await page.locator('#panel-tabs button').nth(2).click();
   await page.locator('[name=appearance-radius]').fill('40');
   await discardDraft(page);
   await expect(page.locator('[name=appearance-radius]')).toHaveValue('24');
-  await locale(page, 'en');
-  await theme(page);
+  await page.locator('#locale').selectOption('en');
+  await page.locator('#theme-toggle').click();
   await page.screenshot({ path: 'planning/design/detail-format-dark.png' });
-  await expect(page.locator('#panel-tabs button').nth(2)).toHaveText('Định dạng');
+  await expect(page.locator('#panel-tabs button').nth(2)).toHaveText('Format');
 });
 
-test('Text toolbar formats selection and colored text remains safe in preview and overview', async ({
+test('Text toolbar formats selection and colored text remains safe in preview and reader', async ({
   page,
 }) => {
   await sample(page);
   await selectService(page);
-  await page.locator('#panel-tabs button').nth(1).click();
-  const text = page.locator('textarea[name=content]');
-  await text.fill('Important');
-  await text.evaluate((e) => {
-    e.selectionStart = 0;
-    e.selectionEnd = 9;
-  });
-  await page.locator('[data-text-format=bold]').click();
-  await expect(text).toHaveValue('**Important**');
-  await text.fill('Important');
-  await text.evaluate((e) => {
-    e.selectionStart = 0;
-    e.selectionEnd = 9;
-  });
-  await page.locator('[data-text-format=color]').click();
-  await expect(text).toHaveValue('[Important]{color:#d34f45}');
-  await page.locator('#draft-preview-toggle').click();
-  await expect(page.locator('.draft-preview [data-text-color]')).toHaveCSS(
-    'color',
-    'rgb(211, 79, 69)',
+  await openEditTab(page);
+  // A style outside the allowed list is refused by the editor: it stays in source mode.
+  await page.locator('[data-editor-mode=html]').click();
+  await page
+    .locator('[data-editor-source]')
+    .fill('<p><span style="color:red;position:fixed">Bad</span></p>');
+  await page.locator('[data-editor-mode=visual]').click();
+  await expect(page.locator('[data-editor-mode=html]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator(SUBMIT)).toBeDisabled();
+  await setDocumentHtml(
+    page,
+    '<p><span style="color:#d34f45">Important</span></p>' +
+      '<p>&lt;img src=x onerror=alert(1)&gt;</p><p>Plain</p>',
   );
-  await page.locator('#draft-preview-toggle').click();
-  await text.fill(
-    '[Important]{color:#d34f45}\n\n[Bad]{color:red;position:fixed}\n\n[<img src=x onerror=alert(1)>]{color:#123456}',
-  );
-  await applyAndContinue(page, page.locator('.editor [type=submit]'));
+  const editor = page.frameLocator(EDITOR_FRAME);
+  await expect(editor.locator('span').first()).toHaveCSS('color', 'rgb(211, 79, 69)');
+  const plain = editor.locator('p', { hasText: /^Plain$/ });
+  await plain.dblclick();
+  await page.keyboard.press('Control+a');
+  await page.locator('.gjs-rte-toolbar [data-locale-key=blockBold]').click();
+  await expect(plain.locator('b, strong')).toHaveText('Plain');
+  await applyAndContinue(page, page.locator('#panel-body [type=submit]'));
   await page.locator('#panel-tabs button').nth(0).click();
-  await expect(page.locator('.markdown [data-text-color]').first()).toHaveCSS(
-    'color',
-    'rgb(211, 79, 69)',
-  );
-  await expect(page.locator('.markdown img')).toHaveCount(0);
-  await expect(page.locator('.markdown')).toContainText('color:red;position:fixed');
+  const reader = page.frameLocator(READER);
+  await expect(reader.locator('span').first()).toHaveCSS('color', 'rgb(211, 79, 69)');
+  await expect(reader.locator('b, strong')).toHaveText('Plain');
+  await expect(reader.locator('img')).toHaveCount(0);
+  await expect(reader.locator('body')).toContainText('<img src=x onerror=alert(1)>');
 });

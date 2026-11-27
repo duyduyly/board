@@ -57,7 +57,8 @@ groups; overview font labels and controls share grid cells. Hidden groups stay h
 and container queries collapse short-field grids on narrow panels. Inspector dismissal
 uses capture outside-pointer/keyboard activation: clean state closes synchronously and
 lets outside controls run; dirty state consumes that activation and calls the existing
-guard once. Modal/active-gesture interactions are excluded; Cancel retains draft and
+guard once; after Discard/valid Apply a toast (`inspectorRepeatAction`) asks the user to repeat
+the consumed action. Modal/active-gesture interactions are excluded; Cancel retains draft and
 Discard/valid Apply closes. No pointer listener per card and no command on clean close.
 
 E047 applies the approved Pencil Notebook appearance through `assets/css/notebook.css`,

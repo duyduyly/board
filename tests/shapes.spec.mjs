@@ -1,9 +1,51 @@
-import { discardDraft } from './ui-driver.mjs';
 import { view as switchMapView } from './ui-driver.mjs';
-import { applyAndContinue } from './ui-driver.mjs';
-import { setDraftTitle, setDraftFontSize } from './overview-test-helpers.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
+const FORMAT_TAB = 2;
+const ALL_SHAPES = [
+  'rectangle',
+  'rounded',
+  'square',
+  'circle',
+  'ellipse',
+  'diamond',
+  'star',
+  'heart',
+  'octagon',
+  'arrow',
+  'isosceles-triangle',
+  'right-triangle',
+  'triangle',
+  'hexagon',
+];
+// Title/summary typography is edited in the canvas overview popup, which commits on its own
+// (it is no longer part of the Detail Format draft). Keyboard path keeps overlapping cards reachable.
+async function openOverview(page, card, field) {
+  await card.locator('[data-overview-field="' + field + '"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#card-overview-editor')).toBeVisible();
+  await page.locator('#overview-field').selectOption(field);
+}
+async function setCanvasOverview(page, card, field, { size, text }) {
+  await openOverview(page, card, field);
+  if (text !== undefined) await page.locator('#overview-text').fill(text);
+  if (size !== undefined) await page.locator('#overview-size').fill(size);
+  await page.locator('[data-overview-apply]').click();
+  await expect(page.locator('#card-overview-editor')).not.toBeVisible();
+}
+// The Format tab docks Detail beside the canvas; its Apply commits one command and closes Detail.
+async function openFormat(page, card) {
+  await card.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(FORMAT_TAB).click();
+  await expect(page.locator('#format-inspector')).toBeVisible();
+}
+async function applyFormat(page) {
+  await page.locator('#panel-body form button[type=submit]').click();
+  await expect(page.locator('#detail-panel')).toBeHidden();
+}
+const undoDepth = (page) =>
+  page.evaluate(async () => (await import('/assets/js/app.js')).store.undoStack.length);
 const open = async (page) => {
   await page.goto('/');
   await page.locator('[data-template=architecture]').click();
@@ -15,25 +57,10 @@ test('basic shapes share Canvas and Format geometry, preserve data and portable 
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
-  await page.locator('.graph-card[data-id=card-user-service]').focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Định dạng', exact: true }).click();
-  for (const shape of [
-    'rectangle',
-    'rounded',
-    'square',
-    'circle',
-    'ellipse',
-    'diamond',
-    'star',
-    'heart',
-    'octagon',
-    'arrow',
-    'isosceles-triangle',
-    'right-triangle',
-    'triangle',
-    'hexagon',
-  ]) {
+  const card = page.locator('.graph-card[data-id=card-user-service]');
+  await setCanvasOverview(page, card, 'title', { size: '48' });
+  await openFormat(page, card);
+  for (const shape of ALL_SHAPES) {
     await page.locator('[name=appearance-shape]').selectOption(shape);
     await expect(page.locator('#format-card-preview .graph-card')).toHaveAttribute(
       'data-shape',
@@ -41,10 +68,7 @@ test('basic shapes share Canvas and Format geometry, preserve data and portable 
     );
     await expect(page.locator('#format-card-preview polygon')).toHaveCount(1);
   }
-  await setDraftFontSize(page, '48');
-  await applyAndContinue(page, page.locator('#panel-body form button[type=submit]'));
-  await page.locator('[data-action=close]').click();
-  const card = page.locator('.graph-card[data-id=card-user-service]');
+  await applyFormat(page);
   await expect(card).toHaveAttribute('data-shape', 'hexagon');
   await expect(card.locator('.card-summary')).toHaveCount(0);
   const snapshot = await page.evaluate(async () => {
@@ -60,6 +84,7 @@ test('basic shapes share Canvas and Format geometry, preserve data and portable 
 });
 test('image palette, compact shapes, transparent theme and responsive navigation preserve attachments', async ({
   page,
+  baseURL,
 }) => {
   test.setTimeout(90000);
   page.setDefaultTimeout(5000);
@@ -67,8 +92,7 @@ test('image palette, compact shapes, transparent theme and responsive navigation
   page.on('pageerror', (e) => errors.push(e.message));
   const requests = [];
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1:4173') && !r.url().startsWith('data:'))
-      requests.push(r.url());
+    if (!r.url().startsWith(baseURL) && !r.url().startsWith('data:')) requests.push(r.url());
   });
   await open(page);
   const source = JSON.parse(await fs.readFile('assets/data/node-transfer-example.json', 'utf8'));
@@ -88,34 +112,22 @@ test('image palette, compact shapes, transparent theme and responsive navigation
   await expect
     .poll(() => card.locator('img').evaluate((el) => el.complete && el.naturalWidth > 0))
     .toBe(true);
-  await card.focus();
-  await page.keyboard.press('Enter');
-  await page.locator('#panel-tabs button').nth(2).click();
-  for (const shape of [
-    'rectangle',
-    'rounded',
-    'square',
-    'circle',
-    'ellipse',
-    'diamond',
-    'star',
-    'heart',
-    'octagon',
-    'arrow',
-    'isosceles-triangle',
-    'right-triangle',
-    'triangle',
-    'hexagon',
-  ]) {
+  await openFormat(page, card);
+  for (const shape of ALL_SHAPES) {
     await page.locator('[name=appearance-shape]').selectOption(shape);
-    await expect(page.locator('#format-card-preview img'), `preview image for ${shape}`).toBeVisible();
-    await expect(page.locator('#format-card-preview .card-summary'), `preview text for ${shape}`).toBeVisible();
+    await expect(
+      page.locator('#format-card-preview img'),
+      `preview image for ${shape}`,
+    ).toBeVisible();
+    await expect(
+      page.locator('#format-card-preview .card-summary'),
+      `preview text for ${shape}`,
+    ).toBeVisible();
   }
   await page.locator('[name=appearance-backgroundTransparent]').check();
   await page.locator('[name=appearance-borderTransparent]').check();
   await page.locator('[name=appearance-sizeMode]').selectOption('fit');
-  await page.locator('#panel-body form button[type=submit]').click();
-  await expect(page.locator('#detail-panel')).not.toBeVisible();
+  await applyFormat(page);
   await page.locator('#locale').selectOption('en');
   await page.locator('#theme-toggle').click();
   await switchMapView(page, 'mind');
@@ -252,22 +264,13 @@ test('font72 Fit text is atomic, survives locale/theme and round-trip; overflow 
   await page.locator('#locale').selectOption('en');
   await page.locator('[data-palette-shape=triangle]').click();
   const card = page.locator('.graph-card[data-shape=triangle]');
-  await card.focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Format', exact: true }).click();
-  await setDraftFontSize(page, '72');
+  await setCanvasOverview(page, card, 'title', { size: '72' });
+  await openFormat(page, card);
   await page.locator('[name=appearance-sizeMode]').selectOption('fit');
   const width = await page.locator('[name=width]').inputValue();
   expect(Number(width)).toBeGreaterThan(240);
-  await expect(page.locator('#detail-locale')).toHaveCount(0);
-  expect(Number(await page.locator('[name=width]').inputValue())).toBeCloseTo(Number(width), 8);
-  await page.locator('#detail-theme').click();
-  expect(Number(await page.locator('[name=width]').inputValue())).toBeCloseTo(Number(width), 8);
-  const history = await page.evaluate(async () => {
-    const { store } = await import('/assets/js/app.js');
-    return store.undoStack.length;
-  });
-  await applyAndContinue(page, page.locator('#panel-body form button[type=submit]'));
+  const history = await undoDepth(page);
+  await applyFormat(page);
   const applied = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
     const { stage, serialize } = await import('/assets/js/json/validator.js');
@@ -279,21 +282,28 @@ test('font72 Fit text is atomic, survives locale/theme and round-trip; overflow 
   });
   expect(applied.history).toBe(history + 1);
   expect(applied.result.errors).toEqual([]);
+  expect(applied.size.width).toBeCloseTo(Number(width), 8);
   expect(
     applied.result.project.cards.at(-1).extensions['card-atlas:typography'].title.fontSize,
   ).toBe(72);
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await setDraftTitle(page, 'Very long title '.repeat(200));
-  await applyAndContinue(page, page.locator('#panel-body form button[type=submit]'));
-  await expect(page.locator('.form-errors').first()).toContainText('cannot fit');
+  // The fitted size is model data: locale and theme switches must not change it.
+  await page.locator('#locale').selectOption('vi');
+  await page.locator('#locale').selectOption('en');
+  await page.locator('#theme-toggle').click();
   expect(
-    await page.evaluate(async () => {
-      const { store } = await import('/assets/js/app.js');
-      return store.undoStack.length;
-    }),
-  ).toBe(applied.history);
-  await discardDraft(page);
-  await page.locator('[data-action=close]').click();
+    await page.evaluate(
+      async () => (await import('/assets/js/app.js')).store.project.cards.at(-1).size,
+    ),
+  ).toEqual(applied.size);
+  // A title that cannot fit the maximum frame is rejected by the canvas editor without a commit.
+  await openOverview(page, card, 'title');
+  await page.locator('#overview-text').fill('Very long title '.repeat(200));
+  await page.locator('[data-overview-apply]').click();
+  await expect(page.locator('#card-overview-editor')).toBeVisible();
+  await expect(page.locator('#card-overview-editor [role=alert]')).toBeVisible();
+  expect(await undoDepth(page)).toBe(applied.history);
+  await page.locator('[data-overview-cancel]').click();
+  await expect(page.locator('#card-overview-editor')).not.toBeVisible();
   await page.locator('[data-action=fit]').click();
   await page.screenshot({ path: 'planning/design/feedback-03-fit-dark.png' });
 });
@@ -344,12 +354,10 @@ test('bundled shapes import, polygon edges and corner hit areas match; Mind Fit 
   await switchMapView(page, 'mind');
   await page.locator('[data-action=fit]').click();
   const card = page.locator('.graph-card[data-id=shape-circle]');
-  await card.focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Định dạng', exact: true }).click();
-  await setDraftFontSize(page, '72');
+  await setCanvasOverview(page, card, 'title', { size: '72' });
+  await openFormat(page, card);
   await page.locator('[name=appearance-sizeMode]').selectOption('fit');
-  await applyAndContinue(page, page.locator('#panel-body form button[type=submit]'));
+  await applyFormat(page);
   const result = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
     const { geometry } = await import('/assets/js/graph/mind-map.js');
@@ -362,8 +370,8 @@ test('bundled shapes import, polygon edges and corner hit areas match; Mind Fit 
   });
   expect(result.card).toEqual({ width: 280, height: 220 });
   expect(result.mind.width).toBe(result.mind.height);
-  expect(result.history).toBe(1);
-  await page.locator('[data-action=close]').click();
+  // One canvas typography edit plus one Format Apply, each a single Undo step.
+  expect(result.history).toBe(2);
   await page.locator('[data-action=fit]').click();
   const fitTitle = await page.locator('.graph-card[data-id=shape-circle] h3').evaluate((el) => ({
     text: el.textContent,

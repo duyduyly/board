@@ -601,6 +601,7 @@ export default {
   layoutOverlap: '{count} note pairs overlap; inspect and adjust them manually.',
   layoutSpread:
     'Many branches or large notes make the map spread out. Use Fit, zoom and Focus to inspect each area.',
+  inspectorRepeatAction: 'Your edits are resolved. Click the action you wanted again.',
   previewCancelledSwitch: 'Layout preview cancelled when switching views.',
   layoutApplied: 'Layout applied; one Undo restores the previous positions.',
   hiddenNodes: '{count} notes collapsed',

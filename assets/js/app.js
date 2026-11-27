@@ -289,6 +289,7 @@ const inspector = createFormatInspector({
               !selectionLocked(store.project, { kind: 'relation', id: relation.id }),
           ).length,
   }),
+  onOutsideClose: () => toast('inspectorRepeatAction'),
   guard: async () => {
     if (overviewEditor.dirty) {
       const choice = await dialog('draftTitle', () => '<p>' + esc(t('draftBody')) + '</p>', [

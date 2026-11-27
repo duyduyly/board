@@ -596,6 +596,7 @@ export default {
   layoutOverlap: 'Có {count} cặp note chồng nhau; hãy kiểm tra và chỉnh thủ công.',
   layoutSpread:
     'Bản đồ trải rộng do nhiều nhánh hoặc note lớn. Dùng Vừa màn hình, zoom và Tập trung để đọc từng vùng.',
+  inspectorRepeatAction: 'Đã xử lý chỉnh sửa. Hãy bấm lại thao tác bạn muốn làm.',
   previewCancelledSwitch: 'Đã hủy preview khi đổi view.',
   layoutApplied: 'Đã áp dụng bố trí; một Undo sẽ khôi phục vị trí trước đó.',
   hiddenNodes: '{count} note đang thu gọn',

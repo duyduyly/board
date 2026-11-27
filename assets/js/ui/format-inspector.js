@@ -18,6 +18,7 @@ export function createFormatInspector({
   context,
   dirty,
   canDismiss,
+  onOutsideClose,
 }) {
   const host = document.querySelector('#format-inspector');
   const tabs = document.querySelector('#inspector-tabs');
@@ -276,11 +277,13 @@ export function createFormatInspector({
     document.documentElement.classList.remove('inspector-open');
   }
   async function close() {
-    if (closing) return;
+    if (closing) return false;
     closing = true;
     try {
-      if (globalDirty() && !(await guardGlobal())) return;
-      if (await guard()) hide();
+      if (globalDirty() && !(await guardGlobal())) return false;
+      if (!(await guard())) return false;
+      hide();
+      return true;
     } finally {
       closing = false;
     }
@@ -299,7 +302,8 @@ export function createFormatInspector({
       event.preventDefault();
       event.stopImmediatePropagation();
       suppressClick = event.type === 'pointerdown';
-      void close();
+      // The consumed command did not run; tell the user to repeat it after the draft is resolved.
+      void close().then((closed) => closed && onOutsideClose?.());
     } else {
       // Close synchronously so a deliberate outside control can run normally.
       hide();
