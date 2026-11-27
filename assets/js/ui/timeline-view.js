@@ -7,6 +7,7 @@ import {
   todayIndex,
   todayKey,
 } from '../graph/timeline.js';
+import { timelineGroups } from '../graph/timeline-groups.js';
 import { calendarDate, dateRange, getLocale, statusLabel, t } from '../i18n/index.js';
 
 const TIMELINE_CREAM = '#FFF5D6';
@@ -141,11 +142,18 @@ export function createTimelineView({
     title: /** @type {HTMLElement} */ (host.querySelector('.timeline-intro-title')),
     description: /** @type {HTMLElement} */ (host.querySelector('.timeline-intro-description')),
   };
+  const groupsEl = /** @type {HTMLElement | null} */ (host.querySelector('.timeline-groups'));
+  const chipsEl = /** @type {HTMLElement | null} */ (host.querySelector('.timeline-group-chips'));
   const overviewButton = /** @type {HTMLElement | null} */ (
     host.querySelector('.timeline-overview')
   );
 
   let filter = '';
+  // Session only: null (All) | { kind: 'group', id } | { kind: 'ungrouped' }.
+  /** @type {{ kind: 'group', id: string } | { kind: 'ungrouped' } | null} */
+  let highlight = null;
+  let groupData = timelineGroups({ cards: [], relations: [] });
+  let shownCount = 0;
   let current = { project: null, selection: null };
   /** @type {{ project: any, locale: string, filter: string } | null} */
   let built = null;
@@ -256,9 +264,108 @@ export function createTimelineView({
     }
   }
 
+  /** @param {string} kind @param {string} label @param {string} aria @param {number} [count] @param {string} [id] */
+  function groupChip(kind, label, aria, count, id) {
+    const chip = actionButton('group', '', 'timeline-group-chip');
+    chip.dataset.timelineGroupKind = kind;
+    if (id) chip.dataset.timelineGroup = id;
+    const name = node('span', 'timeline-group-name', label);
+    if (id) name.title = label;
+    chip.append(name);
+    if (count !== undefined) chip.append(node('span', 'timeline-group-count', String(count)));
+    chip.setAttribute('aria-label', aria);
+    return chip;
+  }
+
+  function renderGroups() {
+    if (!groupsEl || !chipsEl) return;
+    const { groups, ungrouped } = groupData;
+    groupsEl.hidden = !groups.length;
+    const chips = [];
+    if (groups.length) {
+      chips.push(groupChip('all', t('timelineGroupAll'), t('timelineGroupAll')));
+      for (const group of groups) {
+        const count = group.memberIds.length;
+        const aria = t(count === 1 ? 'timelineGroupChipAriaOne' : 'timelineGroupChipAria', {
+          name: group.title,
+          count,
+        });
+        chips.push(groupChip('group', group.title, aria, count, group.id));
+      }
+      if (ungrouped.length) {
+        const count = ungrouped.length;
+        const aria = t(
+          count === 1 ? 'timelineGroupUngroupedAriaOne' : 'timelineGroupUngroupedAria',
+          { count },
+        );
+        chips.push(groupChip('ungrouped', t('timelineGroupUngrouped'), aria, count));
+      }
+    }
+    chipsEl.replaceChildren(...chips);
+  }
+
+  /** @returns {Set<string> | null} ids to keep lit, null when nothing is highlighted */
+  function highlightedIds() {
+    if (!highlight) return null;
+    if (highlight.kind === 'ungrouped') return new Set(groupData.ungrouped);
+    const id = highlight.id;
+    const group = groupData.groups.find((candidate) => candidate.id === id);
+    return new Set(group ? [id, ...group.memberIds] : []);
+  }
+
+  // Class toggles only, so changing the highlight never rebuilds the strip (CC-31).
+  function applyHighlight() {
+    const lit = highlightedIds();
+    for (const chip of chipsEl?.querySelectorAll('.timeline-group-chip') || []) {
+      const { timelineGroupKind: kind, timelineGroup: id } = /** @type {HTMLElement} */ (chip)
+        .dataset;
+      const pressed = highlight
+        ? kind === highlight.kind && (kind !== 'group' || id === /** @type {any} */ (highlight).id)
+        : kind === 'all';
+      chip.setAttribute('aria-pressed', String(pressed));
+    }
+    let visible = 0;
+    const dim = (/** @type {HTMLElement} */ el, /** @type {string} */ id) => {
+      el.classList.toggle('is-dimmed', !!lit && !lit.has(id));
+    };
+    for (const [id, el] of entryEls) {
+      dim(el, id);
+      if (lit?.has(id)) visible += 1;
+    }
+    for (const li of unscheduledList.children)
+      dim(/** @type {HTMLElement} */ (li), /** @type {HTMLElement} */ (li).dataset.cardId || '');
+    countEl.textContent = lit
+      ? t('timelineGroupHighlightCount', { count: visible, total: shownCount })
+      : t('timelineCount', { count: shownCount });
+  }
+
+  // A highlight whose group (or the ungrouped chip) no longer exists falls back to All.
+  function dropStaleHighlight() {
+    if (!highlight) return;
+    const stale =
+      highlight.kind === 'ungrouped'
+        ? !groupData.groups.length || !groupData.ungrouped.length
+        : !groupData.groups.some((group) => group.id === /** @type {any} */ (highlight).id);
+    if (stale) highlight = null;
+  }
+
+  /** @param {typeof highlight} next */
+  function setHighlight(next) {
+    const same =
+      next &&
+      highlight &&
+      next.kind === highlight.kind &&
+      next.id === /** @type {any} */ (highlight).id;
+    highlight = same ? null : next;
+    applyHighlight();
+  }
+
   function rebuild() {
     const { project } = current;
     renderInfo(project);
+    groupData = timelineGroups(project);
+    dropStaleHighlight();
+    renderGroups();
     const keepScroll = scrollEl.scrollLeft;
     entryEls = new Map();
     painted = new Set();
@@ -292,10 +399,11 @@ export function createTimelineView({
     unscheduledSummary.textContent = t('timelineUnscheduled', { count: unscheduled.length });
     if (!model.entries.length && unscheduled.length) unscheduledEl.open = true;
 
-    countEl.textContent = t('timelineCount', { count: entries.length });
+    shownCount = entries.length;
     renderEmpty(model.entries.length, entries.length, unscheduled.length, cards.size);
     scrollEl.scrollLeft = keepScroll;
     if (overviewButton) overviewButton.hidden = !cards.size;
+    applyHighlight();
   }
 
   function renderEmpty(total, shown, unscheduledShown, cardCount) {
@@ -381,6 +489,10 @@ export function createTimelineView({
   }
 
   function reset() {
+    if (highlight) {
+      highlight = null;
+      applyHighlight();
+    }
     if (filter) setFilter('');
     scrollEl.scrollLeft = 0;
   }
@@ -401,7 +513,12 @@ export function createTimelineView({
     else if (action === 'board') onBoard();
     else if (action === 'overview') onOverview();
     else if (action === 'add-note') onAddNote();
-    else if (action === 'clear-filter') setFilter('');
+    else if (action === 'group') {
+      const { timelineGroupKind: kind, timelineGroup: groupId } = button.dataset;
+      if (kind === 'all') setHighlight(null);
+      else if (kind === 'ungrouped') setHighlight({ kind: 'ungrouped' });
+      else if (groupId) setHighlight({ kind: 'group', id: groupId });
+    } else if (action === 'clear-filter') setFilter('');
     else if (id && action === 'open') onOpen(id);
     else if (id && action === 'edit') onEdit(id, button, button.dataset.timelineField || 'title');
     else if (id && action === 'status') onStatus(id, button);

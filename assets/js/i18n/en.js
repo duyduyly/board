@@ -1090,4 +1090,14 @@ export default {
   errorScheduleOrder: 'The end date cannot be before the start date.',
   timelineGuide:
     'Timeline is enabled by project.extensions["card-atlas:timeline"] shaped as {version: 1}. A note schedule lives in extensions["card-atlas:schedule"] shaped as {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end must not be before start. Dates are local calendar dates with no time. A note without a schedule falls back to its note date or appears under Unscheduled. The Timeline orders events, not to time scale; schedules are set only by the user and the app never adds one.',
+  timelineGroupsLabel: 'Groups',
+  timelineGroupsHint:
+    'Groups come from Mind Map branches: each non-root parent note is a group and its child notes are members.',
+  timelineGroupAll: 'All',
+  timelineGroupUngrouped: 'Ungrouped',
+  timelineGroupChipAria: 'Highlight group {name}, {count} notes',
+  timelineGroupChipAriaOne: 'Highlight group {name}, {count} note',
+  timelineGroupUngroupedAria: 'Highlight ungrouped notes, {count} notes',
+  timelineGroupUngroupedAriaOne: 'Highlight ungrouped notes, {count} note',
+  timelineGroupHighlightCount: 'Highlighting {count} of {total} notes',
 };

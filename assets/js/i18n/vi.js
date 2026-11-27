@@ -1079,4 +1079,14 @@ export default {
   errorScheduleOrder: 'Ngày kết thúc không được trước ngày bắt đầu.',
   timelineGuide:
     'Timeline bật bằng project.extensions["card-atlas:timeline"] với dạng {version: 1}. Thời gian của note nằm trong extensions["card-atlas:schedule"] với dạng {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end không được trước start. Ngày là ngày lịch theo múi giờ local, không có giờ. Note không có schedule dùng "Ngày trên note" hoặc nằm ở mục Chưa xếp lịch. Timeline xếp theo thứ tự sự kiện, không theo tỷ lệ thời gian; lịch chỉ do người dùng đặt, app không tự thêm.',
+  timelineGroupsLabel: 'Nhóm',
+  timelineGroupsHint:
+    'Nhóm lấy tự động từ nhánh Mind Map: note cha (không phải gốc) là nhóm, note con là thành viên.',
+  timelineGroupAll: 'Tất cả',
+  timelineGroupUngrouped: 'Chưa thuộc nhóm',
+  timelineGroupChipAria: 'Làm nổi bật nhóm {name}, {count} note',
+  timelineGroupChipAriaOne: 'Làm nổi bật nhóm {name}, {count} note',
+  timelineGroupUngroupedAria: 'Làm nổi bật note chưa thuộc nhóm, {count} note',
+  timelineGroupUngroupedAriaOne: 'Làm nổi bật note chưa thuộc nhóm, {count} note',
+  timelineGroupHighlightCount: 'Nổi bật {count}/{total} note',
 };

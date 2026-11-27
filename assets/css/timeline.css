@@ -168,6 +168,81 @@
 .timeline-filter {
   max-width: 180px;
 }
+.timeline-groups {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--pencil-stroke);
+  background: var(--surface);
+}
+.timeline-groups[hidden] {
+  display: none;
+}
+.timeline-groups-label {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.timeline-group-chips {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+}
+.timeline-group-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--pencil-stroke);
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.timeline-group-chip[aria-pressed='true'] {
+  /* Non-colour cue: a heavier border (padding shrinks by 1px so the chip does not grow) and a
+     check mark, besides the accent tint. No bold text: it would widen the chip. */
+  padding: 0 9px;
+  border-width: 2px;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+.timeline-group-chip::before {
+  /* The check mark always reserves its width so chips do not shift when the selection changes. */
+  content: '\2713' / '';
+  visibility: hidden;
+}
+.timeline-group-chip[aria-pressed='true']::before {
+  visibility: visible;
+}
+.timeline-group-name {
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.timeline-group-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-entry.is-dimmed .timeline-card,
+.timeline-entry.is-dimmed .timeline-marker,
+.timeline-unscheduled li.is-dimmed {
+  opacity: 0.25;
+  transition: opacity 200ms ease;
+}
+.timeline-entry.is-dimmed:focus-within .timeline-card,
+.timeline-entry.is-dimmed:focus-within .timeline-marker,
+.timeline-unscheduled li.is-dimmed:focus-within {
+  opacity: 1;
+}
 .timeline-nav {
   display: inline-flex;
 }
@@ -421,6 +496,7 @@
 }
 .timeline-card button:focus-visible,
 .timeline-toolbar button:focus-visible,
+.timeline-group-chip:focus-visible,
 .timeline-unscheduled button:focus-visible,
 .timeline-empty button:focus-visible {
   outline: 2px solid var(--accent);
@@ -1101,12 +1177,16 @@
     0 2px 8px color-mix(in srgb, var(--timeline-status, var(--accent)) 22%, transparent);
   transition:
     border-color 120ms ease,
-    box-shadow 120ms ease;
+    box-shadow 120ms ease,
+    opacity 200ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .timeline-entry .timeline-card:hover,
   .timeline-entry.selected .timeline-card,
-  .timeline-entry[aria-current='true'] .timeline-card {
+  .timeline-entry[aria-current='true'] .timeline-card,
+  .timeline-entry.is-dimmed .timeline-card,
+  .timeline-entry.is-dimmed .timeline-marker,
+  .timeline-unscheduled li.is-dimmed {
     transition: none;
   }
 }
