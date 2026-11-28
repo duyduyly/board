@@ -18,12 +18,12 @@ const GUIDE = [
   'Views: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date.',
   'Note Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup.',
   'Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library.',
-  'Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the "Detail components" note for a live sample.',
+  'Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the "Detail components" note ("Thành phần Detail" in Vietnamese examples) for a live sample.',
   'Groups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels.',
   'Convert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.',
   'Mind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.',
-  'Timeline: set a start (and optional end) date with Edit schedule, create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches.',
-  'Node boards: Open board on a Timeline note shows its own notes under a board header; Back to Timeline returns. A board can hold its own Mind Map; View all shows every board, and Back to View all returns.',
+  'Timeline: set a start (and optional end) date with the calendar button on a note (Note schedule), create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches.',
+  'Node boards: Open board on a Timeline note shows its own notes under a board header; the "Timeline" link in the header path returns. A board can hold its own Mind Map; View all shows every board, and the "All notes" link in the header path returns.',
   'Status and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned.',
   'Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened.',
 ];
@@ -349,14 +349,15 @@ for (const entry of catalog) {
   const base = guideCard ?? project.cards[0];
   const id = base.id + SHOWCASE_ID_SUFFIX;
   // A rerun keeps the sample where it already is; geometry is computed only for a new card.
-  const existing = project.cards.find((c) => c.id === id);
+  const existingIndex = project.cards.findIndex((c) => c.id === id);
+  const existing = project.cards[existingIndex];
   project.cards = project.cards.filter((c) => c.id !== id);
   const language = VIETNAMESE.test(project.cards.map((c) => c.title).join(' ')) ? 'vi' : 'en';
   const x = TEXT[language];
   const size = existing ? { ...existing.size } : { ...base.size };
   const boxes = project.cards.map((c) => ({ ...c.position, ...c.size }));
   const doc = showcaseDocument(x);
-  project.cards.push({
+  const sample = {
     id,
     title: x.title,
     summary: x.summary,
@@ -379,15 +380,18 @@ for (const entry of catalog) {
         [IMAGE_ID]: { name: 'card-atlas-logo.png', mimeType: 'image/png', data: logo },
       },
     },
-  });
+  };
+  // A rerun keeps the card order too, so the file does not churn.
+  project.cards.splice(existingIndex < 0 ? project.cards.length : existingIndex, 0, sample);
 
   // In a Mind Map board a loose note would show as detached, so hang the sample off the root.
   const branchId = 'branch-' + id;
+  const branchIndex = project.relations.findIndex((r) => r.id === branchId);
   project.relations = project.relations.filter((r) => r.id !== branchId);
   const mind = project.extensions?.['card-atlas:views']?.mindMap;
   const rootId = project.extensions?.['card-atlas:mind-map']?.rootId;
   if (mind?.positions && rootId)
-    project.relations.push({
+    project.relations.splice(branchIndex < 0 ? project.relations.length : branchIndex, 0, {
       id: branchId,
       source: rootId,
       target: id,

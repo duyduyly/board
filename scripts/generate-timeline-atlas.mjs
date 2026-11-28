@@ -235,7 +235,7 @@ const projectCards = [
     summary: 'Board con có Mind Map riêng cho các quyết định API.',
     tags: ['api', 'board-con'],
     x: col(2),
-    y: row(1),
+    y: row(1) + 200,
     color: PAPER.blue,
     status: 'in-progress',
     schedule: range('2026-12-21', '2027-01-01'),
@@ -365,19 +365,20 @@ const projectCards = [
   }),
   card({
     id: 'ta-guide',
-    title: 'Thử nhanh ví dụ này',
-    summary: 'Năm thao tác để khám phá Timeline, board con và Xem tất cả.',
+    title: 'Thử nhanh',
+    summary: 'Sáu thao tác để khám phá Timeline, board con và Xem tất cả.',
     tags: ['hướng-dẫn'],
     x: col(0),
     y: row(0),
     body: [
-      h(2, 'Năm thao tác thử'),
+      h(2, 'Sáu thao tác thử'),
       ol([
-        'Trên Timeline, bấm một chip lọc trạng thái (ví dụ "Bị chặn" / "Blocked") rồi bấm "Tất cả trạng thái" / "All statuses" để bỏ lọc.',
-        'Bấm "Mở board" / "Open board" ở note "Thiết kế API", rồi chọn Mind Map trong board để xem sơ đồ các quyết định.',
-        'Bấm "Quay lại Timeline" / "Back to Timeline" để trở về.',
+        'Trên Timeline, mở danh sách "Tất cả trạng thái" / "All statuses", chọn "Bị chặn" / "Blocked", rồi chọn lại "Tất cả trạng thái" / "All statuses" để bỏ lọc.',
+        'Bấm chip nhóm "Giai đoạn 2 · Thực hành" để làm nổi bật các note của nhóm, rồi bấm "Tất cả" / "All" để bỏ làm nổi bật.',
+        'Bấm "Mở board" / "Open board" ở note "Thiết kế API", rồi bấm nút "Mind Map" trên thanh công cụ để xem sơ đồ các quyết định.',
+        'Bấm "Timeline" ở dòng đường dẫn phía trên tiêu đề board (hoặc nút Timeline trên thanh công cụ) để trở về.',
         'Bấm "Xem tất cả" / "View all" để thấy mọi board con cạnh nhau.',
-        'Bấm tiêu đề Timeline để sửa tên và mô tả, rồi Áp dụng.',
+        'Bấm tiêu đề Timeline để sửa tên và mô tả, rồi bấm "Áp dụng" / "Apply".',
       ]),
     ],
   }),
@@ -458,14 +459,16 @@ const apiCards = [
 const apiRelations = apiTopics.map(([key]) => relation('ta-p2-api-root', 'ta-p2-api-' + key));
 
 // --- Board of ta-p3-docs (nested groups and a group arrow) ---------------------------------
+// Keeps the group frames clear of the board header that covers the top-left corner.
+const DOCS_OFFSET = 160;
 const docsCards = [
   [
     'context',
     'Sơ đồ ngữ cảnh',
     'Hệ thống và các bên liên quan.',
     PAPER.rose,
-    0,
-    0,
+    DOCS_OFFSET,
+    DOCS_OFFSET,
     [h(2, 'Gồm'), ul(['Người dùng', 'Hệ thống', 'Dịch vụ ngoài'])],
   ],
   [
@@ -473,8 +476,8 @@ const docsCards = [
     'Sơ đồ container',
     'Các thành phần triển khai được.',
     PAPER.rose,
-    380,
-    0,
+    380 + DOCS_OFFSET,
+    DOCS_OFFSET,
     [h(2, 'Gồm'), ul(['API', 'Cơ sở dữ liệu', 'Hàng đợi'])],
   ],
   [
@@ -482,8 +485,8 @@ const docsCards = [
     'ADR',
     'Ghi lại từng quyết định kiến trúc.',
     PAPER.yellow,
-    0,
-    380,
+    DOCS_OFFSET,
+    380 + DOCS_OFFSET,
     [
       h(2, 'Mẫu'),
       table(
@@ -501,8 +504,8 @@ const docsCards = [
     'Runbook',
     'Cách xử lý sự cố thường gặp.',
     PAPER.yellow,
-    380,
-    380,
+    380 + DOCS_OFFSET,
+    380 + DOCS_OFFSET,
     [
       h(2, 'Khi API chậm'),
       ol(['Kiểm tra bảng điều khiển', 'Xem truy vấn chậm', 'Tăng bộ nhớ đệm']),
@@ -513,8 +516,9 @@ const docsCards = [
     'Checklist trước demo',
     'Đọc lại trước ngày 29/01.',
     PAPER.green,
-    900,
-    200,
+    // Bottom-left of the groups, so the empty top-left corner sits under the board header.
+    -720,
+    380 + DOCS_OFFSET + 300,
     [
       h(2, 'Kiểm tra'),
       ul(['Sơ đồ khớp mã nguồn', 'ADR đã có người duyệt', 'Runbook chạy thử được']),
@@ -568,7 +572,7 @@ let project = {
       version: 1,
       title: 'Lộ trình học Kiến trúc phần mềm',
       description:
-        'Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ nhánh Mind Map, board con có Mind Map và nhóm lồng nhau.',
+        'Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ nhánh Mind Map, board con có Mind Map và nhóm lồng nhau.',
     },
     'card-atlas:groups': { groups },
   },

@@ -7,7 +7,6 @@ import { documentText } from '../assets/js/graph/html-document.js';
 const DATA_FILE = new URL('../assets/data/group-atlas-example.json', import.meta.url);
 const PREVIEW_FILE = new URL('../assets/images/templates/group-atlas.svg', import.meta.url);
 const CARD_SIZE = 260;
-const FRAME_PAD = 40;
 const PAPER = ['#FFF2B0', '#E3EFE8', '#E8F0FB'];
 const COMMENT_TIME = '2026-06-01T09:00:00.000Z';
 
@@ -60,8 +59,8 @@ const cards = [
     'Mũi tên của note này chỉ vào cả nhóm “Sản phẩm”.',
     'Cần đạt',
     ['Ra mắt bản đầu tiên trong quý', 'Giữ trải nghiệm đơn giản'],
-    0,
-    -560,
+    650,
+    920,
     PAPER[0],
   ),
   note(
@@ -70,8 +69,8 @@ const cards = [
     'Mũi tên chỉ thẳng vào nhóm “Giao diện”, không vào từng note.',
     'Điều đã nghe',
     ['Chữ hơi nhỏ trên màn hình hẹp', 'Cần trạng thái rỗng rõ hơn'],
-    1400,
-    -560,
+    150,
+    920,
     PAPER[1],
   ),
   note(
@@ -80,8 +79,8 @@ const cards = [
     'Thử các thao tác nhóm ngay trên board này.',
     'Gợi ý',
     GUIDE_STEPS,
-    2000,
-    520,
+    1380,
+    0,
     PAPER[2],
   ),
   note(
@@ -101,7 +100,7 @@ const cards = [
     'Phác thảo luồng màn hình chính.',
     'Việc cần làm',
     ['Vẽ 3 màn hình', 'Chốt luồng chính'],
-    320,
+    300,
     0,
     PAPER[2],
   ),
@@ -112,7 +111,7 @@ const cards = [
     'Việc cần làm',
     ['Hai chế độ sáng và tối', 'Kiểm tra độ tương phản'],
     0,
-    420,
+    400,
     PAPER[0],
     comment('ga-u-palette', 'Nên thử thêm một màu nhấn dịu hơn.'),
   ),
@@ -122,8 +121,8 @@ const cards = [
     'Mô tả các trạng thái rỗng, lỗi và đang tải.',
     'Việc cần làm',
     ['Viết nội dung cho từng trạng thái', 'Thêm gợi ý bước tiếp theo'],
-    320,
-    420,
+    300,
+    400,
     PAPER[1],
   ),
   note(
@@ -132,7 +131,7 @@ const cards = [
     'Dựng các điểm cuối cho dữ liệu chính.',
     'Việc cần làm',
     ['Định nghĩa cấu trúc dữ liệu', 'Trả lỗi dễ hiểu'],
-    900,
+    680,
     0,
     PAPER[2],
     status('in-progress'),
@@ -143,7 +142,7 @@ const cards = [
     'Bảo vệ các hành vi quan trọng.',
     'Việc cần làm',
     ['Test luồng chính', 'Chạy tự động mỗi lần đẩy mã'],
-    1220,
+    980,
     0,
     PAPER[0],
     comment('ga-b-tests', 'Thêm test cho trường hợp dữ liệu rỗng.'),
@@ -154,8 +153,8 @@ const cards = [
     'Đưa bản mới đến người dùng.',
     'Việc cần làm',
     ['Chuẩn bị ghi chú phát hành', 'Có sẵn đường lui'],
-    2000,
-    0,
+    1100,
+    920,
     PAPER[1],
     status('blocked'),
   ),
@@ -165,8 +164,8 @@ const cards = [
     'Quan sát sau khi phát hành.',
     'Việc cần làm',
     ['Đặt cảnh báo lỗi', 'Xem lại sau một tuần'],
-    2320,
-    0,
+    1400,
+    920,
     PAPER[2],
   ),
 ];
@@ -232,7 +231,7 @@ const project = {
     title: 'Nhóm lồng nhau',
     description: 'Ví dụ nhóm 3 cấp có mô tả và mũi tên chỉ vào nhóm: kéo, sửa hoặc rã nhóm để thử.',
   },
-  canvas: { zoom: 0.35, position: { x: 80, y: 240 } },
+  canvas: { zoom: 0.5, position: { x: 150, y: 110 } },
   cards,
   relations,
   extensions: { 'card-atlas:groups': { groups } },
@@ -241,60 +240,47 @@ const project = {
 const staged = stage(JSON.stringify(project));
 if (staged.errors.length) throw new Error(JSON.stringify(staged.errors, null, 2));
 
-/** Frame-style preview: each group is a dashed frame around its notes, notes are plain tiles. */
+/** Simplified 400x300 (4:3) preview like timeline-atlas.svg: nested dashed frames, bar tiles, two arrows. */
 function previewSvg() {
-  const byId = new Map(cards.map((c) => [c.id, c]));
-  const center = (id) => {
-    const { x, y } = byId.get(id).position;
-    return `${x + CARD_SIZE / 2},${y + CARD_SIZE / 2}`;
-  };
-  const frames = [
-    [
-      'ga-g-product',
-      ['ga-d-research', 'ga-d-wireframe', 'ga-u-palette', 'ga-u-states', 'ga-b-api', 'ga-b-tests'],
-      3,
-    ],
-    ['ga-g-design', ['ga-d-research', 'ga-d-wireframe', 'ga-u-palette', 'ga-u-states'], 2],
-    ['ga-g-ui', ['ga-u-palette', 'ga-u-states'], 1],
-    ['ga-g-build', ['ga-b-api', 'ga-b-tests'], 1],
-    ['ga-g-ops', ['ga-o-deploy', 'ga-o-monitor'], 1],
-  ];
   const title = new Map(groups.map((g) => [g.id, g.title]));
-  const out = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="-240 -700 3000 1760">',
-    '<rect x="-240" y="-700" width="3000" height="1760" fill="#f8f5ec"/>',
-  ];
-  for (const [id, ids, level] of frames) {
-    const positions = ids.map((cardId) => byId.get(cardId).position);
-    const pad = FRAME_PAD * level;
-    const x0 = Math.min(...positions.map((p) => p.x)) - pad;
-    const y0 = Math.min(...positions.map((p) => p.y)) - pad - 40;
-    const x1 = Math.max(...positions.map((p) => p.x)) + CARD_SIZE + pad;
-    const y1 = Math.max(...positions.map((p) => p.y)) + CARD_SIZE + pad;
-    out.push(
-      `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="14" fill="none" stroke="#719a88" stroke-width="6" stroke-dasharray="24 12"/>`,
-      `<text x="${x0 + 20}" y="${y0 + 36}" fill="#52675d" font-family="sans-serif" font-size="36" font-weight="600">${title.get(id)}</text>`,
-    );
-  }
-  for (const r of relations)
-    out.push(
-      `<path d="M${center(r.source)} L${center(r.target)}" fill="none" stroke="#719a88" stroke-width="5"/>`,
-    );
-  for (const link of groups.flatMap((g) => g.links || [])) {
-    const { x, y } = byId.get(link.source).position;
-    out.push(
-      `<path d="M${x + CARD_SIZE / 2},${y + CARD_SIZE} L${x + CARD_SIZE / 2},${y + CARD_SIZE + 160}" fill="none" stroke="#b08a4a" stroke-width="5" stroke-dasharray="14 10"/>`,
-    );
-  }
-  for (const c of cards) {
-    const { x, y } = c.position;
-    out.push(
-      `<rect x="${x}" y="${y}" width="${CARD_SIZE}" height="${CARD_SIZE}" rx="2" fill="${c.style.backgroundColor}" stroke="#809f90" stroke-width="3"/>`,
-      `<text x="${x + 14}" y="${y + 38}" fill="#23332d" font-family="sans-serif" font-size="20" font-weight="600">${c.title}</text>`,
-    );
-  }
-  out.push('</svg>');
-  return out.join('\n') + '\n';
+  const frame = (id, x, y, w, hgt) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${hgt}" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/>` +
+    `<text x="${x + 8}" y="${y + 14}" fill="#52675d" font-family="sans-serif" font-size="11" font-weight="600">${title.get(id)}</text>`;
+  const tile = (x, y, w, paper) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${paper}" stroke="#809f90" stroke-width="2"/>` +
+    `<rect x="${x + 6}" y="${y + 7}" width="${w - 16}" height="4" rx="2" fill="#23332d"/>` +
+    `<rect x="${x + 6}" y="${y + 15}" width="${w - 12}" height="3" rx="1.5" fill="#52675d"/>`;
+  const label = (x, y, w, text, paper) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="30" rx="2" fill="${paper}" stroke="#809f90" stroke-width="2"/>` +
+    `<text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" fill="#23332d" font-family="sans-serif" font-size="11" font-weight="600">${text}</text>`;
+  const arrow = (x, y0, y1) =>
+    `<path d="M${x},${y0} L${x},${y1}" fill="none" stroke="#b08a4a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#head)"/>`;
+  return (
+    [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">',
+      '<defs><marker id="head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b08a4a"/></marker></defs>',
+      '<rect width="400" height="300" fill="#f8f5ec"/>',
+      frame('ga-g-product', 16, 20, 262, 178),
+      frame('ga-g-design', 26, 44, 122, 146),
+      frame('ga-g-ui', 34, 100, 106, 82),
+      frame('ga-g-build', 158, 44, 112, 60),
+      frame('ga-g-ops', 292, 44, 92, 60),
+      '<path d="M82,81 L92,81 M116,94 L63,126 M84,139 L90,139 M140,81 L166,81 M210,81 L218,81 M262,81 L300,81 M334,81 L342,81" fill="none" stroke="#719a88" stroke-width="2"/>',
+      tile(34, 68, 48, PAPER[1]),
+      tile(92, 68, 48, PAPER[2]),
+      tile(42, 126, 42, PAPER[0]),
+      tile(90, 126, 42, PAPER[1]),
+      tile(166, 68, 44, PAPER[2]),
+      tile(218, 68, 44, PAPER[0]),
+      tile(300, 68, 34, PAPER[1]),
+      tile(342, 68, 34, PAPER[2]),
+      label(40, 232, 100, 'Phản hồi', PAPER[1]),
+      label(170, 232, 70, 'Mục tiêu', PAPER[0]),
+      arrow(90, 232, 184),
+      arrow(205, 232, 200),
+      '</svg>',
+    ].join('\n') + '\n'
+  );
 }
 
 await fs.writeFile(DATA_FILE, JSON.stringify(project, null, 2) + '\n');

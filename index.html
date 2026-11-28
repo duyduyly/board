@@ -298,32 +298,40 @@
                 data-i18n="timelineAddNote"
               ></button>
             </div>
-            <div class="timeline-groups" role="group" data-i18n-aria="timelineGroupsLabel" hidden>
-              <span
-                class="timeline-groups-label"
-                data-i18n="timelineGroupsLabel"
-                data-i18n-title="timelineGroupsHint"
-              ></span>
-              <div class="timeline-group-chips"></div>
-            </div>
             <div class="timeline-body">
-              <div class="timeline-intro">
-                <h3 class="timeline-intro-heading">
-                  <button
-                    type="button"
-                    class="timeline-intro-title"
-                    data-timeline-action="info"
-                    data-timeline-field="title"
-                  ></button>
-                </h3>
-                <p class="timeline-intro-row">
-                  <button
-                    type="button"
-                    class="timeline-intro-description"
-                    data-timeline-action="info"
-                    data-timeline-field="description"
-                  ></button>
-                </p>
+              <!-- Title card and group chips share one floating row over the strip. -->
+              <div class="timeline-heading">
+                <div class="timeline-intro">
+                  <h3 class="timeline-intro-heading">
+                    <button
+                      type="button"
+                      class="timeline-intro-title"
+                      data-timeline-action="info"
+                      data-timeline-field="title"
+                    ></button>
+                  </h3>
+                  <p class="timeline-intro-row">
+                    <button
+                      type="button"
+                      class="timeline-intro-description"
+                      data-timeline-action="info"
+                      data-timeline-field="description"
+                    ></button>
+                  </p>
+                </div>
+                <div
+                  class="timeline-groups"
+                  role="group"
+                  data-i18n-aria="timelineGroupsLabel"
+                  hidden
+                >
+                  <span
+                    class="timeline-groups-label"
+                    data-i18n="timelineGroupsLabel"
+                    data-i18n-title="timelineGroupsHint"
+                  ></span>
+                  <div class="timeline-group-chips"></div>
+                </div>
               </div>
               <div class="timeline-scroll">
                 <ol class="timeline-track" data-i18n-aria="timelineRegion"></ol>

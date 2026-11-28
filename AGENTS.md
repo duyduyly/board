@@ -171,3 +171,20 @@ Timeline có tiêu đề và mô tả ngắn (mục đích) riêng, lưu trong `
 ## E072 — Group Highlight trên Timeline
 
 Đọc wordspace/tasks/31_timeline_group_highlight/planner/plan.md khi sửa. Không đổi contract JSON. Phân cấp = relation branch của Mind Map trên board dự án (cả hai đầu không có owner; relation reference và card trong board node bị bỏ qua). Root = `mindRootOf(project, null)`, bị loại. Nhóm = card Timeline không phải root là branch parent của ≥1 card Timeline; tên = title (không dịch), key = card id. Thành viên = con branch trực tiếp (parent gần nhất); node nhóm lồng là thành viên của nhóm cha; nhiều parent → thuộc mỗi nhóm; còn lại là Ungrouped; không có root → mọi parent đều là nhóm. Không ẩn gì: node root/nhóm vẫn là card. Chọn nhóm giữ thành viên + node nhóm ở opacity đầy đủ, làm mờ phần còn lại 0.25 (200ms, tắt khi reduced-motion, `:focus-within` bỏ mờ). Chip All hoặc bấm lại chip đang chọn thì bỏ lọc. Hàng chọn `.timeline-groups` ẩn khi không có nhóm; chip Ungrouped chỉ hiện khi áp dụng; số đếm bỏ qua bộ lọc status. Chỉ là session state (không vào JSON/history/recovery), giữ qua đổi view, reset khi mở/import/tạo project hoặc khi nhóm biến mất. Logic thuần `graph/timeline-groups.js` `timelineGroups` (cache WeakMap); view ở `ui/timeline-view.js`; i18n key `timelineGroup*`; test `timeline-groups-core.test.mjs` và `timeline-group-highlight.spec.mjs`.
+
+## E073 — Bộ example chuẩn và chuẩn hoá file project
+
+Đọc wordspace/tasks/32_examples_and_workspace_refresh/planner/plan.md khi sửa. Không đổi contract JSON. Chính sách: không đổi id, số lượng, title hay geometry của example hiện có (nhiều spec ghim chúng: feedback-01 = tile, learning, mind, gallery-core categories); example mới chỉ thêm vào category `project`/`work`. Hai entry catalog mới: `timeline-atlas` (project, ngay sau `timeline-plan`, titleKey `templateTimelineAtlas`, `assets/data/timeline-atlas-example.json`) và `group-atlas` (work, ngay sau `architecture`, titleKey `templateGroupAtlas`, `assets/data/group-atlas-example.json`); preview ở `assets/images/templates/`. Pipeline: `scripts/generate-timeline-atlas.mjs` / `scripts/generate-group-atlas.mjs` (sinh JSON + SVG) → `scripts/refresh-example-documents.mjs` (chạy hai lần; lần hai không được có diff; note "Detail components" hiện có giữ nguyên geometry). CẢNH BÁO: `scripts/refresh-template-library.mjs` và `scripts/generate-showcase.mjs` là thời Markdown, KHÔNG chạy (làm mất HTML document và vỡ gallery-core).
+
+`scripts/normalize-project-files.mjs --out NEW_DIRECTORY [--plan PLAN.json] FILE_OR_DIRECTORY [...]`: stage → áp action → serialize như Export, ghi `report.json`. `--out` phải chưa tồn tại; không bao giờ ghi đè input. Plan JSON là action theo file: `timeline` (`title?`, `description?`), `convertMind` (`rootId`), `schedule` (`items[{cardId,start,end?}]`). Action `timeline` thay cả title và description nên luôn truyền title. Bất biến kiểm sau mỗi action: note ghim và text note không đổi (`assertPinnedUnchanged`), chỉ phần extension thuộc action được đổi.
+
+Ma trận tính năng chuẩn (mỗi example một dòng):
+- showcase: Note Board + Mind Map, shape đa dạng, 6 nhóm phẳng, route mũi tên, tài liệu HTML.
+- learning-atlas: khung học tập, Mind Map, 2 nhóm phẳng.
+- personal / journal / roadmap: note board gọn, mẫu bắt đầu nhanh theo chủ đề.
+- english: đuôi -s/-es và -ed, Mind Map học tập.
+- mind / mind-knowledge / mind-project: Mind Map thuần (view mind).
+- architecture: Note Board 4 card (example.json), các loại relation; nhiều spec dùng card-user-api.
+- timeline-plan: Timeline với lịch (điểm/khoảng), status, comment, board con (owner), title/description Timeline.
+- timeline-atlas: Timeline đầy đủ: nhóm phase từ Mind Map branch, nhóm lồng, board con có Mind (`boardRoots`), schedule, status, comment, title/description Timeline, reference, View all.
+- group-atlas: nhóm lồng 3 cấp, mô tả nhóm, mũi tên nhóm, status, comment; chỉ Note Board.

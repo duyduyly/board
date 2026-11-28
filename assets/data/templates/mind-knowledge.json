@@ -13,7 +13,7 @@
       "tags": [
         "mind-knowledge"
       ],
-      "content": "Chủ đề đang học\nÝ chính\nViết lời giải thích ngắn bằng ngôn ngữ của bạn.\nBước tiếp theo\n☐ Thêm một ví dụ hoặc hành động cụ thể.\n\nWorkspace guide\nNote Board: select a note, then use Format on the right for text, tags, paper and arrows. Page settings apply only to existing unlocked elements.\nDouble-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with a library of ready-made elements.\nDocuments support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note for a live sample.\nGroups: select notes and group them. A group can carry a description, receive arrows and nest up to three levels.\nConvert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.\nMind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.\nCtrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip) for reading and printing.\nApply saves and shows success feedback. Undo reverses a command. Export JSON to keep your work; examples are fresh copies when reopened.",
+      "content": "Chủ đề đang học\nÝ chính\nViết lời giải thích ngắn bằng ngôn ngữ của bạn.\nBước tiếp theo\n☐ Thêm một ví dụ hoặc hành động cụ thể.\n\nWorkspace guide\nViews: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date.\nNote Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup.\nDouble-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library.\nDocuments support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note (\"Thành phần Detail\" in Vietnamese examples) for a live sample.\nGroups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels.\nConvert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.\nMind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.\nTimeline: set a start (and optional end) date with the calendar button on a note (Note schedule), create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches.\nNode boards: Open board on a Timeline note shows its own notes under a board header; the \"Timeline\" link in the header path returns. A board can hold its own Mind Map; View all shows every board, and the \"All notes\" link in the header path returns.\nStatus and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned.\nCtrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened.",
       "position": {
         "x": 0,
         "y": 0
@@ -100,28 +100,35 @@
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Note Board: select a note, then use Format on the right for text, tags, paper and arrows. Page settings apply only to existing unlocked elements."
+                    "Views: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with a library of ready-made elements."
+                    "Note Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note for a live sample."
+                    "Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Groups: select notes and group them. A group can carry a description, receive arrows and nest up to three levels."
+                    "Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note (\"Thành phần Detail\" in Vietnamese examples) for a live sample."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Groups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels."
                   ]
                 },
                 {
@@ -142,14 +149,28 @@
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip) for reading and printing."
+                    "Timeline: set a start (and optional end) date with the calendar button on a note (Note schedule), create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Apply saves and shows success feedback. Undo reverses a command. Export JSON to keep your work; examples are fresh copies when reopened."
+                    "Node boards: Open board on a Timeline note shows its own notes under a board header; the \"Timeline\" link in the header path returns. A board can hold its own Mind Map; View all shows every board, and the \"All notes\" link in the header path returns."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Status and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened."
                   ]
                 }
               ]

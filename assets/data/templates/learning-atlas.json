@@ -34,7 +34,7 @@
         "textColor": "#23332D",
         "borderColor": "#B8B488"
       },
-      "content": "Reusable learning atlas template\nStructure\nTopic container > theory lesson > concept > optional sub-concept > code example.\nThe topic title is a visual heading inside a native group frame. It does not need arrows to every lesson. Arrows only connect related learning cards inside the same topic.\nHow to reuse\nCopy this JSON under a new filename and replace metadata.title / description.\nReplace the bracketed titles, summaries and content with your actual material. Keep complete theory in the lesson card; put each section in its concept card.\nDuplicate a whole topic group to add a subject. Give every copied card, group and relation a unique ID. Update relation source / target, group cardIds and both Mind Map geometry dictionaries.\nAttach each example to its most specific concept. Each card has at most one incoming branch. Do not duplicate arrows from lesson to example when the example already belongs to a concept.\nConcepts may have no examples. Do not invent examples or theory that are absent from the source. Broad examples covering a whole lesson can stay directly beneath that lesson.\nUse 260 x 260 Note paper for theory and concepts; code examples use transparent cards without borders or shadows. Keep topic headings as text inside native group frames. Full code stays in the HTML Detail.\nKeep route=orthogonal for relations. Use separate topic frames; a card may belong to only one native group. Nested concepts use arrows and spacing, not nested native containers.\nReposition copied cards to avoid overlapping nodes and frames. Group bounds are derived from card positions; do not add unsupported container geometry.\nAdd real source links to the relevant content. Remove unused sample cards, references and template instructions before delivery.\nValidate with Card Atlas and import using Note Board. For a different Mind Map root, update card-atlas:mind-map.rootId to an existing card.\n\nSample branches\nTopic 01: theory > concept A > two examples; theory > concept B > sub-concept > example; theory > concept C without an example.\nTopic 02: another independent theory/concept/example group.\nPresentation sizes\nTheory and concept notes: 260 x 260, title 20px, summary 14px. Code examples: transparent 260 x 260 cards without borders or shadows. Topic heading: 1900 x 150. Use a 470px column step and leave at least 60px between notes. Separate topic frames by at least 150px. Mind Map keeps its independent compact geometry.\nLimits\nJSON version 1.0; at most 500 cards and 2000 relations; project at most 10 MiB; Content at most 100000 characters per card.\nWorkspace guide\nNote Board: select a note, then use Format on the right for text, tags, paper and arrows. Page settings apply only to existing unlocked elements.\nDouble-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with a library of ready-made elements.\nDocuments support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note for a live sample.\nGroups: select notes and group them. A group can carry a description, receive arrows and nest up to three levels.\nConvert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.\nMind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.\nCtrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip) for reading and printing.\nApply saves and shows success feedback. Undo reverses a command. Export JSON to keep your work; examples are fresh copies when reopened.",
+      "content": "Reusable learning atlas template\nStructure\nTopic container > theory lesson > concept > optional sub-concept > code example.\nThe topic title is a visual heading inside a native group frame. It does not need arrows to every lesson. Arrows only connect related learning cards inside the same topic.\nHow to reuse\nCopy this JSON under a new filename and replace metadata.title / description.\nReplace the bracketed titles, summaries and content with your actual material. Keep complete theory in the lesson card; put each section in its concept card.\nDuplicate a whole topic group to add a subject. Give every copied card, group and relation a unique ID. Update relation source / target, group cardIds and both Mind Map geometry dictionaries.\nAttach each example to its most specific concept. Each card has at most one incoming branch. Do not duplicate arrows from lesson to example when the example already belongs to a concept.\nConcepts may have no examples. Do not invent examples or theory that are absent from the source. Broad examples covering a whole lesson can stay directly beneath that lesson.\nUse 260 x 260 Note paper for theory and concepts; code examples use transparent cards without borders or shadows. Keep topic headings as text inside native group frames. Full code stays in the HTML Detail.\nKeep route=orthogonal for relations. Use separate topic frames; a card may belong to only one native group. Nested concepts use arrows and spacing, not nested native containers.\nReposition copied cards to avoid overlapping nodes and frames. Group bounds are derived from card positions; do not add unsupported container geometry.\nAdd real source links to the relevant content. Remove unused sample cards, references and template instructions before delivery.\nValidate with Card Atlas and import using Note Board. For a different Mind Map root, update card-atlas:mind-map.rootId to an existing card.\n\nSample branches\nTopic 01: theory > concept A > two examples; theory > concept B > sub-concept > example; theory > concept C without an example.\nTopic 02: another independent theory/concept/example group.\nPresentation sizes\nTheory and concept notes: 260 x 260, title 20px, summary 14px. Code examples: transparent 260 x 260 cards without borders or shadows. Topic heading: 1900 x 150. Use a 470px column step and leave at least 60px between notes. Separate topic frames by at least 150px. Mind Map keeps its independent compact geometry.\nLimits\nJSON version 1.0; at most 500 cards and 2000 relations; project at most 10 MiB; Content at most 100000 characters per card.\nWorkspace guide\nViews: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date.\nNote Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup.\nDouble-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library.\nDocuments support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note (\"Thành phần Detail\" in Vietnamese examples) for a live sample.\nGroups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels.\nConvert to Mind Map: choose a root note; outgoing links become branches, extra/cycle links stay references. Note Board positions remain unchanged.\nMind Map: compact text/image nodes and curved branches. Double-click opens the same content. Use Arrange Mind Map for a layout preview.\nTimeline: set a start (and optional end) date with the calendar button on a note (Note schedule), create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches.\nNode boards: Open board on a Timeline note shows its own notes under a board header; the \"Timeline\" link in the header path returns. A board can hold its own Mind Map; View all shows every board, and the \"All notes\" link in the header path returns.\nStatus and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned.\nCtrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened.",
       "extensions": {
         "card-atlas:node": {
           "kind": "card"
@@ -231,28 +231,35 @@
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Note Board: select a note, then use Format on the right for text, tags, paper and arrows. Page settings apply only to existing unlocked elements."
+                    "Views: switch between Note Board, Mind Map and Timeline in the toolbar. Note Board and Mind Map share one graph but keep separate geometry; Timeline lists notes by date."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with a library of ready-made elements."
+                    "Note Board: select a note, then use Format on the right (Page, Text & tags, Note, Arrows) for paper, text and arrows. Edit note information on the canvas opens the title, summary and tags popup."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note for a live sample."
+                    "Double-click a note or use ↗ to read it. The reading tab has a contents rail, A−/A+ text size and ◐ theme; Edit opens the HTML block editor with the Ready-made element library."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Groups: select notes and group them. A group can carry a description, receive arrows and nest up to three levels."
+                    "Documents support Bootstrap tables, alerts, cards and columns, highlighted code, Mermaid diagrams, click-to-play YouTube video and attached images; open the \"Detail components\" note (\"Thành phần Detail\" in Vietnamese examples) for a live sample."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Groups: select two or more notes and choose Create group. Add to group… or Remove from group (or the +/− on a note) changes membership. A group can have a description, receive arrows and nest up to 3 levels."
                   ]
                 },
                 {
@@ -273,14 +280,28 @@
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip) for reading and printing."
+                    "Timeline: set a start (and optional end) date with the calendar button on a note (Note schedule), create notes with Add note, edit the Timeline title and description, and filter by status. Groups chips come from Mind Map branches."
                   ]
                 },
                 {
                   "tag": "li",
                   "attributes": {},
                   "children": [
-                    "Apply saves and shows success feedback. Undo reverses a command. Export JSON to keep your work; examples are fresh copies when reopened."
+                    "Node boards: Open board on a Timeline note shows its own notes under a board header; the \"Timeline\" link in the header path returns. A board can hold its own Mind Map; View all shows every board, and the \"All notes\" link in the header path returns."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Status and Comments: change a note status on the note or in Detail, and keep dated comments on each note. Pinned notes are read-only until unpinned."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ctrl+C / Ctrl+V copy and paste notes. The Export menu saves project JSON (re-importable), Word (.docx) or Markdown (.zip). Apply saves and Undo reverses a command; examples are fresh copies when reopened."
                   ]
                 }
               ]

@@ -302,6 +302,7 @@ export function createTimelineView({
       }
     }
     chipsEl.replaceChildren(...chips);
+    chipsEl.classList.toggle('is-overflowing', chipsEl.scrollWidth > chipsEl.clientWidth + 1);
   }
 
   /** @returns {Set<string> | null} ids to keep lit, null when nothing is highlighted */
@@ -547,17 +548,45 @@ export function createTimelineView({
     /** @type {HTMLElement} */ (titles[next]).focus();
   });
 
-  // Passive:false only so a vertical wheel can drive the horizontal strip when it overflows.
-  scrollEl.addEventListener(
-    'wheel',
-    (event) => {
-      if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      if (scrollEl.scrollWidth <= scrollEl.clientWidth) return;
-      event.preventDefault();
-      scrollEl.scrollLeft += event.deltaY;
-    },
-    { passive: false },
-  );
+  /**
+   * Lets a vertical wheel drive a horizontal row when it overflows (the strip, the group chips).
+   * Passive:false only so preventDefault can stop the page from scrolling instead.
+   * @param {HTMLElement} row
+   */
+  function wheelScrollsSideways(row) {
+    row.addEventListener(
+      'wheel',
+      (event) => {
+        if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        if (row.scrollWidth <= row.clientWidth) return;
+        event.preventDefault();
+        row.scrollLeft += event.deltaY;
+      },
+      { passive: false },
+    );
+  }
+  wheelScrollsSideways(scrollEl);
+  if (chipsEl) {
+    const chipRow = chipsEl;
+    wheelScrollsSideways(chipRow);
+    // A fade on the right edge tells that more chips are hidden; it goes once the row ends.
+    const markChipOverflow = () =>
+      chipRow.classList.toggle(
+        'is-overflowing',
+        chipRow.scrollWidth - chipRow.scrollLeft - chipRow.clientWidth > 1,
+      );
+    chipRow.addEventListener('scroll', markChipOverflow, { passive: true });
+    new ResizeObserver(markChipOverflow).observe(chipRow);
+    // Only the row's scrollLeft moves, so a focused chip is fully visible without scrolling the page.
+    chipRow.addEventListener('focusin', (event) => {
+      const chip = /** @type {HTMLElement} */ (event.target);
+      const left = chip.offsetLeft - chipRow.offsetLeft;
+      const right = left + chip.offsetWidth;
+      if (left < chipRow.scrollLeft) chipRow.scrollLeft = left;
+      else if (right > chipRow.scrollLeft + chipRow.clientWidth)
+        chipRow.scrollLeft = right - chipRow.clientWidth;
+    });
+  }
 
   // Press-and-drag on the empty strip scrolls it; the preview is only scrollLeft (nothing committed).
   /** @type {{ id: number, x: number, left: number, active: boolean } | null} */

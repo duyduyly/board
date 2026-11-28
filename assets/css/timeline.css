@@ -49,13 +49,26 @@
   min-height: 0;
   display: flex;
 }
-.timeline-intro {
+.timeline-heading {
   position: absolute;
   top: 12px;
+  right: 16px;
   left: 16px;
   z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  /* The row spans the strip; only its cards take clicks so the strip stays draggable. */
+  pointer-events: none;
+}
+.timeline-heading > * {
+  pointer-events: auto;
+}
+.timeline-intro {
+  flex: 0 1 auto;
   box-sizing: border-box;
-  max-width: min(28rem, calc(100% - 32px));
+  max-width: min(28rem, 50%);
   padding: 6px 10px 8px;
   border: 1px solid var(--pencil-stroke);
   border-radius: var(--radius-lg);
@@ -168,20 +181,28 @@
 .timeline-filter {
   max-width: 180px;
 }
+/* No frame of its own: each chip floats on the strip beside the title card, lined up with the
+   title row. Only the chips take clicks, so the gaps keep dragging the strip. */
 .timeline-groups {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  padding: 6px 16px;
-  border-bottom: 1px solid var(--pencil-stroke);
-  background: var(--surface);
+  padding-top: 6px;
+  pointer-events: none;
+}
+.timeline-groups > * {
+  pointer-events: auto;
 }
 .timeline-groups[hidden] {
   display: none;
 }
 .timeline-groups-label {
   flex: none;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--muted);
   font-size: 12px;
 }
@@ -190,10 +211,19 @@
   flex: 1;
   gap: 6px;
   min-width: 0;
-  padding: 2px;
+  /* Room for the chip shadows, which overflow-x would otherwise clip. */
+  padding: 4px 4px 14px;
+  margin-bottom: -10px;
   overflow-x: auto;
+  scrollbar-width: thin;
+  /* The row lets drags fall through to the strip; only the chips take clicks. */
+  pointer-events: none;
+}
+.timeline-group-chips.is-overflowing {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
 }
 .timeline-group-chip {
+  pointer-events: auto;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -203,7 +233,8 @@
   padding: 0 10px;
   border: 1px solid var(--pencil-stroke);
   border-radius: 999px;
-  box-shadow: none;
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
   font-size: 12px;
   white-space: nowrap;
 }
