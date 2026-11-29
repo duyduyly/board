@@ -22,7 +22,7 @@ const cardState = (page) =>
   });
 
 async function openImport(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -133,7 +133,7 @@ test('Undo after Apply restores the previous state in one step', async ({ page }
 });
 
 test('English locale shows the data-image messages in English', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await locale(page, 'en');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();

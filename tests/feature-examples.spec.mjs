@@ -5,12 +5,12 @@ const TIMELINE_TILE = '[data-template="timeline-atlas"]';
 const GROUP_TILE = '[data-template="group-atlas"]';
 const TILE_LABELS = {
   vi: {
-    timeline: 'Timeline đầy đủ · Nhóm, board con, Mind Map',
-    group: 'Nhóm lồng nhau · Mô tả và mũi tên nhóm',
+    timeline: 'Tham quan · Timeline đầy đủ: nhóm, board con, Mind Map',
+    group: 'Tham quan · Nhóm lồng nhau: mô tả và mũi tên nhóm',
   },
   en: {
-    timeline: 'Full Timeline · Groups, node boards, Mind Map',
-    group: 'Nested groups · Descriptions and group arrows',
+    timeline: 'Tour · Full Timeline: groups, node boards, Mind Map',
+    group: 'Tour · Nested groups: descriptions and group arrows',
   },
 };
 const TIMELINE_TITLE = 'Lộ trình học Kiến trúc phần mềm';

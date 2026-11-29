@@ -25,13 +25,13 @@ const summary = (page) => page.locator('#export-menu > summary');
 const item = (page, action) => page.locator('#export-menu [data-action="' + action + '"]');
 
 const openProject = async (page) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card')).toHaveCount(5);
 };
 
 test('Export menu sits after Import and is hidden on the home gallery', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(summary(page)).toBeHidden();
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card')).toHaveCount(5);

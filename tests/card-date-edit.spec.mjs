@@ -5,7 +5,7 @@ test('date editor inherits global locale, stages, cancels and applies one undoab
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.locator('#locale').selectOption('en');
   const badge = page.locator('.graph-card[data-id=card-user-service] time');
@@ -46,7 +46,7 @@ test('date editor inherits global locale, stages, cancels and applies one undoab
   expect(errors).toEqual([]);
 });
 test('manual date preserves original timestamp and JSON round trip', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.locator('[data-palette-shape=heart]').click();
   const badge = page.locator('.graph-card[data-shape=heart] time');

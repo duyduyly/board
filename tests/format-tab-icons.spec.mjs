@@ -4,7 +4,7 @@ import { projectAction } from './ui-driver.mjs';
 for (const locale of ['vi', 'en']) {
   test(`format tabs show icons and text labels matching accessible names in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 700 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await projectAction(page, 'inspector');

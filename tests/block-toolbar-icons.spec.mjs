@@ -6,7 +6,7 @@ test('grouped icon toolbar keeps accessible labels and switches editor modes', a
   await page.setViewportSize({ width: 1050, height: 900 });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -32,7 +32,7 @@ test('grouped icon toolbar keeps accessible labels and switches editor modes', a
 });
 
 test('icon labels and toolbar groups use the global English locale', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#locale').selectOption('en');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();

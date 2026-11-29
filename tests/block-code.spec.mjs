@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('code editor preserves literal Java and escapes executable markup', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -35,7 +35,7 @@ test('code editor preserves literal Java and escapes executable markup', async (
 });
 
 test('read-only code highlights Java and JSON without executing markup', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0',
     cards: [
@@ -94,7 +94,7 @@ test('read-only code highlights Java and JSON without executing markup', async (
 });
 
 test('JSON code remains exact after editing and reopen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

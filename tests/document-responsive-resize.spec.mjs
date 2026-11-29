@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 for (const locale of ['vi', 'en']) {
   test(`viewer resizes with its width in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 1200, height: 900 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await page.locator('[data-palette-kind=card]').click();

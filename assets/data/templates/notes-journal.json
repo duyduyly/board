@@ -1,0 +1,1054 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Sổ ghi chép tuần",
+    "description": "Mẫu Note Board cho sổ ghi chép: ghi nhanh, việc trong tuần, nhật ký và tài liệu."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "nj-idea-1",
+      "title": "Ý tưởng bài viết",
+      "summary": "Viết về cách ghi chú một ý một note.",
+      "type": "note",
+      "tags": [
+        "ý-tưởng"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Ý tưởng bài viết\nÝ chính\nMỗi note chỉ giữ một ý để dễ tìm lại và dễ nối với việc cần làm.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Ý tưởng bài viết"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ý chính"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mỗi note chỉ giữ một ý để dễ tìm lại và dễ nối với việc cần làm."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nj-idea-2",
+      "title": "Câu hỏi cho buổi họp",
+      "summary": "Ba câu hỏi cần hỏi nhóm vào thứ Hai.",
+      "type": "note",
+      "tags": [
+        "ý-tưởng"
+      ],
+      "position": {
+        "x": 270,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Câu hỏi cho buổi họp\nCâu hỏi\nAi nhận việc này?\nHạn chót là khi nào?\nCần tài liệu gì thêm?",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Câu hỏi cho buổi họp"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Câu hỏi"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ai nhận việc này?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hạn chót là khi nào?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cần tài liệu gì thêm?"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nj-task-1",
+      "title": "Viết dàn ý bài viết",
+      "summary": "Chia bài thành ba phần và liệt kê ví dụ.",
+      "type": "note",
+      "tags": [
+        "việc-tuần"
+      ],
+      "position": {
+        "x": 0,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Viết dàn ý bài viết\nViệc cần làm\nChọn ba ví dụ\nViết mở bài\nNhờ bạn đọc thử",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Viết dàn ý bài viết"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn ba ví dụ"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Viết mở bài"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Nhờ bạn đọc thử"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "new"
+        }
+      }
+    },
+    {
+      "id": "nj-task-2",
+      "title": "Chuẩn bị câu hỏi họp",
+      "summary": "Chốt danh sách câu hỏi trước thứ Hai.",
+      "type": "note",
+      "tags": [
+        "việc-tuần"
+      ],
+      "position": {
+        "x": 270,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Chuẩn bị câu hỏi họp\nViệc cần làm\nRà lại ba câu hỏi và gửi trước cho cả nhóm.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Chuẩn bị câu hỏi họp"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc cần làm"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Rà lại ba câu hỏi và gửi trước cho cả nhóm."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "nj-task-2-c0",
+              "createdAt": "2026-11-20T09:00:00.000Z",
+              "text": "Đã thống nhất chỉ hỏi ba câu để buổi họp ngắn gọn."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nj-task-3",
+      "title": "Đọc xong chương hai",
+      "summary": "Đọc và ghi lại ba điều rút ra.",
+      "type": "note",
+      "tags": [
+        "việc-tuần"
+      ],
+      "position": {
+        "x": 0,
+        "y": 634
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Đọc xong chương hai\nKết quả\nĐã đọc xong; điều rút ra nằm trong nhật ký ngày 24/11.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Đọc xong chương hai"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Kết quả"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Đã đọc xong; điều rút ra nằm trong nhật ký ngày 24/11."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "done"
+        }
+      }
+    },
+    {
+      "id": "nj-log-1",
+      "title": "Thứ Hai · họp nhóm",
+      "summary": "Học được cách chia việc theo tuần.",
+      "type": "note",
+      "tags": [
+        "nhật-ký"
+      ],
+      "position": {
+        "x": 602,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thứ Hai · họp nhóm\nĐiều đã học\nChia việc thành phần nhỏ giúp mọi người dễ nhận hơn.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thứ Hai · họp nhóm"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Điều đã học"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Chia việc thành phần nhỏ giúp mọi người dễ nhận hơn."
+              ]
+            }
+          ]
+        },
+        "card-atlas:metadata": {
+          "createdDate": "2026-11-23"
+        }
+      }
+    },
+    {
+      "id": "nj-log-2",
+      "title": "Thứ Ba · đọc sách",
+      "summary": "Ghi chú ngắn nhớ lâu hơn chép nguyên văn.",
+      "type": "note",
+      "tags": [
+        "nhật-ký"
+      ],
+      "position": {
+        "x": 872,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thứ Ba · đọc sách\nĐiều đã học\nViết lại bằng lời của mình thay vì chép lại nguyên văn.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thứ Ba · đọc sách"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Điều đã học"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Viết lại bằng lời của mình thay vì chép lại nguyên văn."
+              ]
+            }
+          ]
+        },
+        "card-atlas:metadata": {
+          "createdDate": "2026-11-24"
+        }
+      }
+    },
+    {
+      "id": "nj-log-3",
+      "title": "Thứ Tư · thử nghiệm",
+      "summary": "Một cách thử nhỏ cho thấy vấn đề sớm hơn.",
+      "type": "note",
+      "tags": [
+        "nhật-ký"
+      ],
+      "position": {
+        "x": 602,
+        "y": 634
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thứ Tư · thử nghiệm\nĐiều đã học\nThử trên một mẫu nhỏ trước khi làm cho toàn bộ.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thứ Tư · thử nghiệm"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Điều đã học"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Thử trên một mẫu nhỏ trước khi làm cho toàn bộ."
+              ]
+            }
+          ]
+        },
+        "card-atlas:metadata": {
+          "createdDate": "2026-11-25"
+        }
+      }
+    },
+    {
+      "id": "nj-ref-1",
+      "title": "Sách về ghi chú",
+      "summary": "Chương hai nói về ghi chú một ý một note.",
+      "type": "note",
+      "tags": [
+        "tham-khảo"
+      ],
+      "position": {
+        "x": 602,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Sách về ghi chú\nNguồn\nMụcChi tiết\n\nTênCách ghi chú hiệu quả\nĐọcChương 2",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Sách về ghi chú"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nguồn"
+              ]
+            },
+            {
+              "tag": "table",
+              "attributes": {
+                "class": "table table-bordered table-sm"
+              },
+              "children": [
+                {
+                  "tag": "thead",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Mục"
+                          ]
+                        },
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Chi tiết"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Tên"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Cách ghi chú hiệu quả"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Đọc"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Chương 2"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nj-ref-2",
+      "title": "Bài viết về buổi họp",
+      "summary": "Gợi ý cách đặt câu hỏi ngắn gọn.",
+      "type": "note",
+      "tags": [
+        "tham-khảo"
+      ],
+      "position": {
+        "x": 872,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Bài viết về buổi họp\nNguồn\nBa câu hỏi nên có trong mọi buổi họp\nCách ghi biên bản ngắn",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Bài viết về buổi họp"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nguồn"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ba câu hỏi nên có trong mọi buổi họp"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cách ghi biên bản ngắn"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nj-rules",
+      "title": "Nguyên tắc ghi chép",
+      "summary": "Hai nguyên tắc giữ sổ gọn và dễ tìm.",
+      "type": "note",
+      "tags": [
+        "nguyên-tắc"
+      ],
+      "position": {
+        "x": -340,
+        "y": 270
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Nguyên tắc ghi chép\nNhớ hai điều\nMột ý một note; tiêu đề khoảng sáu từ, chi tiết để trong Detail.\nThẻ ngắn, viết thường, nối bằng dấu gạch ngang.\n\nNote này đã ghim nên chỉ xem; bỏ ghim khi cần sửa.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Nguyên tắc ghi chép"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nhớ hai điều"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Một ý một note; tiêu đề khoảng sáu từ, chi tiết để trong Detail."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thẻ ngắn, viết thường, nối bằng dấu gạch ngang."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-info"
+              },
+              "children": [
+                "Note này đã ghim nên chỉ xem; bỏ ghim khi cần sửa."
+              ]
+            }
+          ]
+        },
+        "card-atlas:metadata": {
+          "pinned": true
+        }
+      }
+    },
+    {
+      "id": "nj-guide",
+      "title": "Thử nhanh",
+      "summary": "Sáu thao tác để làm quen với sổ ghi chép này.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": -340,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thử nhanh\nGợi ý\nChọn hai note trong khung \"Ghi nhanh\" rồi bấm \"Tạo nhóm\" để tạo một nhóm con.\nBấm vào note \"Thử nhanh\" này (chưa thuộc nhóm nào) rồi bấm \"Thêm vào nhóm…\" để đưa vào một khung; bấm nút ↶ (Hoàn tác) để trả lại.\nBấm nhãn trạng thái \"Xong\" trên note \"Đọc xong chương hai\" rồi chọn \"Đang làm\" (đóng Detail trước nếu đang mở).\nBấm nút ↗ (mở Detail) ở note \"Chuẩn bị câu hỏi họp\", viết một \"Comment\" rồi bấm \"Thêm\".\nNote \"Nguyên tắc ghi chép\" đang ghim nên chỉ xem; bấm nút ↗ để mở Detail, nơi có nút \"Bỏ ghim note\" nếu muốn chỉnh.\nBấm \"Tìm note\" và gõ \"tuần\" để tìm các việc trong tuần.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thử nhanh"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn hai note trong khung \"Ghi nhanh\" rồi bấm \"Tạo nhóm\" để tạo một nhóm con."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm vào note \"Thử nhanh\" này (chưa thuộc nhóm nào) rồi bấm \"Thêm vào nhóm…\" để đưa vào một khung; bấm nút ↶ (Hoàn tác) để trả lại."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm nhãn trạng thái \"Xong\" trên note \"Đọc xong chương hai\" rồi chọn \"Đang làm\" (đóng Detail trước nếu đang mở)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm nút ↗ (mở Detail) ở note \"Chuẩn bị câu hỏi họp\", viết một \"Comment\" rồi bấm \"Thêm\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Note \"Nguyên tắc ghi chép\" đang ghim nên chỉ xem; bấm nút ↗ để mở Detail, nơi có nút \"Bỏ ghim note\" nếu muốn chỉnh."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Tìm note\" và gõ \"tuần\" để tìm các việc trong tuần."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "nj-r0",
+      "source": "nj-idea-1",
+      "target": "nj-task-1",
+      "label": "thành việc",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "nj-r1",
+      "source": "nj-idea-2",
+      "target": "nj-task-2",
+      "label": "thành việc",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "nj-r2",
+      "source": "nj-log-1",
+      "target": "nj-ref-2",
+      "label": "tham khảo",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "dashed",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "nj-r3",
+      "source": "nj-log-2",
+      "target": "nj-ref-1",
+      "label": "tham khảo",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "dashed",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "nj-g-quick",
+          "title": "Ghi nhanh",
+          "description": "Ý tưởng vừa nảy ra, chưa xử lý.",
+          "cardIds": [
+            "nj-idea-1",
+            "nj-idea-2"
+          ]
+        },
+        {
+          "id": "nj-g-week",
+          "title": "Việc tuần này",
+          "description": "Việc cần xong trong tuần, kèm trạng thái.",
+          "cardIds": [
+            "nj-task-1",
+            "nj-task-2",
+            "nj-task-3"
+          ]
+        },
+        {
+          "id": "nj-g-log",
+          "title": "Nhật ký",
+          "description": "Điều đã học mỗi ngày.",
+          "cardIds": [
+            "nj-log-1",
+            "nj-log-2",
+            "nj-log-3"
+          ]
+        },
+        {
+          "id": "nj-g-refs",
+          "title": "Tài liệu tham khảo",
+          "description": "Nguồn đã đọc và cần nhớ.",
+          "cardIds": [
+            "nj-ref-1",
+            "nj-ref-2"
+          ]
+        }
+      ]
+    }
+  }
+}

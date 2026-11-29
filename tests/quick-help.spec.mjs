@@ -5,7 +5,7 @@ test('small help button beside locale explains gestures, switches language and p
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const a = page.locator('.graph-card').nth(0),
     b = page.locator('.graph-card').nth(1);

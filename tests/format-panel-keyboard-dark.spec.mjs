@@ -7,7 +7,7 @@ for (const viewport of [
 ]) {
   test(`dark format panel supports keyboard controls at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('#theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

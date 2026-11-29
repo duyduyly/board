@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { view } from './ui-driver.mjs';
 
 test('new Mind Map text node opens title editor from visible text', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await view(page, 'mind');
   await page.locator('[data-palette-kind=text]').click();

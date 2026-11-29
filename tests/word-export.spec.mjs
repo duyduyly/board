@@ -50,7 +50,7 @@ const projectTitle = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.project.metadata.title);
 
 async function openDraft(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
   await openRow(page, page.locator('.card-row[data-card-id=card-user-service]'));
@@ -65,7 +65,7 @@ async function openDraft(page) {
 test('template with groups exports a well-formed docx', async ({ page }, info) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=learning-atlas]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   const title = await projectTitle(page);
@@ -98,7 +98,7 @@ test('template with groups exports a well-formed docx', async ({ page }, info) =
 });
 
 test('success toast is localised and re-exports in English', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   await exportWord(page);
@@ -111,7 +111,7 @@ test('success toast is localised and re-exports in English', async ({ page }) =>
 });
 
 test('empty project shows a notice and downloads nothing', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=new]').click();
   await page.locator('[data-choice=create]').click();
   await expect(page.locator('.graph-card')).toHaveCount(0);
@@ -120,7 +120,7 @@ test('empty project shows a notice and downloads nothing', async ({ page }) => {
 });
 
 test('dirty project stays unsaved after Word export', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   const before = await page.locator('.graph-card').count();
@@ -161,7 +161,7 @@ test('draft guard: the docked Format draft is asked about before Word export', a
 });
 
 test('keyboard: open the Export menu, Tab to Word and Enter downloads', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   await page.locator(EXPORT_MENU).focus();
@@ -182,7 +182,7 @@ test('keyboard: open the Export menu, Tab to Word and Enter downloads', async ({
 test('menu is hidden on the home gallery and Word is disabled during layout preview', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page.locator(EXPORT_MENU)).toBeHidden();
   await page.locator('[data-template=mind-project]').click();
   await page.locator(EXPORT_MENU).click();

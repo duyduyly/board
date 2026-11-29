@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('viewer and visual editor share document styles and keep wide tables scrollable', async ({ page }) => {
   page.setDefaultTimeout(5000);
   await page.setViewportSize({ width: 1050, height: 800 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

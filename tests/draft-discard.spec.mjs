@@ -5,7 +5,7 @@ const historyLength = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.undoStack.length);
 
 async function openFormat(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 }

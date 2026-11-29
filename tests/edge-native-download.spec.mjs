@@ -8,7 +8,7 @@ test('Edge downloads a project with an image and reimports its attachment', asyn
     info.project.name !== 'edge',
     'This check targets the installed Microsoft Edge browser.',
   );
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   const chooser = page.waitForEvent('filechooser');
   await page.locator('[data-palette-kind=image-text]').click();

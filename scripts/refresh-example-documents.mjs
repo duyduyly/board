@@ -6,8 +6,16 @@ import { stage } from '../assets/js/json/validator.js';
 import { DOCUMENT, documentText } from '../assets/js/graph/html-document.js';
 
 const SHOWCASE_ID_SUFFIX = '-detail-components';
+// Blank templates stay empty skeletons: they get no Detail components sample.
+const BLANK_SUFFIX = '-blank';
+// The how-to map is a guide of its own, and the dense Note Board scenarios open too zoomed out
+// with an extra wide sample; the sample stays in learn-topic and project-plan.
+const NO_SAMPLE = new Set(['howto', 'notes-journal', 'system-architecture']);
 const IMAGE_ID = 'board-logo';
 const GAP = 80;
+// Group frames pad their members (28px per nesting level, up to 3 levels), so a new sample
+// must clear that padding as well as the cards themselves.
+const FRAME_CLEARANCE = 3 * 28;
 // "Me at the zoo": the first YouTube upload, a long-lived public video. Plays only after a click.
 const VIDEO_URL = 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
 const VIETNAMESE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
@@ -339,6 +347,7 @@ const top = (boxes) => Math.min(...boxes.map((b) => b.y - b.height / 2));
 const logo = (await fs.readFile('assets/images/brand/logo-word.png')).toString('base64');
 const catalog = JSON.parse(await fs.readFile('assets/data/template-catalog.json', 'utf8'));
 for (const entry of catalog) {
+  if (entry.id.endsWith(BLANK_SUFFIX) || NO_SAMPLE.has(entry.id)) continue;
   const project = JSON.parse(await fs.readFile(entry.path, 'utf8'));
   const guideCard = project.cards.find(
     (c) => c.extensions?.[DOCUMENT] && refreshGuide(c.extensions[DOCUMENT]),
@@ -364,7 +373,11 @@ for (const entry of catalog) {
     type: 'note',
     tags: ['example'],
     position: existing?.position ?? {
-      x: right(boxes) + GAP + size.width / 2,
+      x:
+        right(boxes) +
+        GAP +
+        (project.extensions?.['card-atlas:groups']?.groups?.length ? FRAME_CLEARANCE : 0) +
+        size.width / 2,
       y: top(boxes) + size.height / 2,
     },
     size,

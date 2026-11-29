@@ -29,7 +29,7 @@ async function guardNetwork(page, baseURL) {
 }
 
 async function importHtml(page, html, lang = 'vi') {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   if (lang !== 'vi') await locale(page, lang);
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();

@@ -1,0 +1,1739 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Cách dùng Card Atlas",
+    "description": "Bản đồ thực hành tốt: khi nào dùng từng tính năng, cách làm tốt, điều cần tránh và mẫu nên mở."
+  },
+  "canvas": {
+    "zoom": 0.8,
+    "position": {
+      "x": 48,
+      "y": 64
+    }
+  },
+  "cards": [
+    {
+      "id": "ht-root",
+      "title": "Cách dùng Card Atlas",
+      "summary": "Tám việc chính và cách làm tốt nhất.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cách dùng Card Atlas\nBản đồ này\nMỗi nhánh là một tính năng với năm phần: Khi nào dùng, Cách làm tốt, Tránh, Thử ngay và Xem mẫu.\nMở mẫu được nêu ở phần \"Xem mẫu\" trong \"Thư viện mẫu\" để thấy cách làm thật. Muốn quay lại \"Thư viện mẫu\", bấm logo Card Atlas ở góc trên bên trái.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cách dùng Card Atlas"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Bản đồ này"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mỗi nhánh là một tính năng với năm phần: Khi nào dùng, Cách làm tốt, Tránh, Thử ngay và Xem mẫu."
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-info"
+              },
+              "children": [
+                "Mở mẫu được nêu ở phần \"Xem mẫu\" trong \"Thư viện mẫu\" để thấy cách làm thật. Muốn quay lại \"Thư viện mẫu\", bấm logo Card Atlas ở góc trên bên trái."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-note-board",
+      "title": "Note Board",
+      "summary": "Ghi nhanh, mỗi note một ý.",
+      "type": "note",
+      "tags": [
+        "note-board"
+      ],
+      "position": {
+        "x": 580,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Note Board\nKhi nào dùng\nKhi cần ghi nhanh hoặc sắp xếp ý tưởng theo không gian. Một dự án chỉ có một đồ thị; mỗi view giữ vị trí riêng.\nCách làm tốt\nMỗi note một ý; tiêu đề khoảng sáu từ, phần tóm tắt một câu.\nĐể chi tiết trong tài liệu của note, không nhét vào tiêu đề.\nDùng ít tag, viết thường và nối bằng gạch ngang, ví dụ ý-tưởng.\n\nTránh\nMột note chứa nhiều ý khác nhau.\nTag dài hoặc trùng nghĩa nhau.\n\nThử ngay\nThêm một note từ \"Thư viện note\" ở bên trái, đặt tiêu đề ngắn và một câu tóm tắt.\nNối hai note bằng mũi tên bằng cách kéo chấm nối.\n\nXem mẫu\nMở mẫu \"Ghi chép & nhật ký · Note Board\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Note Board"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi cần ghi nhanh hoặc sắp xếp ý tưởng theo không gian. Một dự án chỉ có một đồ thị; mỗi view giữ vị trí riêng."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mỗi note một ý; tiêu đề khoảng sáu từ, phần tóm tắt một câu."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Để chi tiết trong tài liệu của note, không nhét vào tiêu đề."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng ít tag, viết thường và nối bằng gạch ngang, ví dụ ý-tưởng."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Một note chứa nhiều ý khác nhau."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tag dài hoặc trùng nghĩa nhau."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thêm một note từ \"Thư viện note\" ở bên trái, đặt tiêu đề ngắn và một câu tóm tắt."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Nối hai note bằng mũi tên bằng cách kéo chấm nối."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Ghi chép & nhật ký · Note Board\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-mind-map",
+      "title": "Mind Map",
+      "summary": "Một chủ đề từ một gốc.",
+      "type": "note",
+      "tags": [
+        "mind-map"
+      ],
+      "position": {
+        "x": 870,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Mind Map\nKhi nào dùng\nKhi muốn khai triển một chủ đề từ một note gốc ra các nhánh. Mind Map được tạo bằng cách chọn note gốc rồi chuyển đổi.\nCách làm tốt\nChọn note gốc là chủ đề chính, mỗi nhánh một khía cạnh.\nĐặt nhãn mũi tên bằng động từ ngắn khi cần giải thích quan hệ.\nPhân biệt nhánh (cha con) với tham chiếu (liên kết chéo giữa hai nhánh).\n\nTránh\nNhánh quá sâu khiến khó đọc.\nDùng tham chiếu thay cho nhánh chính.\n\nThử ngay\nBấm \"Note Board\", bấm nút \"?\" ở góc phải, trong \"Công cụ dự án\" chọn \"Chuyển sang Mind Map\" rồi chọn note gốc.\nBấm \"Mind Map\" trên thanh công cụ để xem bố cục tỏa ra từ gốc, và \"Note Board\" để quay lại.\n\nXem mẫu\nMở mẫu \"Học một chủ đề · Mind Map\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Mind Map"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi muốn khai triển một chủ đề từ một note gốc ra các nhánh. Mind Map được tạo bằng cách chọn note gốc rồi chuyển đổi."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn note gốc là chủ đề chính, mỗi nhánh một khía cạnh."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đặt nhãn mũi tên bằng động từ ngắn khi cần giải thích quan hệ."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Phân biệt nhánh (cha con) với tham chiếu (liên kết chéo giữa hai nhánh)."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Nhánh quá sâu khiến khó đọc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng tham chiếu thay cho nhánh chính."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Note Board\", bấm nút \"?\" ở góc phải, trong \"Công cụ dự án\" chọn \"Chuyển sang Mind Map\" rồi chọn note gốc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Mind Map\" trên thanh công cụ để xem bố cục tỏa ra từ gốc, và \"Note Board\" để quay lại."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Học một chủ đề · Mind Map\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-timeline",
+      "title": "Timeline",
+      "summary": "Việc có ngày và trạng thái.",
+      "type": "note",
+      "tags": [
+        "timeline"
+      ],
+      "position": {
+        "x": 0,
+        "y": 290
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Timeline\nKhi nào dùng\nKhi công việc có ngày bắt đầu, kết thúc hoặc mốc hoàn thành.\nCách làm tốt\nTiêu đề và mô tả Timeline nêu mục tiêu và thời hạn.\nDùng khoảng ngày cho việc kéo dài, điểm ngày cho mốc.\nCập nhật trạng thái thường xuyên và lọc theo từng trạng thái khi rà soát.\n\nTránh\nĐể note không có ngày mà vẫn mong thấy trên lịch.\nQuên cập nhật trạng thái.\n\nThử ngay\nMở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\"; bản đồ này không có Timeline riêng.\nTrong mẫu đó, mở ô “Tất cả trạng thái” ở đầu Timeline và chọn \"Bị chặn\" để xem việc đang vướng.\n\nXem mẫu\nMở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Timeline"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi công việc có ngày bắt đầu, kết thúc hoặc mốc hoàn thành."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tiêu đề và mô tả Timeline nêu mục tiêu và thời hạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng khoảng ngày cho việc kéo dài, điểm ngày cho mốc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cập nhật trạng thái thường xuyên và lọc theo từng trạng thái khi rà soát."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Để note không có ngày mà vẫn mong thấy trên lịch."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Quên cập nhật trạng thái."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\"; bản đồ này không có Timeline riêng."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Trong mẫu đó, mở ô “Tất cả trạng thái” ở đầu Timeline và chọn \"Bị chặn\" để xem việc đang vướng."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-groups",
+      "title": "Nhóm và mũi tên",
+      "summary": "Gom note theo giai đoạn.",
+      "type": "note",
+      "tags": [
+        "nhóm"
+      ],
+      "position": {
+        "x": 290,
+        "y": 290
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Nhóm và mũi tên\nKhi nào dùng\nKhi nhiều note cùng thuộc một giai đoạn hoặc một thành phần.\nCách làm tốt\nĐặt tên nhóm bằng danh từ và thêm mô tả một câu.\nLồng nhóm tối đa ba cấp; nhóm ngoài cùng trên board dự án là nhóm Timeline, nhóm con chỉ là chú thích.\nDùng mũi tên vào nhóm khi một note liên quan đến cả nhóm.\nMũi tên quan hệ: nhãn là động từ, mỗi kiểu (gọi, sự kiện, phụ thuộc) dùng một kiểu nét nhất quán.\n\nTránh\nNhóm quá sâu hoặc chồng chéo.\nMỗi note một nhóm riêng.\n\nThử ngay\nChọn từ hai note rồi bấm \"Tạo nhóm\".\nChọn \"Sửa nhóm\" để đổi tên và thêm mô tả; \"Rã nhóm\" vẫn giữ các note.\n\nXem mẫu\nMở mẫu \"Kiến trúc hệ thống · Thành phần và luồng gọi\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Nhóm và mũi tên"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi nhiều note cùng thuộc một giai đoạn hoặc một thành phần."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đặt tên nhóm bằng danh từ và thêm mô tả một câu."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Lồng nhóm tối đa ba cấp; nhóm ngoài cùng trên board dự án là nhóm Timeline, nhóm con chỉ là chú thích."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng mũi tên vào nhóm khi một note liên quan đến cả nhóm."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mũi tên quan hệ: nhãn là động từ, mỗi kiểu (gọi, sự kiện, phụ thuộc) dùng một kiểu nét nhất quán."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Nhóm quá sâu hoặc chồng chéo."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mỗi note một nhóm riêng."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn từ hai note rồi bấm \"Tạo nhóm\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn \"Sửa nhóm\" để đổi tên và thêm mô tả; \"Rã nhóm\" vẫn giữ các note."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Kiến trúc hệ thống · Thành phần và luồng gọi\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-node-boards",
+      "title": "Board con",
+      "summary": "Một note, một board riêng.",
+      "type": "note",
+      "tags": [
+        "board-con"
+      ],
+      "position": {
+        "x": 580,
+        "y": 290
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Board con\nKhi nào dùng\nKhi một note trên Timeline cần hơn ba note con.\nCách làm tốt\nChỉ một cấp board con để dễ theo dõi.\nDùng Mind Map bên trong board con cho việc cần chia nhỏ.\nDùng \"Xem tất cả\" để rà soát mọi board con cạnh nhau.\n\nTránh\nBoard con lồng nhiều cấp.\nChuyển sang board con khi chỉ có một hai note.\n\nThử ngay\nMở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\", rồi bấm \"Mở board\" ở dòng \"Thiết kế giao diện\".\nQuay lại Timeline rồi bấm \"Xem tất cả\" để so sánh các board con.\n\nXem mẫu\nMở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Board con"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi một note trên Timeline cần hơn ba note con."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chỉ một cấp board con để dễ theo dõi."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng Mind Map bên trong board con cho việc cần chia nhỏ."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng \"Xem tất cả\" để rà soát mọi board con cạnh nhau."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Board con lồng nhiều cấp."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chuyển sang board con khi chỉ có một hai note."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\", rồi bấm \"Mở board\" ở dòng \"Thiết kế giao diện\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Quay lại Timeline rồi bấm \"Xem tất cả\" để so sánh các board con."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-documents",
+      "title": "Tài liệu chi tiết",
+      "summary": "Tiêu đề, danh sách, bảng, mã.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": 870,
+        "y": 290
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Tài liệu chi tiết\nKhi nào dùng\nKhi một note cần nội dung dài hơn phần tóm tắt.\nCách làm tốt\nDùng tiêu đề, danh sách ngắn, bảng, hộp cảnh báo, khối mã và sơ đồ Mermaid.\nBắt đầu từ ❖ Thư viện trong Detail thay vì gõ bố cục từ đầu; note \"Thành phần Detail\" đi kèm mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" và \"Học một chủ đề · Mind Map\" là bản xem trước các thành phần.\nMột tài liệu giải quyết một câu hỏi.\n\nTránh\nĐoạn văn rất dài không có tiêu đề.\nChép nguyên mã nguồn lớn vào note.\n\nThử ngay\nMở một note bằng nút ↗ (mở Detail), bấm nút ✎ \"Soạn thảo khối\" ở đầu Detail, thêm một bảng từ ❖ Thư viện, rồi bấm \"Áp dụng\".\nViết một đoạn mã trong khối mã và thử chèn một sơ đồ Mermaid.\n\nXem mẫu\nMở mẫu \"Kiến trúc hệ thống · Thành phần và luồng gọi\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Tài liệu chi tiết"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi một note cần nội dung dài hơn phần tóm tắt."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Dùng tiêu đề, danh sách ngắn, bảng, hộp cảnh báo, khối mã và sơ đồ Mermaid."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bắt đầu từ ❖ Thư viện trong Detail thay vì gõ bố cục từ đầu; note \"Thành phần Detail\" đi kèm mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" và \"Học một chủ đề · Mind Map\" là bản xem trước các thành phần."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Một tài liệu giải quyết một câu hỏi."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đoạn văn rất dài không có tiêu đề."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chép nguyên mã nguồn lớn vào note."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở một note bằng nút ↗ (mở Detail), bấm nút ✎ \"Soạn thảo khối\" ở đầu Detail, thêm một bảng từ ❖ Thư viện, rồi bấm \"Áp dụng\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Viết một đoạn mã trong khối mã và thử chèn một sơ đồ Mermaid."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Kiến trúc hệ thống · Thành phần và luồng gọi\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-status",
+      "title": "Trạng thái và bình luận",
+      "summary": "Ghi tiến độ và quyết định.",
+      "type": "note",
+      "tags": [
+        "trạng-thái"
+      ],
+      "position": {
+        "x": 0,
+        "y": 580
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Trạng thái và bình luận\nKhi nào dùng\nKhi cần theo dõi tiến độ hoặc nhớ vì sao đã chọn một hướng.\nCách làm tốt\nCập nhật trạng thái ngay khi đổi, không để dồn.\nGhi quyết định thành bình luận có ngày để dễ truy lại.\nGhim note tham chiếu đã hoàn tất để không sửa nhầm.\n\nTránh\nĐể mọi note ở \"Mới\" mãi mãi.\nGhi quyết định rải rác trong nhiều note.\n\nThử ngay\nBấm chip trạng thái trên một note (tooltip “Đổi trạng thái”) rồi chọn “Xong”; đóng Detail trước khi đổi.\nThêm một bình luận mô tả lý do rồi ghim note đã xong.\n\nXem mẫu\nMở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Trạng thái và bình luận"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi cần theo dõi tiến độ hoặc nhớ vì sao đã chọn một hướng."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cập nhật trạng thái ngay khi đổi, không để dồn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ghi quyết định thành bình luận có ngày để dễ truy lại."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ghim note tham chiếu đã hoàn tất để không sửa nhầm."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Để mọi note ở \"Mới\" mãi mãi."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Ghi quyết định rải rác trong nhiều note."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm chip trạng thái trên một note (tooltip “Đổi trạng thái”) rồi chọn “Xong”; đóng Detail trước khi đổi."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thêm một bình luận mô tả lý do rồi ghim note đã xong."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Kế hoạch dự án · Timeline theo giai đoạn\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-save",
+      "title": "Lưu, chia sẻ và mẫu trống",
+      "summary": "Xuất JSON đều đặn.",
+      "type": "note",
+      "tags": [
+        "lưu"
+      ],
+      "position": {
+        "x": 290,
+        "y": 580
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Lưu, chia sẻ và mẫu trống\nKhi nào dùng\nKhi kết thúc một phiên làm việc hoặc cần gửi cho người khác.\nCách làm tốt\nHoàn tác khi sai, \"Áp dụng\" khi chắc chắn; xuất dự án thường xuyên bằng \"Xuất dự án\".\nXuất Word hoặc Markdown để chia sẻ; chỉ JSON mới mở lại được bằng \"Nhập JSON\".\nKhôi phục tự động chỉ chạy khi bạn bật; không phụ thuộc vào nó.\nMẫu trống dùng chỗ điền [...]; tìm \"[\" để thấy note chưa điền và xóa note hướng dẫn khi xong.\n\nTránh\nĐóng trang khi chưa xuất dự án.\nĐể lại chỗ điền [...] trong bản cuối.\n\nThử ngay\nBấm \"Hoàn tác\" sau một thay đổi, rồi \"Xuất dự án\" để lưu JSON.\nMở một mẫu trống trong \"Thư viện mẫu\" và điền các chỗ [...].\n\nXem mẫu\nMở mẫu \"Mẫu trống · Kế hoạch dự án\" trong \"Thư viện mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Lưu, chia sẻ và mẫu trống"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Khi nào dùng"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Khi kết thúc một phiên làm việc hoặc cần gửi cho người khác."
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Cách làm tốt"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Hoàn tác khi sai, \"Áp dụng\" khi chắc chắn; xuất dự án thường xuyên bằng \"Xuất dự án\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Xuất Word hoặc Markdown để chia sẻ; chỉ JSON mới mở lại được bằng \"Nhập JSON\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Khôi phục tự động chỉ chạy khi bạn bật; không phụ thuộc vào nó."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mẫu trống dùng chỗ điền [...]; tìm \"[\" để thấy note chưa điền và xóa note hướng dẫn khi xong."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Tránh"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đóng trang khi chưa xuất dự án."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Để lại chỗ điền [...] trong bản cuối."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Thử ngay"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Hoàn tác\" sau một thay đổi, rồi \"Xuất dự án\" để lưu JSON."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở một mẫu trống trong \"Thư viện mẫu\" và điền các chỗ [...]."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Xem mẫu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "Mở mẫu \"Mẫu trống · Kế hoạch dự án\" trong \"Thư viện mẫu\"."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ht-guide",
+      "title": "Thử nhanh",
+      "summary": "Bốn thao tác đầu tiên.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": 290,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thử nhanh\nGợi ý\nBấm \"Note Board\" trên thanh công cụ để xem các note xếp thành lưới.\nBấm \"Mind Map\" để quay lại bản đồ tỏa từ note gốc.\nMở một nhánh bằng nút ↗ (mở Detail) và đọc năm phần của nó.\nBấm logo Card Atlas ở góc trên bên trái để quay lại \"Thư viện mẫu\" và thử mẫu được gợi ý ở phần \"Xem mẫu\".",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thử nhanh"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Note Board\" trên thanh công cụ để xem các note xếp thành lưới."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Mind Map\" để quay lại bản đồ tỏa từ note gốc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở một nhánh bằng nút ↗ (mở Detail) và đọc năm phần của nó."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm logo Card Atlas ở góc trên bên trái để quay lại \"Thư viện mẫu\" và thử mẫu được gợi ý ở phần \"Xem mẫu\"."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ht-r0",
+      "source": "ht-root",
+      "target": "ht-note-board",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r1",
+      "source": "ht-root",
+      "target": "ht-mind-map",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r2",
+      "source": "ht-root",
+      "target": "ht-timeline",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r3",
+      "source": "ht-root",
+      "target": "ht-groups",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r4",
+      "source": "ht-root",
+      "target": "ht-node-boards",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r5",
+      "source": "ht-root",
+      "target": "ht-documents",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r6",
+      "source": "ht-root",
+      "target": "ht-status",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r7",
+      "source": "ht-root",
+      "target": "ht-save",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ht-r8",
+      "source": "ht-root",
+      "target": "ht-guide",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:mind-map": {
+      "rootId": "ht-root"
+    },
+    "card-atlas:views": {
+      "mindMap": {
+        "sizes": {
+          "ht-root": {
+            "width": 320,
+            "height": 120
+          },
+          "ht-note-board": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-mind-map": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-timeline": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-groups": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-node-boards": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-documents": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-status": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-save": {
+            "width": 260,
+            "height": 100
+          },
+          "ht-guide": {
+            "width": 260,
+            "height": 100
+          }
+        },
+        "positions": {
+          "ht-root": {
+            "x": 0,
+            "y": 0
+          },
+          "ht-documents": {
+            "x": 199.28388277184138,
+            "y": -455.1036453932373
+          },
+          "ht-groups": {
+            "x": 458.6418381857883,
+            "y": -237.47648066250096
+          },
+          "ht-guide": {
+            "x": 517.4335136892134,
+            "y": 95.94767976493705
+          },
+          "ht-mind-map": {
+            "x": 348.14963091737224,
+            "y": 389.1559656282999
+          },
+          "ht-node-boards": {
+            "x": 30.000000000000256,
+            "y": 504.95296132500175
+          },
+          "ht-note-board": {
+            "x": -288.1496309173717,
+            "y": 389.15596562830035
+          },
+          "ht-save": {
+            "x": -457.43351368921327,
+            "y": 95.94767976493762
+          },
+          "ht-status": {
+            "x": -398.64183818578863,
+            "y": -237.47648066250042
+          },
+          "ht-timeline": {
+            "x": -139.28388277184203,
+            "y": -455.10364539323706
+          }
+        }
+      }
+    }
+  }
+}

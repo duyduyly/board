@@ -7,7 +7,7 @@ for (const viewport of [
 ]) {
   test(`Detail width stays usable at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');
@@ -31,7 +31,7 @@ for (const viewport of [
 
 test('wider Detail exposes more document space in both viewer and editor', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0] .card-open').click();
   const viewer = page.frameLocator('.html-document-frame').locator('body');

@@ -7,7 +7,7 @@ test('HTML editor offers local code tools without changing the draft on open', a
   page.on('request', (request) => {
     if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:4173')) requests.push(request.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -36,7 +36,7 @@ test('HTML editor offers local code tools without changing the draft on open', a
 });
 
 test('HTML undo retains the visual document baseline', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -52,7 +52,7 @@ test('HTML undo retains the visual document baseline', async ({ page }) => {
 });
 
 test('explicit HTML formatting preserves text, supports undo and leaves unsupported source intact', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -75,7 +75,7 @@ test('explicit HTML formatting preserves text, supports undo and leaves unsuppor
 });
 
 test('formatted HTML retains table, attributes and text after visual editing and save', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -99,7 +99,7 @@ test('formatted HTML retains table, attributes and text after visual editing and
 });
 
 test('unsupported HTML comments remain recoverable when switching to visual mode', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -115,7 +115,7 @@ test('unsupported HTML comments remain recoverable when switching to visual mode
 });
 
 test('format undo and redo stay separate from typing on both sides', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

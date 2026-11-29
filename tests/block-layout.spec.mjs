@@ -1,7 +1,7 @@
 ﻿import { test, expect } from '@playwright/test';
 
 test('nested Bootstrap layout survives Apply and reopen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -25,7 +25,7 @@ test('nested Bootstrap layout survives Apply and reopen', async ({ page }) => {
 });
 
 test('layout settings persist responsive width, gap and text alignment', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -76,7 +76,7 @@ test('layout settings persist responsive width, gap and text alignment', async (
 test('layout reset removes supported formatting while retaining nested content', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

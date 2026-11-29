@@ -5,7 +5,7 @@ const GROUPS = {
   en: ['Guide', 'Project tools', 'Session'],
 };
 const ACTIONS = {
-  'menu-group-help': ['help', 'format'],
+  'menu-group-help': ['help', 'format', 'restructure-prompt', 'timeline-prompt'],
   'menu-group-project': ['inspector', 'convert-mind', 'timeline-remove', 'auto-route-all'],
   'menu-group-session': ['recovery'],
 };
@@ -18,7 +18,7 @@ async function openMenu(page) {
 test('help menu groups controls under translated headings without changing actions', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   for (const loc of ['vi', 'en']) {
     await page.locator('#locale').selectOption(loc);
@@ -33,12 +33,12 @@ test('help menu groups controls under translated headings without changing actio
       expect(got).toEqual(actions);
     }
     await expect(page.locator('#project-menu a[href^="https://chatgpt.com"]')).toHaveCount(1);
-    await expect(page.locator('#project-menu button')).toHaveCount(7);
+    await expect(page.locator('#project-menu button')).toHaveCount(9);
   }
 });
 
 test('Escape closes the menu and returns focus to the help button', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await openMenu(page);
   await page.locator('[data-action=help]').click();
@@ -51,7 +51,7 @@ test('Escape closes the menu and returns focus to the help button', async ({ pag
 for (const theme of ['light', 'dark']) {
   test(`menu fits at 1000x800 in ${theme} theme`, async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 800 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=architecture]').click();
     if ((await page.locator('html').getAttribute('data-theme')) !== theme)
       await page.locator('#theme-toggle').click();

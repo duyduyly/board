@@ -47,7 +47,7 @@ async function applyFormat(page) {
 const undoDepth = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.undoStack.length);
 const open = async (page) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('[data-palette-shape=circle]')).toBeEnabled();
 };
@@ -310,7 +310,7 @@ test('font72 Fit text is atomic, survives locale/theme and round-trip; overflow 
 test('bundled shapes import, polygon edges and corner hit areas match; Mind Fit leaves Card geometry intact', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles('assets/data/basic-shapes-example.json');
   await page.locator('[data-choice=apply]').click();
   await expect(page.locator('.graph-card[data-shape]')).toHaveCount(8);

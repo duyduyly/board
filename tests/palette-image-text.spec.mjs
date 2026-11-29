@@ -5,7 +5,7 @@ for (const [locale, example] of [
   ['en', 'Click to edit this example text.'],
 ]) {
   test(`image and text palette creates editable example in ${locale}`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await expect(page.locator('[data-palette-kind=image]')).toHaveCount(0);
@@ -32,7 +32,7 @@ for (const [locale, example] of [
 test('dragging image and text to the canvas opens file selection and creates a node there', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   const region = page.locator('#canvas-region');
   const box = await region.boundingBox();

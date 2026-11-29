@@ -9,7 +9,7 @@ test('ChatGPT shortcut hides and restores without changing project, history or s
   page.on('request', (r) => {
     if (!r.url().startsWith('http://127.0.0.1:4173')) external.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page.locator('#chatgpt-launcher')).not.toBeVisible();
   await page.locator('[data-template=architecture]').click();
   const state = () =>
@@ -66,7 +66,7 @@ test('ChatGPT opens isolated external window and menu offers normal tab fallback
       body: '<title>External destination test</title><h1>External destination test</h1>',
     });
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.screenshot({ path: 'planning/design/chatgpt-light-1440.png' });
   // Observe the real window.open call while retaining browser behavior.

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 test('bulk formatting shows scope, confirms overwrites and remains undoable', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0', metadata: { title: 'Scope' },
     cards: [
@@ -53,7 +53,7 @@ test('bulk formatting shows scope, confirms overwrites and remains undoable', as
 });
 
 test('connector tab explains why no connector is available', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await projectAction(page, 'inspector');
   await page.locator('#inspector-tabs button').nth(3).click();
@@ -62,7 +62,7 @@ test('connector tab explains why no connector is available', async ({ page }) =>
 });
 
 test('global draft survives tab switches and closing asks before discarding it', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await projectAction(page, 'inspector');
   const global = page.locator('#inspector-global');
@@ -102,7 +102,7 @@ test('global draft survives tab switches and closing asks before discarding it',
 
 test('card and text drafts survive tab switches without changing the project', async ({ page }) => {
   page.setDefaultTimeout(5000);
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');
@@ -141,7 +141,7 @@ test('card and text drafts survive tab switches without changing the project', a
 });
 
 test('bulk apply cannot silently discard invalid card input', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');
@@ -160,7 +160,7 @@ test('bulk apply cannot silently discard invalid card input', async ({ page }) =
 });
 
 test('combined card and uniform text Apply skips pinned cards and is one Undo', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0', metadata: { title: 'Combined' },
     cards: [
@@ -190,7 +190,7 @@ test('combined card and uniform text Apply skips pinned cards and is one Undo', 
 });
 
 test('bulk apply leaves a pending text draft intact', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');
@@ -208,7 +208,7 @@ test('bulk apply leaves a pending text draft intact', async ({ page }) => {
 });
 
 test('connector draft survives switching to global settings', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0', metadata: { title: 'Connector draft' },
     cards: [
@@ -235,7 +235,7 @@ test('connector draft survives switching to global settings', async ({ page }) =
 });
 
 test('standalone text draft survives switching tabs and can be canceled', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0] [data-overview-field=title]').click();
   const before = await page.evaluate(async () => JSON.stringify((await import('/assets/js/app.js')).store.project));
@@ -248,7 +248,7 @@ test('standalone text draft survives switching tabs and can be canceled', async 
 });
 
 test('closing with drafts in both tabs requires explicit discard decisions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');
@@ -274,7 +274,7 @@ test('closing with drafts in both tabs requires explicit discard decisions', asy
 
 test('card format actions and header stay reachable while scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1050, height: 680 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');
@@ -306,7 +306,7 @@ test('card format actions and header stay reachable while scrolling', async ({ p
 });
 
 test('card sections collapse and HEX edits update only the preview until Apply', async ({ page }, info) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-id=personal-0]').focus();
   await page.keyboard.press('Enter');

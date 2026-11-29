@@ -1,0 +1,815 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "[Chủ đề bạn đang học]",
+    "description": "Mẫu Mind Map trống để học một chủ đề: thay các phần trong ngoặc vuông."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "ltb-root",
+      "title": "[Chủ đề bạn đang học]",
+      "summary": "[Mục tiêu của bạn khi học chủ đề này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Chủ đề bạn đang học]\nMục tiêu\n[Bạn muốn làm được gì sau khi học?]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Chủ đề bạn đang học]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Mục tiêu"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Bạn muốn làm được gì sau khi học?]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-concept-1",
+      "title": "[Khái niệm 1]",
+      "summary": "[Giải thích bằng lời của bạn]",
+      "type": "note",
+      "tags": [
+        "khái-niệm"
+      ],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Khái niệm 1]\nĐịnh nghĩa\n[Giải thích bằng lời của bạn]\nVí dụ\n[Một ví dụ cụ thể]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Khái niệm 1]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Định nghĩa"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Giải thích bằng lời của bạn]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Một ví dụ cụ thể]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-concept-2",
+      "title": "[Khái niệm 2]",
+      "summary": "[Giải thích bằng lời của bạn]",
+      "type": "note",
+      "tags": [
+        "khái-niệm"
+      ],
+      "position": {
+        "x": 380,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Khái niệm 2]\nĐịnh nghĩa\n[Giải thích bằng lời của bạn]\nVí dụ\n[Một ví dụ cụ thể]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Khái niệm 2]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Định nghĩa"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Giải thích bằng lời của bạn]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Một ví dụ cụ thể]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-concept-3",
+      "title": "[Khái niệm 3]",
+      "summary": "[Giải thích bằng lời của bạn]",
+      "type": "note",
+      "tags": [
+        "khái-niệm"
+      ],
+      "position": {
+        "x": 380,
+        "y": 800
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Khái niệm 3]\nĐịnh nghĩa\n[Giải thích bằng lời của bạn]\nVí dụ\n[Một ví dụ cụ thể]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Khái niệm 3]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Định nghĩa"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Giải thích bằng lời của bạn]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Ví dụ"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Một ví dụ cụ thể]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-examples",
+      "title": "[Ví dụ & bài tập]",
+      "summary": "[Bài tập bạn sẽ làm để luyện]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 1200
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Ví dụ & bài tập]\nBài tập\n[Bài tập 1]\n[Bài tập 2]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Ví dụ & bài tập]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Bài tập"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Bài tập 1]"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Bài tập 2]"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-quiz",
+      "title": "[Tự kiểm tra]",
+      "summary": "[Câu hỏi để thử trí nhớ]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 1600
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Tự kiểm tra]\nCâu hỏi\n[Câu hỏi 1]\n[Câu hỏi 2]\n[Câu hỏi 3]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Tự kiểm tra]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Câu hỏi"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Câu hỏi 1]"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Câu hỏi 2]"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Câu hỏi 3]"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-review",
+      "title": "[Lịch ôn]",
+      "summary": "[Khi nào bạn ôn lại]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 2000
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Lịch ôn]\nLịch\n[Lần ôn 1]\n[Lần ôn 2]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Lịch ôn]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Lịch"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Lần ôn 1]"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "[Lần ôn 2]"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ltb-guide",
+      "title": "Cách điền mẫu",
+      "summary": "Năm bước để biến mẫu thành bản đồ học tập của bạn.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": 0,
+        "y": 1600
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cách điền mẫu\nGợi ý\nBấm nút ↗ (mở Detail) ở note gốc rồi đổi tiêu đề \"[Chủ đề bạn đang học]\" thành chủ đề của bạn.\nThay từng phần trong ngoặc vuông [..] ở mỗi note bằng nội dung của bạn.\nCần thêm một nhánh: kéo từ chấm nối của note gốc hoặc chọn một mục trong “Thư viện note”.\nBấm \"Tìm note\" và gõ \"[\" để tìm các note chưa điền.\nĐiền xong thì xóa note \"Cách điền mẫu\" này.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cách điền mẫu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm nút ↗ (mở Detail) ở note gốc rồi đổi tiêu đề \"[Chủ đề bạn đang học]\" thành chủ đề của bạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thay từng phần trong ngoặc vuông [..] ở mỗi note bằng nội dung của bạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cần thêm một nhánh: kéo từ chấm nối của note gốc hoặc chọn một mục trong “Thư viện note”."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Tìm note\" và gõ \"[\" để tìm các note chưa điền."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Điền xong thì xóa note \"Cách điền mẫu\" này."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ltb-r0",
+      "source": "ltb-root",
+      "target": "ltb-concept-1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r1",
+      "source": "ltb-root",
+      "target": "ltb-concept-2",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r2",
+      "source": "ltb-root",
+      "target": "ltb-concept-3",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r3",
+      "source": "ltb-root",
+      "target": "ltb-examples",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r4",
+      "source": "ltb-root",
+      "target": "ltb-quiz",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r5",
+      "source": "ltb-root",
+      "target": "ltb-review",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "ltb-r6",
+      "source": "ltb-root",
+      "target": "ltb-guide",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:mind-map": {
+      "rootId": "ltb-root"
+    },
+    "card-atlas:views": {
+      "mindMap": {
+        "sizes": {
+          "ltb-root": {
+            "width": 320,
+            "height": 120
+          },
+          "ltb-concept-1": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-concept-2": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-concept-3": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-examples": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-quiz": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-review": {
+            "width": 260,
+            "height": 100
+          },
+          "ltb-guide": {
+            "width": 260,
+            "height": 100
+          }
+        },
+        "positions": {
+          "ltb-root": {
+            "x": 0,
+            "y": 800
+          },
+          "ltb-concept-1": {
+            "x": 199.28388277184132,
+            "y": 458.4783953294284
+          },
+          "ltb-concept-2": {
+            "x": 410.3774318264261,
+            "y": 723.1813333803341
+          },
+          "ltb-concept-3": {
+            "x": 335.0390164301435,
+            "y": 1053.2604981739016
+          },
+          "ltb-examples": {
+            "x": 30.0000000000002,
+            "y": 1200.1595462326716
+          },
+          "ltb-guide": {
+            "x": -275.03901643014325,
+            "y": 1053.2604981739019
+          },
+          "ltb-quiz": {
+            "x": -350.3774318264262,
+            "y": 723.1813333803343
+          },
+          "ltb-review": {
+            "x": -139.28388277184166,
+            "y": 458.47839532942857
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { discardDraft } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 
 async function openNew(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -37,7 +37,7 @@ test('closing a dirty editor can be canceled or discarded without project change
 });
 
 test('invalid document retains editor draft and never commits', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -80,7 +80,7 @@ test('cancel button restores the original draft without changing project history
 });
 
 test('Fit failure preserves the HTML draft and project transaction', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0',
     cards: [

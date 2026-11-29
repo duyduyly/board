@@ -5,7 +5,7 @@ const FRAME = '#block-editor .gjs-frame';
 const HTML = '<h1>Title</h1><p>First</p><p>Second</p><p>Third</p>';
 
 async function openEditor(page, lang = 'vi') {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   if (lang !== 'vi') await locale(page, lang);
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();

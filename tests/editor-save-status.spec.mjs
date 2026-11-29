@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 test('editor shows draft status and enables Save only for valid changes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -28,7 +28,7 @@ test('editor shows draft status and enables Save only for valid changes', async 
 
 test('opening and switching an existing document does not create a change', async ({ page }) => {
   const project = JSON.parse(await readFile('assets/data/example.json', 'utf8'));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({ name: 'example.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(project)) });
   await page.locator('#modal [data-choice=apply]').click();
   await page.locator('[data-id=card-user-service]').focus();

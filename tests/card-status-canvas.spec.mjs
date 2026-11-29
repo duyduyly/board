@@ -9,7 +9,7 @@ const CARD_SELECTOR = '.graph-card[data-id="' + CARD + '"]';
 const LABEL_DONE = 'Xong';
 
 async function openExample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 }

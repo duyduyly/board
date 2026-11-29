@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('editor undo and redo change the draft independently of project history', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -35,7 +35,7 @@ test('editor undo and redo change the draft independently of project history', a
 });
 
 test('keyboard undo inside the editor does not undo the project', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -65,7 +65,7 @@ test('keyboard undo inside the editor does not undo the project', async ({ page 
 });
 
 test('undo and redo inline formatting preserves the chosen result on Apply', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -91,7 +91,7 @@ test('undo and redo inline formatting preserves the chosen result on Apply', asy
 });
 
 test('undo in the link address input stays in that input', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

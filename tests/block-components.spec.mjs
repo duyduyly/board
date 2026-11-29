@@ -7,7 +7,7 @@ for (const [block, selector, expected] of [
   ['blockButton', '.btn', 'btn-success'],
 ]) {
   test(`${block} variant survives Apply and reopen`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');
@@ -30,7 +30,7 @@ for (const [block, selector, expected] of [
 }
 
 test('table display options persist after reopen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -55,7 +55,7 @@ test('table display options persist after reopen', async ({ page }) => {
 });
 
 test('button links reject unsafe addresses and retain safe URLs', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -82,7 +82,7 @@ test('button links reject unsafe addresses and retain safe URLs', async ({ page 
 });
 
 test('component reset restores the default variant without deleting content', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

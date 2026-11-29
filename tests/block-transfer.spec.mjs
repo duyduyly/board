@@ -25,7 +25,7 @@ test('HTML node import previews the document and retains its attachment', async 
     ],
     relations: [],
   };
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

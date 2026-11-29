@@ -1,0 +1,594 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "[Tên dự án]",
+    "description": "[Mục tiêu dự án trong một câu]"
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "ppb-1-1",
+      "title": "[Việc 1.1]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Việc 1.1]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Việc 1.1]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ppb-1-2",
+      "title": "[Việc 1.2]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Việc 1.2]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Việc 1.2]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ppb-2-1",
+      "title": "[Việc có nhiều bước]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 560
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Việc có nhiều bước]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Việc có nhiều bước]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ppb-2-2",
+      "title": "[Việc 2.2]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 560
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Việc 2.2]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Việc 2.2]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ppb-3-1",
+      "title": "[Mốc hoàn thành]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 1120
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Mốc hoàn thành]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Mốc hoàn thành]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ppb-2-1-a",
+      "title": "[Bước 1]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Bước 1]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Bước 1]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ppb-2-1"
+        }
+      }
+    },
+    {
+      "id": "ppb-2-1-b",
+      "title": "[Bước 2]",
+      "summary": "[Việc cần làm và người phụ trách]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Bước 2]\n[Chi tiết]\n[Mô tả việc cần làm]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Bước 2]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả việc cần làm]"
+              ]
+            }
+          ]
+        },
+        "card-atlas:owner": {
+          "nodeId": "ppb-2-1"
+        }
+      }
+    },
+    {
+      "id": "ppb-guide",
+      "title": "Cách điền mẫu",
+      "summary": "Chuyển sang Note Board, bấm ↗ ở note này để đọc sáu bước điền mẫu.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": 900,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cách điền mẫu\nGợi ý\nBấm vào tiêu đề Timeline để đổi tên dự án và mô tả mục tiêu, thời hạn.\nBấm biểu tượng lịch ở một dòng note để đặt ngày bắt đầu và kết thúc.\nVào Note Board, bấm “Sửa nhóm” trên khung để đổi tên giai đoạn.\nBấm “Mở board” ở note “[Việc có nhiều bước]” để điền các bước bên trong.\nMở “Thư viện note” ở thanh bên để thêm note mới vào cuối Timeline.\nTìm “[” trong ô “Tìm note” để thấy các note còn chưa điền, rồi xóa note hướng dẫn này khi xong.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cách điền mẫu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm vào tiêu đề Timeline để đổi tên dự án và mô tả mục tiêu, thời hạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm biểu tượng lịch ở một dòng note để đặt ngày bắt đầu và kết thúc."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Vào Note Board, bấm “Sửa nhóm” trên khung để đổi tên giai đoạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm “Mở board” ở note “[Việc có nhiều bước]” để điền các bước bên trong."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở “Thư viện note” ở thanh bên để thêm note mới vào cuối Timeline."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tìm “[” trong ô “Tìm note” để thấy các note còn chưa điền, rồi xóa note hướng dẫn này khi xong."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ppb-r-1",
+      "source": "ppb-1-1",
+      "target": "ppb-1-2",
+      "label": "tiếp theo",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "ppb-r-2",
+      "source": "ppb-2-1-a",
+      "target": "ppb-2-1-b",
+      "label": "tiếp theo",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:timeline": {
+      "version": 1,
+      "title": "[Tên dự án]",
+      "description": "Bắt đầu: bấm nút “Note Board” trên thanh công cụ rồi bấm ↗ ở note “Cách điền mẫu”. [Mục tiêu và thời hạn của dự án]"
+    },
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "ppb-g-1",
+          "title": "[Giai đoạn 1]",
+          "description": "[Kết quả cần có khi xong giai đoạn]",
+          "cardIds": [
+            "ppb-1-1",
+            "ppb-1-2"
+          ]
+        },
+        {
+          "id": "ppb-g-2",
+          "title": "[Giai đoạn 2]",
+          "description": "[Kết quả cần có khi xong giai đoạn]",
+          "cardIds": [
+            "ppb-2-1",
+            "ppb-2-2"
+          ]
+        },
+        {
+          "id": "ppb-g-3",
+          "title": "[Giai đoạn 3]",
+          "description": "[Kết quả cần có khi xong giai đoạn]",
+          "cardIds": [
+            "ppb-3-1"
+          ]
+        }
+      ]
+    }
+  }
+}

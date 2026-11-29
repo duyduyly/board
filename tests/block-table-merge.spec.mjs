@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { discardDraft } from './ui-driver.mjs';
 
 async function openTable(page, html) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

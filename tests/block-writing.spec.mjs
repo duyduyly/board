@@ -11,7 +11,7 @@ test('writing mode preserves HTML draft and HTML export is self-contained', asyn
     )
       external.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -44,7 +44,7 @@ test('writing mode preserves HTML draft and HTML export is self-contained', asyn
 });
 
 test('HTML export embeds local image instead of an attachment URI', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -69,7 +69,7 @@ test('HTML export embeds local image instead of an attachment URI', async ({ pag
 test('HTML writing template appends editable blocks and stays in draft until Apply', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

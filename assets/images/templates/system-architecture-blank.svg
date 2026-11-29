@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<defs><marker id="head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b08a4a"/></marker></defs>
+<rect width="400" height="300" fill="#f8f5ec"/>
+<text x="12" y="20" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Tên hệ thống]</text>
+<rect x="88" y="30" width="304" height="102" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="96" y="44" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Hệ thống]</text>
+<rect x="96" y="54" width="84" height="68" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="104" y="68" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Giao diện]</text>
+<rect x="104" y="76" width="68" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="138" y="93" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<rect x="188" y="54" width="196" height="68" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="196" y="68" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Dịch vụ]</text>
+<rect x="198" y="76" width="84" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="240" y="93" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<rect x="290" y="76" width="84" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="332" y="93" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<rect x="88" y="150" width="140" height="80" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="96" y="164" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Dữ liệu]</text>
+<rect x="98" y="176" width="120" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="158" y="193" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<rect x="240" y="150" width="152" height="80" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="248" y="164" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[Dịch vụ ngoài]</text>
+<rect x="250" y="176" width="132" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="316" y="193" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<rect x="8" y="72" width="56" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="36" y="89" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<path d="M66,85 L94,85" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="176" width="56" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2" stroke-dasharray="4 3"/><text x="36" y="193" text-anchor="middle" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">[ ]</text>
+<path d="M172,89 L200,89" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M240,102 L160,176" fill="none" stroke="#b08a4a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#head)"/>
+</svg>

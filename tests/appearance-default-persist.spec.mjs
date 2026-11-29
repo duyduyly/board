@@ -20,7 +20,7 @@ const radiusOf = (page, id = CARD) =>
     .locator('.graph-card[data-id=' + id + ']')
     .evaluate((el) => window.getComputedStyle(el).borderTopLeftRadius);
 async function start(page, template = 'architecture') {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=' + template + ']').click();
   await expect(page.locator('.graph-card[data-id=' + CARD + ']')).toBeVisible();
 }
@@ -149,7 +149,7 @@ test('a stored radius survives unrelated Format edits', async ({ page }) => {
 
 test('a Mind card keeps its 20px default after a color edit', async ({ page }) => {
   const id = 'english-s-spelling';
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = JSON.parse(await fs.readFile('assets/data/mind-map-example.json', 'utf8'));
   await importProject(page, project);
   await view(page, 'mind');

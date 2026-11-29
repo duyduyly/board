@@ -11,7 +11,7 @@ test('complete showcase opens from Gallery, captions and both views render offli
     if (!r.url().startsWith('http://127.0.0.1:4173') && !r.url().startsWith('data:'))
       remote.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page.locator('[data-template=showcase]')).toContainText('Bộ mẫu đầy đủ');
   await page.locator('#locale').selectOption('en');
   await expect(page.locator('[data-template=showcase]')).toContainText('Complete examples');

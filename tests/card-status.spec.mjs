@@ -10,7 +10,7 @@ const option = (page, value) => popover(page).locator(`[data-status="${value}"]`
 const VALUES = ['new', 'in-progress', 'done', 'blocked', 'cancelled'];
 
 async function start(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
 }
 // Change the status through the chip and its menu (one commit, one Undo step).
@@ -74,6 +74,8 @@ test('the menu lists five coloured options, marks the current one and works by k
   page,
 }) => {
   await start(page);
+  // The pointer rests where the gallery tile was clicked; park it so :hover cannot tint the options.
+  await page.mouse.move(0, 0);
   await chip(page).focus();
   await page.keyboard.press('Enter');
   await expect(popover(page)).toBeVisible();

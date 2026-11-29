@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('pin and date shared views, keyboard, locale, undo and safe shapes', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const legacy = page.locator('.graph-card[data-id=card-user-service]');
   await expect(legacy.locator('time')).toHaveText('Chưa có ngày tạo');
@@ -60,7 +60,7 @@ test.describe('creation day follows browser timezone', () => {
     const fs = await import('node:fs/promises');
     const project = JSON.parse(await fs.readFile('assets/data/note-paper-example.json', 'utf8'));
     project.cards[0].extensions['card-atlas:metadata'].createdAt = '2026-10-14T23:30:00.000Z';
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('#file-input').setInputFiles({
       name: 'notes.json',
       mimeType: 'application/json',

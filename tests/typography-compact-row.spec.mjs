@@ -14,7 +14,7 @@ const CONTROLS = ['#overview-size', '#overview-font', '#overview-color', '[data-
 const ROW_TOLERANCE = 6;
 
 const openDock = async (page, { locale, theme }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   if (locale === 'en') await page.locator('#locale').selectOption('en');
   if (theme === 'dark') {

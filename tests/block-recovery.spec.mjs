@@ -4,7 +4,7 @@ import { projectAction } from './ui-driver.mjs';
 test('opt-in recovery restores pending unsafe HTML source without executing it', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -60,7 +60,7 @@ test('opt-in recovery restores pending unsafe HTML source without executing it',
 });
 
 test('opt-in recovery restores visual HTML draft without committing it', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -94,7 +94,7 @@ test('opt-in recovery restores visual HTML draft without committing it', async (
 test('project export applies valid pending source and refuses unsafe pending source', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

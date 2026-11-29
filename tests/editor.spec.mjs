@@ -9,7 +9,7 @@ const legacyEnglish = (
   await fs.readFile('tests/fixtures/english-endings-legacy.json', 'utf8')
 ).trim();
 async function sample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 }
@@ -282,7 +282,7 @@ test('connector drag, relation editor endpoints and style, self-loop rejected', 
 });
 
 test('normalization warning, dirty state and beforeunload only for content', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'minimal.json',
     mimeType: 'application/json',
@@ -314,7 +314,7 @@ test('normalization warning, dirty state and beforeunload only for content', asy
 });
 
 test('English workflow import, edit, search and export guards', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await locale(page, 'en');
   await page.locator('#file-input').setInputFiles({
     name: 'example.json',
@@ -421,7 +421,7 @@ test('Mermaid embedded resources and configuration blocked before rendering', as
 test('English endings example opens, renders and round-trips in both locales', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await locale(page, 'en');
   await page.locator('[data-action=english-example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(13);
@@ -462,7 +462,7 @@ test('Badges, theme and Fit/Focus preserve project, history and drafts', async (
   await page.route('**/assets/data/english-endings-example.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: legacyEnglish }),
   );
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page.locator('[data-action=focus]')).toBeDisabled();
   await page.locator('[data-action=english-example]').click();
   await expect(page.locator('.graph-card[data-id="english-overview"]')).toBeVisible();
@@ -545,7 +545,7 @@ test('Focus relation fits both endpoints with the docked relation editor', async
 test('New Project names blank projects and preserves work when replacement is cancelled', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await locale(page, 'en');
   await projectAction(page, 'new');
   await expect(page.locator('#new-project-title')).toBeFocused();
@@ -587,7 +587,7 @@ test('New Project names blank projects and preserves work when replacement is ca
 });
 
 test('New Project remains visible and usable at smaller desktop widths', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   for (const width of [1050, 900, 820]) {
     await page.setViewportSize({ width, height: 800 });
     const button = page.locator('.toolbar [data-action=new]');
@@ -724,7 +724,7 @@ test('embedded image drafts cancel, removal undoes and SVG upload is rejected', 
 test('Card action opens overview without movement and click image fits naturally', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=english-example]').click();
   const snapshot = () =>
     page.evaluate(async () => {
@@ -771,7 +771,7 @@ test('Card action opens overview without movement and click image fits naturally
 });
 
 test('Oversized click image defaults Fit and explicit 100 percent scrolls', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const imageData = await page.evaluate(() => {
     const c = document.createElement('canvas');
     c.width = 1800;

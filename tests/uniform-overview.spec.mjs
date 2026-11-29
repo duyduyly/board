@@ -4,7 +4,7 @@ import { applyAndContinue } from './ui-driver.mjs';
 import { projectAction } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 async function start(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.locator('#locale').selectOption('en');
 }

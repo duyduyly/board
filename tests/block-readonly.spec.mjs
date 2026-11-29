@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('HTML document can be viewed, image opened and edited again', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -35,7 +35,7 @@ test('HTML document can be viewed, image opened and edited again', async ({ page
 });
 
 test('pinned HTML image remains read-only and opens with keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const png =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+nk4UAAAAASUVORK5CYII=';
   const project = {

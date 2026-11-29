@@ -8,7 +8,7 @@ const EDITOR_FRAME = '#block-editor .gjs-frame';
 const IMAGE_INPUT =
   '#block-editor input[type=file][accept^="image/"]:not([data-image-replace-file])';
 const openArchitecture = async (page) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 };
@@ -45,7 +45,7 @@ test('gallery categories, responsive and local template assets', async ({ page }
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.locator('.template-tile')).toHaveCount(13);
+  await expect(page.locator('.template-tile')).toHaveCount(11);
   await page.locator('#locale').selectOption('en');
   await expect(page.locator('#template-gallery h1')).toHaveText('Templates');
   await page.screenshot({ path: 'planning/design/feedback-01-gallery.png' });
@@ -54,7 +54,7 @@ test('gallery categories, responsive and local template assets', async ({ page }
     /px .*px .*px .*px/,
   );
   await page.locator('[data-category=learning]').click();
-  await expect(page.locator('.template-tile')).toHaveCount(3);
+  await expect(page.locator('.template-tile')).toHaveCount(2);
   await page.locator('[data-category=all]').click();
   await page.locator('#theme-toggle').click();
   await page.screenshot({ path: 'planning/design/feedback-01-gallery-dark.png' });
@@ -178,7 +178,7 @@ test('failed template loading keeps session and gallery', async ({ page }) => {
   await expect(page.locator('.graph-card')).toHaveCount(4);
 });
 test('template catalog files are valid and standalone', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const catalog = JSON.parse(await fs.readFile('assets/data/template-catalog.json', 'utf8'));
   for (const item of catalog) {
     const json = await fs.readFile(item.path, 'utf8');
@@ -192,7 +192,7 @@ test('template catalog files are valid and standalone', async ({ page }) => {
 });
 
 test('Mind Map image and text use select first then explicit Open', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=mind]').click();
   await switchMapView(page, 'mind');
   await page.locator('[data-action=fit]').click();

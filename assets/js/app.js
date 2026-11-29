@@ -430,8 +430,12 @@ const inspector = createFormatInspector({
     return false;
   },
 });
+// ?examples=all keeps retired (hidden) examples reachable as test fixtures.
+const SHOW_HIDDEN_EXAMPLES =
+  new window.URLSearchParams(window.location.search).get('examples') === 'all';
 const gallery = createTemplateGallery({
   host: $('#template-gallery'),
+  includeHidden: SHOW_HIDDEN_EXAMPLES,
   onOpen: (path, view) => loadExample(path, view),
   onError: () => toast('errorRead'),
 });
@@ -2984,6 +2988,23 @@ async function resolveExportDraft() {
   if (choice === 'cancel') return false;
   return !(choice === 'apply' && ((await blockEditor?.flush()) === false || !applyDraft()));
 }
+async function copyPrompt(assetFile) {
+  let text;
+  try {
+    const response = await fetch(new URL('../data/' + assetFile, import.meta.url));
+    if (!response.ok) throw Error('prompt');
+    text = await response.text();
+  } catch {
+    toast('aiPromptUnavailable');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('restructurePromptCopied');
+  } catch {
+    toast('aiPromptCopyFailed');
+  }
+}
 async function exportProject() {
   if (!(await resolveExportDraft())) return false;
   try {
@@ -3645,6 +3666,8 @@ const actions = {
   'mind-example': () => loadExample('assets/data/mind-map-example.json'),
   'english-example': () => loadExample('assets/data/english-endings-example.json'),
   format: formatGuide,
+  'restructure-prompt': () => copyPrompt('project-restructure-prompt.md'),
+  'timeline-prompt': () => copyPrompt('project-timeline-prompt.md'),
   recovery: recoveryDialog,
   'writing-exit': () => {
     writing = false;

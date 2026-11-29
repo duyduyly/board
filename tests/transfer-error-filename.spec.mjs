@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { openSearch } from './ui-driver.mjs';
 
 async function importBroken(page, name, locale = 'vi') {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#locale').selectOption(locale);
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);

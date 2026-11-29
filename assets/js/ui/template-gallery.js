@@ -1,5 +1,5 @@
 import { t } from '../i18n/index.js';
-export function createTemplateGallery({ host, onOpen, onError }) {
+export function createTemplateGallery({ host, onOpen, onError, includeHidden = false }) {
   let catalog = null,
     category = 'all',
     search = '',
@@ -20,6 +20,7 @@ export function createTemplateGallery({ host, onOpen, onError }) {
           (x) =>
             !['personal', 'learning', 'work', 'project', 'mind'].includes(x.category) ||
             (x.view !== undefined && !['card', 'mind'].includes(x.view)) ||
+            (x.hidden !== undefined && typeof x.hidden !== 'boolean') ||
             !/^assets\//.test(x.path) ||
             !/^assets\//.test(x.preview),
         )
@@ -75,6 +76,7 @@ export function createTemplateGallery({ host, onOpen, onError }) {
     grid.setAttribute('aria-busy', String(loading));
     for (const item of (catalog || []).filter(
       (x) =>
+        (includeHidden || !x.hidden) &&
         (category === 'all' || x.category === category) &&
         searchable(t(x.titleKey) + ' ' + x.id).includes(searchable(search.trim())),
     )) {

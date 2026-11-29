@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const FRAME = '#block-editor .gjs-frame';
 
 async function openEditor(page, html) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

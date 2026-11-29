@@ -14,7 +14,7 @@ test('new note opens local block editor, Apply commits once and Undo retains ori
     )
       external.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -75,7 +75,7 @@ test('new note opens local block editor, Apply commits once and Undo retains ori
 });
 
 test('pinned HTML content uses an isolated local Bootstrap readonly surface', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const doc = {
     version: 1,
     format: 'html-bs5',

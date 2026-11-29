@@ -17,7 +17,7 @@ test('Canvas popup inherits global locale, edits text/style atomically and reset
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.locator('#locale').selectOption('en');
   const card = page.locator('.graph-card[data-id=card-user-service]'),
@@ -65,7 +65,7 @@ test('Canvas popup inherits global locale, edits text/style atomically and reset
 test('Detail Edit keeps the block editor primary; the popup is guarded by the draft and edits apply in one step', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const card = page.locator('.graph-card[data-id=card-user-service]');
   await card.locator('.card-open').click();
@@ -113,7 +113,7 @@ test('invalid staged fields cannot commit; fractional sizes and independent summ
   page,
 }) => {
   await page.setViewportSize({ width: 1050, height: 900 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const card = page.locator('.graph-card[data-id=card-user-service]'),
     popup = page.locator('#card-overview-editor');

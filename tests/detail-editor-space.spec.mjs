@@ -5,7 +5,7 @@ const MIN_EDITOR_HEIGHT = 300;
 
 async function openEditor(page, locale, theme) {
   await page.setViewportSize(VIEWPORT);
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#locale').selectOption(locale);
   if (theme === 'dark')
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));

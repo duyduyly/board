@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 test('paper hover stays visual; root conversion uses curved compact nodes and opens shared content', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);
   const note = page.locator('[data-id=card-user-service]');
@@ -82,7 +82,7 @@ test('Mind Map image nodes show their cover and double-click opens shared Markdo
     ],
     relations: [{ id: 'r', source: 'root', target: 'image' }],
   };
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'image.json',
     mimeType: 'application/json',

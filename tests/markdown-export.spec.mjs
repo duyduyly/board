@@ -34,7 +34,7 @@ const projectData = (page) =>
 test('template with groups exports a zip with Markdown, logo and contents', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=learning-atlas]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   const { title, cards } = await projectData(page);
@@ -57,7 +57,7 @@ test('template with groups exports a zip with Markdown, logo and contents', asyn
 });
 
 test('attached images are written to the images folder and linked', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   const attached = await page.evaluate(async () =>
@@ -75,7 +75,7 @@ test('attached images are written to the images folder and linked', async ({ pag
 });
 
 test('success toast is localised', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
   await page.locator('#locale').selectOption('en');
@@ -84,7 +84,7 @@ test('success toast is localised', async ({ page }) => {
 });
 
 test('empty project shows a notice and downloads nothing', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=new]').click();
   await page.locator('[data-choice=create]').click();
   await expect(page.locator('.graph-card')).toHaveCount(0);

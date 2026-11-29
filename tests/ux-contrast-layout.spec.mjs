@@ -45,7 +45,7 @@ const overlaps = (a, b) =>
 
 for (const theme of ['light', 'dark'])
   test(`muted texts keep 4.5:1 contrast in ${theme} theme`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('#file-input').setInputFiles('assets/data/english-endings-example.json');
     await page.locator('[data-choice=apply]').click();
     await switchMapView(page, 'card');
@@ -73,7 +73,7 @@ for (const viewport of [
 ])
   test(`toast, hint and mind banner do not overlap at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('#file-input').setInputFiles('assets/data/mind-map-example.json');
     await page.locator('[data-choice=apply]').click();
     for (const mode of ['card', 'mind']) {
@@ -101,7 +101,7 @@ for (const viewport of [
   });
 
 test('convert dialog label keeps a gap above its select', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-map-view=mind]').click();
   const select = page.locator('#mind-convert-root');
@@ -119,7 +119,7 @@ for (const theme of ['light', 'dark'])
   test(`detail edit action bar is an opaque bar flush with the scroll edge in ${theme}`, async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');

@@ -12,7 +12,7 @@ const popover = (page) => page.locator('#card-color-popover');
 const swatch = (page, name) => popover(page).locator('[data-swatch="' + name + '"]');
 
 async function start(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
 }
 const background = (page, id = CARD) =>

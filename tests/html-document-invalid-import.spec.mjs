@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('invalid image reference rejects import without replacing the current project', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   const snapshot = () => page.evaluate(async () => JSON.stringify((await import('/assets/js/app.js')).store.project));
   const before = await snapshot();

@@ -1,7 +1,7 @@
 ﻿import { test, expect } from '@playwright/test';
 
 test('native clipboard paste and continued typing persist', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -33,7 +33,7 @@ test('native clipboard paste and continued typing persist', async ({ page }) => 
 });
 
 test('multiline text copied into a paragraph survives Apply and reopen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

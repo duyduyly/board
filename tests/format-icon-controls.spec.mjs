@@ -9,7 +9,7 @@ for (const [locale, width] of [
 ]) {
   test(`icon controls edit card and restore on Undo in ${locale} at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await page.locator('[data-id=personal-0] [data-overview-field=title]').click();
@@ -80,7 +80,7 @@ test('connector line and arrow icons update the existing draft and undo', async 
     ],
     relations: [{ id: 'r', source: 'a', target: 'b' }],
   };
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'project.json',
     mimeType: 'application/json',

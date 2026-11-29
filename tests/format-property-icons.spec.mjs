@@ -9,7 +9,7 @@ for (const [locale, width] of [
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await projectAction(page, 'inspector');
@@ -46,7 +46,7 @@ for (const [locale, width] of [
 test('connector properties have collapsible icon groups without changing the project', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const project = {
     version: '1.0',
     metadata: { title: 'Properties' },

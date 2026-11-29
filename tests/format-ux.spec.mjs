@@ -3,7 +3,7 @@ import { view as switchMapView } from './ui-driver.mjs';
 import { applyAndContinue } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 async function start(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.locator('.graph-card[data-id=card-user-service] .card-open').click();
 }
@@ -90,7 +90,7 @@ test('frame reset preserves legacy font defaults and popup override', async ({ p
     'card-atlas:appearance': { titleFontSize: 18, shape: 'rounded', radius: 40 },
     'card-atlas:typography': { title: { fontSize: 24 } },
   };
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'legacy.json',
     mimeType: 'application/json',

@@ -14,7 +14,7 @@ const CARD = 'card-user-service';
 const readProject = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.project);
 async function start(page, fixture = null) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   if (fixture) {
     await page.locator('#file-input').setInputFiles({
       name: 'fixture.json',

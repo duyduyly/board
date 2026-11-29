@@ -12,7 +12,7 @@ for (const locale of ['vi', 'en'])
         page,
       }) => {
         await page.setViewportSize(viewport);
-        await page.goto('/');
+        await page.goto('/?examples=all');
         await page.locator('[data-template=personal]').click();
         if (locale === 'en') await page.locator('#locale').selectOption('en');
         if (theme === 'dark') await page.locator('#theme-toggle').click();
@@ -68,7 +68,7 @@ for (const locale of ['vi', 'en'])
       });
 
 test('Escape in the overview editor closes only that editor', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('#quick-help').click();
   await page.locator('[data-action=inspector]').click();

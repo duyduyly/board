@@ -1,6 +1,6 @@
 ﻿import { test, expect } from '@playwright/test';
 test('inline bold survives Apply', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -21,7 +21,7 @@ test('inline bold survives Apply', async ({ page }) => {
 });
 
 test('selected link can be assigned a safe address', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -66,7 +66,7 @@ test('selected link can be assigned a safe address', async ({ page }) => {
 });
 
 test('rich text controls use the chosen language and expose keyboard labels', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#locale').selectOption('en');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
@@ -82,7 +82,7 @@ test('rich text controls use the chosen language and expose keyboard labels', as
 });
 
 test('keyboard activates bold on selected text', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -106,7 +106,7 @@ for (const [block, selector] of [
   ['blockQuote', 'blockquote'],
 ]) {
   test(`${block} can be edited and retained`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');
@@ -130,7 +130,7 @@ for (const [block, tag] of [
   ['blockList', 'ul'],
 ])
   test(`${tag} adds and reopens multiple items`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');

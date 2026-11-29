@@ -6,7 +6,7 @@ test('inspector outside dismissal preserves drafts, modal controls and grouped l
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await projectAction(page, 'inspector');
   await expect(page.locator('#format-inspector')).toBeVisible();

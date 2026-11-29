@@ -6,7 +6,7 @@ import { join } from 'node:path';
 for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 768, height: 1024 }]) {
   test(`format inspector works at ${viewport.width}px without losing a draft`, async ({ page }, info) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     await expect(page.locator('.workspace')).toBeVisible();
     await expect(page.locator('#canvas-region')).toBeVisible();
@@ -44,7 +44,7 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
 test.describe('touch interaction', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   test('opens a note and reaches card formatting using touch', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').tap();
     await page.locator('[data-action=fit]').tap();
     const open = page.locator('[data-id=personal-0] .card-open');
@@ -60,7 +60,7 @@ test.describe('touch interaction', () => {
     expect(project.cards.find((card) => card.id === 'personal-0').size.width).toBe(310);
   });
   test('opens the content editor and saves HTML on a phone viewport', async ({ page }, info) => {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').tap();
     await page.locator('[data-action=fit]').tap();
     await page.locator('[data-id=personal-0] .card-open').tap();

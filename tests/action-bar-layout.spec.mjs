@@ -65,7 +65,7 @@ for (const viewport of [
       }) => {
         process.env.SHOT_TAG = lang + '-' + mode;
         await page.setViewportSize(viewport);
-        await page.goto('/');
+        await page.goto('/?examples=all');
         await page.locator('[data-action=example]').click();
         await expect(page.locator('.graph-card')).toHaveCount(3);
         await locale(page, lang);

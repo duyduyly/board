@@ -20,7 +20,7 @@ test('pinned card is read-only in both views, unpin unlocks and Undo restores lo
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const card = page.locator('.graph-card[data-id=card-user-service]');
   await card.locator('.card-pin').click();
@@ -68,7 +68,7 @@ test('pinned card is read-only in both views, unpin unlocks and Undo restores lo
 test('pinned image can be viewed but not resized or edited, and unpin restores controls', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
@@ -95,7 +95,7 @@ test('pinned image can be viewed but not resized or edited, and unpin restores c
 test('uniform styling and radial layout retain pinned node geometry and styles', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const locked = page.locator('.graph-card[data-id=card-user-api]');
   await locked.locator('.card-pin').click();

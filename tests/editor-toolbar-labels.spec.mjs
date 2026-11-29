@@ -4,7 +4,7 @@ import { locale } from './ui-driver.mjs';
 const FRAME = '#block-editor .gjs-frame';
 
 async function openEditor(page, lang = 'vi') {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   if (lang !== 'vi') await locale(page, lang);
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();

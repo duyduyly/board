@@ -5,7 +5,7 @@ test('one toolbar locale controls Detail, help and both card popups without data
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   const before = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');

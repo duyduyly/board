@@ -8,7 +8,7 @@ const timelineView = (page) => page.locator('section#timeline-view');
 const entries = (page) => page.locator('#timeline-view .timeline-entry');
 
 async function startBoard(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('.graph-card').first()).toBeVisible();
 }
@@ -82,14 +82,14 @@ test('create Timeline from the view switcher, then Undo and Redo move one step',
 test('importing a Timeline project opens straight into Timeline with its notes', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
   await expect(entries(page).first()).toBeVisible();
 });
 
 test('Home then Continue returns to Timeline', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
   await page.locator('[data-action=home]').click();
@@ -101,7 +101,7 @@ test('Home then Continue returns to Timeline', async ({ page }) => {
 test('switch Timeline, Note Board, Mind Map and back to Timeline', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
 
@@ -119,7 +119,7 @@ test('switch Timeline, Note Board, Mind Map and back to Timeline', async ({ page
 test('remove Timeline: Cancel keeps it, confirm returns to board keeping notes, Undo restores', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
   const stored = () =>
@@ -156,7 +156,7 @@ test('remove Timeline: Cancel keeps it, confirm returns to board keeping notes, 
 test('a dirty Detail draft blocks the view switch until resolved; Cancel keeps the draft', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
   await view(page, 'card');
@@ -180,7 +180,7 @@ test('a dirty Detail draft blocks the view switch until resolved; Cancel keeps t
 });
 
 test('export then import keeps Timeline and every schedule', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await importFixture(page);
   await expectTimeline(page);
   const original = JSON.parse(await fs.readFile(FIXTURE, 'utf8'));

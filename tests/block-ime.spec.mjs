@@ -5,7 +5,7 @@ test('IME composition followed by Apply preserves Vietnamese text', async ({
   browserName,
 }) => {
   test.skip(browserName !== 'chromium', 'CDP IME protocol is available in Chromium only');
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -35,7 +35,7 @@ test('composition cancellation and replacement do not corrupt surrounding text',
   browserName,
 }) => {
   test.skip(browserName !== 'chromium', 'CDP IME protocol is available in Chromium only');
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -65,7 +65,7 @@ test('composition cancellation and replacement do not corrupt surrounding text',
 test('simulated backspace and replacement preserves Vietnamese text in visual and HTML editors', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

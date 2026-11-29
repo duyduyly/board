@@ -1,0 +1,389 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "[Tên sổ ghi chép]",
+    "description": "Mẫu Note Board trống cho sổ ghi chép: thay các phần trong ngoặc vuông."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "njb-quick",
+      "title": "[Ý tưởng]",
+      "summary": "[Một câu tóm tắt]",
+      "type": "note",
+      "tags": [
+        "ý-tưởng"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Ý tưởng]\nNội dung\n[Viết chi tiết ở đây]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Ý tưởng]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Viết chi tiết ở đây]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "njb-week",
+      "title": "[Việc cần làm]",
+      "summary": "[Một câu tóm tắt]",
+      "type": "note",
+      "tags": [
+        "việc-tuần"
+      ],
+      "position": {
+        "x": 0,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Việc cần làm]\nNội dung\n[Viết chi tiết ở đây]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Việc cần làm]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Viết chi tiết ở đây]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "njb-log",
+      "title": "[Ngày · điều đã học]",
+      "summary": "[Một câu tóm tắt]",
+      "type": "note",
+      "tags": [
+        "nhật-ký"
+      ],
+      "position": {
+        "x": 602,
+        "y": 364
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Ngày · điều đã học]\nNội dung\n[Viết chi tiết ở đây]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Ngày · điều đã học]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Viết chi tiết ở đây]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "njb-refs",
+      "title": "[Nguồn tham khảo]",
+      "summary": "[Một câu tóm tắt]",
+      "type": "note",
+      "tags": [
+        "tham-khảo"
+      ],
+      "position": {
+        "x": 602,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Nguồn tham khảo]\nNội dung\n[Viết chi tiết ở đây]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Nguồn tham khảo]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nội dung"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Viết chi tiết ở đây]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "njb-guide",
+      "title": "Cách điền mẫu",
+      "summary": "Năm bước để biến mẫu thành sổ ghi chép của bạn.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": -340,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cách điền mẫu\nGợi ý\nBấm nút ↗ (mở Detail) ở từng note rồi thay phần trong ngoặc vuông [..] bằng nội dung của bạn.\nCần thêm note vào một khung: thêm note mới, bấm vào note chưa có nhóm rồi bấm \"Thêm vào nhóm…\".\nMuốn thêm khung mới: chọn hai note chưa có nhóm rồi bấm \"Tạo nhóm\".\nBấm \"Tìm note\" và gõ \"[\" để tìm các note chưa điền.\nĐiền xong thì xóa note \"Cách điền mẫu\" này.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cách điền mẫu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm nút ↗ (mở Detail) ở từng note rồi thay phần trong ngoặc vuông [..] bằng nội dung của bạn."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Cần thêm note vào một khung: thêm note mới, bấm vào note chưa có nhóm rồi bấm \"Thêm vào nhóm…\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Muốn thêm khung mới: chọn hai note chưa có nhóm rồi bấm \"Tạo nhóm\"."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Tìm note\" và gõ \"[\" để tìm các note chưa điền."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Điền xong thì xóa note \"Cách điền mẫu\" này."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [],
+  "extensions": {
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "njb-g-quick",
+          "title": "Ghi nhanh",
+          "description": "Ý tưởng vừa nảy ra, chưa xử lý.",
+          "cardIds": [
+            "njb-quick"
+          ]
+        },
+        {
+          "id": "njb-g-week",
+          "title": "Việc tuần này",
+          "description": "Việc cần xong trong tuần.",
+          "cardIds": [
+            "njb-week"
+          ]
+        },
+        {
+          "id": "njb-g-log",
+          "title": "Nhật ký",
+          "description": "Điều đã học mỗi ngày.",
+          "cardIds": [
+            "njb-log"
+          ]
+        },
+        {
+          "id": "njb-g-refs",
+          "title": "Tài liệu tham khảo",
+          "description": "Nguồn đã đọc.",
+          "cardIds": [
+            "njb-refs"
+          ]
+        }
+      ]
+    }
+  }
+}

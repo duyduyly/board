@@ -7,7 +7,7 @@ test('Learning Atlas is available in learning examples and opens both views with
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-category=learning]').click();
   const tile = page.locator('[data-template=learning-atlas]');
   await expect(tile).toContainText('Learning Atlas');

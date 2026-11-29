@@ -8,7 +8,7 @@ const undoCount = (page) =>
 
 async function open(page, lang, mode) {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   if (lang === 'en') await locale(page, 'en');
   await page.locator('[data-template=architecture]').click();
   if (mode === 'mind') await view(page, 'mind');

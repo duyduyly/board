@@ -9,12 +9,12 @@ const viewports = [
 ];
 
 async function sample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);
 }
 async function emptyProject(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await projectAction(page, 'new');
   await page.locator('#new-project-title').fill('Empty');
   await page.locator('[data-choice=create]').click();
@@ -41,7 +41,7 @@ for (const viewport of viewports)
       await projectAction(page, 'convert-mind');
       await expect(page.locator('#toast')).toHaveText(/no notes to build a Mind Map/);
 
-      await page.goto('/');
+      await page.goto('/?examples=all');
       await page.locator('[data-action=example]').click();
       for (const id of ['card-user-api', 'card-user-service', 'card-database'])
         await page.locator(`.graph-card[data-id="${id}"] .card-pin`).click();
@@ -82,7 +82,7 @@ for (const how of ['key', 'button'])
 test('toast shows user titles as text, not HTML', async ({ page }) => {
   const project = structuredClone(example);
   project.cards[0].title = '<img src=x onerror=window.xss=1>';
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'p.json',
     mimeType: 'application/json',
@@ -99,7 +99,7 @@ test('toast shows user titles as text, not HTML', async ({ page }) => {
 test('import preview names the file and gives line and column for syntax errors', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'broken.json',
     mimeType: 'application/json',
@@ -124,7 +124,7 @@ test('valid import folds technical adjustments into a closed disclosure', async 
   const project = structuredClone(example);
   project.relations.push({ ...project.relations[0], id: 'relation-no-style', style: undefined });
   delete project.relations.at(-1).style;
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'adjusted.json',
     mimeType: 'application/json',
@@ -147,7 +147,7 @@ test('duplicate relation warning stays visible outside the closed technical disc
   const project = structuredClone(example);
   project.relations.push({ ...project.relations[0], id: 'relation-duplicate' });
   delete project.relations.at(-1).style;
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'duplicate.json',
     mimeType: 'application/json',
@@ -164,7 +164,7 @@ test('duplicate relation warning stays visible outside the closed technical disc
 });
 
 test('data-i18n-aria follows the global locale', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const labelled = page.locator('[data-i18n-aria]');
   const count = await labelled.count();
   test.skip(count === 0, 'index.html has no data-i18n-aria attributes yet (owned by T08)');

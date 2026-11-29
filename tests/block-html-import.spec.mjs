@@ -5,7 +5,7 @@ test('HTML import previews removals and only adds reviewed safe content', async 
   page.on('request', (r) => {
     if (r.url().startsWith('https://example.com')) remote.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -40,7 +40,7 @@ test('HTML import previews removals and only adds reviewed safe content', async 
 });
 
 test('HTML review can be canceled and changing source invalidates preview', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -60,7 +60,7 @@ test('HTML clipboard paste requires review before insertion', async ({ page, bro
     browserName !== 'chromium',
     'Browser clipboard rich MIME setup is not available in Firefox',
   );
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -91,7 +91,7 @@ test('HTML clipboard paste requires review before insertion', async ({ page, bro
 test('HTML file import reviews content before insertion and enforces size limit', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -119,7 +119,7 @@ test('HTML file import reviews content before insertion and enforces size limit'
 });
 
 test('native rich text copy opens HTML review', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('pushpin hover preserves transparent SVG in both themes and views', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page).toHaveTitle(/Card Atlas/);
   await page.locator('[data-template=architecture]').click();
   const card = page.locator('.graph-card[data-id=card-user-service]');

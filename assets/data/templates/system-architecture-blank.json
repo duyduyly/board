@@ -1,0 +1,532 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "[Tên hệ thống]",
+    "description": "[Hệ thống làm gì cho ai, trong một câu]"
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "sab-ui",
+      "title": "[Thành phần giao diện]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Thành phần giao diện]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Thành phần giao diện]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-svc-1",
+      "title": "[Dịch vụ 1]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Dịch vụ 1]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Dịch vụ 1]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-svc-2",
+      "title": "[Dịch vụ 2]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 660,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Dịch vụ 2]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Dịch vụ 2]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-store",
+      "title": "[Kho dữ liệu]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 0,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Kho dữ liệu]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Kho dữ liệu]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-ext",
+      "title": "[Dịch vụ bên ngoài]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": 360,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Dịch vụ bên ngoài]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Dịch vụ bên ngoài]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-user",
+      "title": "[Người dùng]",
+      "summary": "[Vai trò của thành phần này]",
+      "type": "note",
+      "tags": [],
+      "position": {
+        "x": -380,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "[Người dùng]\n[Chi tiết]\n[Mô tả thành phần]",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "[Người dùng]"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "[Chi tiết]"
+              ]
+            },
+            {
+              "tag": "p",
+              "attributes": {},
+              "children": [
+                "[Mô tả thành phần]"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sab-guide",
+      "title": "Cách điền mẫu",
+      "summary": "Bốn bước để biến mẫu thành sơ đồ của bạn.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": -380,
+        "y": 400
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cách điền mẫu\nGợi ý\nMở từng note và thay các chữ trong “[ ]” bằng tên thành phần thật.\nBấm “Sửa nhóm” trên khung để đổi tên và mô tả nhóm.\nChọn hai note chưa có nhóm rồi bấm “Tạo nhóm” để thêm một nhóm mới.\nTìm “[” trong ô “Tìm note” để thấy chỗ chưa điền, rồi xóa note hướng dẫn này khi xong.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cách điền mẫu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mở từng note và thay các chữ trong “[ ]” bằng tên thành phần thật."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm “Sửa nhóm” trên khung để đổi tên và mô tả nhóm."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn hai note chưa có nhóm rồi bấm “Tạo nhóm” để thêm một nhóm mới."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tìm “[” trong ô “Tìm note” để thấy chỗ chưa điền, rồi xóa note hướng dẫn này khi xong."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "sab-r-ui-svc",
+      "source": "sab-ui",
+      "target": "sab-svc-1",
+      "label": "gọi API",
+      "description": "[Giao diện gọi dịch vụ nào]",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sab-r-svc-store",
+      "source": "sab-svc-1",
+      "target": "sab-store",
+      "label": "đọc/ghi",
+      "description": "[Dịch vụ đọc và ghi dữ liệu nào]",
+      "type": "dependency",
+      "style": {
+        "color": "#719a88",
+        "line": "dotted",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "sab-g-system",
+          "title": "[Hệ thống]",
+          "description": "[Vai trò của nhóm này]",
+          "cardIds": []
+        },
+        {
+          "id": "sab-g-ui",
+          "title": "[Giao diện]",
+          "description": "[Vai trò của nhóm này]",
+          "parentId": "sab-g-system",
+          "cardIds": [
+            "sab-ui"
+          ],
+          "links": [
+            {
+              "id": "sab-g-ui-link",
+              "source": "sab-user"
+            }
+          ]
+        },
+        {
+          "id": "sab-g-svc",
+          "title": "[Dịch vụ]",
+          "description": "[Vai trò của nhóm này]",
+          "parentId": "sab-g-system",
+          "cardIds": [
+            "sab-svc-1",
+            "sab-svc-2"
+          ]
+        },
+        {
+          "id": "sab-g-data",
+          "title": "[Dữ liệu]",
+          "description": "[Vai trò của nhóm này]",
+          "cardIds": [
+            "sab-store"
+          ]
+        },
+        {
+          "id": "sab-g-ext",
+          "title": "[Dịch vụ ngoài]",
+          "description": "[Vai trò của nhóm này]",
+          "cardIds": [
+            "sab-ext"
+          ]
+        }
+      ]
+    }
+  }
+}

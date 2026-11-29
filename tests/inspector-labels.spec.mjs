@@ -41,7 +41,7 @@ const contrastOf = (locator) =>
 
 const openDock = async (page, { locale, theme, width }) => {
   await page.setViewportSize({ width, height: 900 });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   if (locale === 'en') await page.locator('#locale').selectOption('en');
   if (theme === 'dark') {

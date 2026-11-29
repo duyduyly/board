@@ -32,7 +32,7 @@ async function openOverview(page) {
 }
 
 async function readCard(page, html) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await startImport(page);
   await applyHtml(page, html);
   return openOverview(page);
@@ -118,7 +118,7 @@ for (const [name, source] of [
 }
 
 test('English locale shows English labels and statuses', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await locale(page, 'en');
   await startImport(page);
   await applyHtml(
@@ -149,7 +149,7 @@ test('dark theme redraws the diagram with different colours', async ({ page }) =
 test('a converted legacy Mermaid block is drawn and keeps its Mermaid label', async ({ page }) => {
   const project = JSON.parse(await readFile('tests/fixtures/legacy/example.json', 'utf8'));
   project.cards = project.cards.map((card) => convertMarkdownCard(card).card);
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'converted-example.json',
     mimeType: 'application/json',

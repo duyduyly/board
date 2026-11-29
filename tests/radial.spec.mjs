@@ -4,7 +4,7 @@ import { projectAction, locale, theme, view, openRow } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 async function sample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=mind-example]').click();
   await expect(page.locator('.card-row')).toHaveCount(13);
   await locale(page, 'en');

@@ -5,7 +5,7 @@ for (const locale of ['vi', 'en']) {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 700 });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     await page.locator('[data-template=personal]').click();
     if (locale === 'en') await page.locator('#locale').selectOption('en');
     await page.locator('[data-action=fit]').click();

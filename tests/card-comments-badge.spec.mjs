@@ -10,7 +10,7 @@ const UNIQUE_WORD = 'zebraquark';
 const LIST_COMMENT = 'Ghi chú ' + UNIQUE_WORD + '\n- mục một\n- mục hai';
 
 async function openExample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 }

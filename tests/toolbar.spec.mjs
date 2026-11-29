@@ -6,7 +6,7 @@ test('compact toolbar has help tools and native segmented views; cursor/guards f
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#quick-help').click();
   await page.locator('[data-action=help]').click();
   await expect(page.locator('#modal .quick-help-content')).toBeVisible();

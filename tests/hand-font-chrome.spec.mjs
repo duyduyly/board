@@ -30,7 +30,7 @@ const fits = (page, selector) =>
 test('bundled handwriting font loads locally and only chrome headings use it', async ({ page }) => {
   const requests = [];
   page.on('request', (request) => requests.push(request.url()));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   const base = new URL(page.url()).origin;
 
   expect(await family(page, '.home-page h1')).toContain(FONT);
@@ -79,7 +79,7 @@ for (const viewport of [
       page,
     }) => {
       await page.setViewportSize(viewport);
-      await page.goto('/');
+      await page.goto('/?examples=all');
       await page.locator('#locale').selectOption(locale);
       expect(await fits(page, '.home-page h1')).toBe(true);
       await page.locator('[data-template=personal]').click();
@@ -97,7 +97,7 @@ for (const viewport of [
 for (const theme of ['light', 'dark']) {
   test(`Vietnamese diacritics render in the heading font (${theme})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/?examples=all');
     if (theme === 'dark') {
       await page.locator('#theme-toggle').click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

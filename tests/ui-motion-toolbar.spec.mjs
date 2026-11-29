@@ -10,7 +10,7 @@ const MIN_DISABLED_CONTRAST = 3;
 const NARROW = { width: 1000, height: 800 };
 
 const openProject = async (page) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await expect(page.locator('.graph-card')).toHaveCount(4);
 };

@@ -4,7 +4,7 @@ import { applyAndContinue } from './ui-driver.mjs';
 import { projectAction, locale, theme, view, openRow } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 test('renderer prototype single curved edge and text bounds', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await projectAction(page, 'new');
   await page.locator('[data-choice=create]').click();
   await page.evaluate(async () => {
@@ -36,7 +36,7 @@ test('renderer prototype single curved edge and text bounds', async ({ page }) =
 });
 
 async function sample(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=mind-example]').click();
   await expect(page.locator('#card-list .card-row')).toHaveCount(13);
   await locale(page, 'en');

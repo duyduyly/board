@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { discardDraft } from './ui-driver.mjs';
 
 test('insert a row at the selected cell and preserve it through save and undo', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -26,7 +26,7 @@ test('insert a row at the selected cell and preserve it through save and undo', 
 });
 
 test('add and remove columns and rows with undo', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -53,7 +53,7 @@ test('add and remove columns and rows with undo', async ({ page }) => {
 });
 
 test('merged cells disable row insertion without altering their contents', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -72,7 +72,7 @@ test('merged cells disable row insertion without altering their contents', async
 });
 
 test('protects the last row and column and refuses irregular column changes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -96,7 +96,7 @@ test('protects the last row and column and refuses irregular column changes', as
 });
 
 test('undo restores cell content and cancel leaves the saved document unchanged', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

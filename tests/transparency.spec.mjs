@@ -9,7 +9,7 @@ test('transparent background/border preview, themes, views, undo and portable ex
 }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await expect(page).toHaveTitle(/Card Atlas/);
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);
@@ -73,7 +73,7 @@ test('transparent background/border preview, themes, views, undo and portable ex
 });
 
 test('Cancel and reset transparent draft keep applied colors', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);
   await openRow(page, page.locator('.card-row[data-card-id=card-user-api]'));

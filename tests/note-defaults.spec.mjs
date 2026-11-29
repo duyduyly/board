@@ -10,7 +10,7 @@ test('Note paper typography has title, summary and metadata hierarchy with measu
     'Ghi lại ý chính bằng vài câu ngắn. Dùng tiêu đề rõ ràng để dễ xem lại và ghi nhớ.';
   note.type = 'LEARNING';
   note.tags = ['active recall', 'Java'];
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('#file-input').setInputFiles({
     name: 'note.json',
     mimeType: 'application/json',
@@ -51,7 +51,7 @@ test('Note paper typography has title, summary and metadata hierarchy with measu
 test('new Note paper is square in both views; imported cards retain geometry and creation undoes', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await expect(page.locator('.graph-card')).toHaveCount(3);
   await expect(page.locator('[data-map-view=card]')).toHaveText('Note Board');

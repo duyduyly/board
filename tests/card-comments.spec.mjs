@@ -9,7 +9,7 @@ const area = (page) => page.locator('#card-comment-text');
 const rows = (page) => page.locator('.card-comment');
 
 async function start(page) {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
   await card(page).dblclick();
   await expect(page.locator('#detail-panel')).toBeVisible();

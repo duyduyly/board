@@ -8,7 +8,7 @@ test('all refreshed library templates open in their intended view and Mind templ
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   for (const item of catalog) {
-    await page.goto('/');
+    await page.goto('/?examples=all');
     if (item.category === 'mind') await page.locator('[data-category=mind]').click();
     await page.locator('[data-template="' + item.id + '"]').click();
     const source = JSON.parse(await fs.readFile(item.path, 'utf8'));
@@ -29,9 +29,9 @@ test('all refreshed library templates open in their intended view and Mind templ
       await expect(page.locator('.graph-card')).toHaveCount(rootCards.length);
     }
   }
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-category=mind]').click();
-  await expect(page.locator('.template-tile')).toHaveCount(3);
+  await expect(page.locator('.template-tile')).toHaveCount(4);
   await page.locator('#locale').selectOption('en');
   await page.locator('#template-search').fill('knowledge');
   await expect(page.locator('.template-tile')).toHaveCount(1);

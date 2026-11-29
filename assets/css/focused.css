@@ -70,6 +70,8 @@
   gap: 24px;
 }
 .template-tile {
+  /* Top-aligned so one- and two-line labels keep previews on one row. */
+  align-self: start;
   border: 0;
   padding: 0;
   text-align: left;

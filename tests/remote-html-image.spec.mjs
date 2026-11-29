@@ -10,7 +10,7 @@ async function openEditor(page) {
   await page.route('https://images.example.test/**', (route) =>
     route.fulfill({ status: 200, contentType: 'image/png', body: pixel }),
   );
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

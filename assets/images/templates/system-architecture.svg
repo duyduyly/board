@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+<defs><marker id="head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b08a4a"/></marker></defs>
+<rect width="400" height="300" fill="#f8f5ec"/>
+<text x="12" y="20" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Kiến trúc cửa hàng trực tuyến</text>
+<rect x="88" y="30" width="304" height="160" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="96" y="44" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Hệ thống cửa hàng</text>
+<rect x="96" y="54" width="84" height="126" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="104" y="68" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Giao diện</text>
+<rect x="104" y="76" width="68" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2"/><rect x="110" y="83" width="52" height="4" rx="2" fill="#23332d"/><rect x="110" y="91" width="56" height="3" rx="1.5" fill="#52675d"/>
+<rect x="104" y="112" width="68" height="26" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="2"/><rect x="110" y="119" width="52" height="4" rx="2" fill="#23332d"/><rect x="110" y="127" width="56" height="3" rx="1.5" fill="#52675d"/>
+<rect x="188" y="54" width="196" height="126" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="196" y="68" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Dịch vụ</text>
+<rect x="198" y="76" width="176" height="26" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="2"/><rect x="204" y="83" width="160" height="4" rx="2" fill="#23332d"/><rect x="204" y="91" width="164" height="3" rx="1.5" fill="#52675d"/>
+<rect x="198" y="110" width="176" height="62" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="206" y="124" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Lõi</text>
+<rect x="208" y="134" width="76" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2"/><rect x="214" y="141" width="60" height="4" rx="2" fill="#23332d"/><rect x="214" y="149" width="64" height="3" rx="1.5" fill="#52675d"/>
+<rect x="290" y="134" width="76" height="26" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="2"/><rect x="296" y="141" width="60" height="4" rx="2" fill="#23332d"/><rect x="296" y="149" width="64" height="3" rx="1.5" fill="#52675d"/>
+<rect x="88" y="206" width="140" height="80" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="96" y="220" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Dữ liệu</text>
+<rect x="98" y="232" width="58" height="26" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="2"/><rect x="104" y="239" width="42" height="4" rx="2" fill="#23332d"/><rect x="104" y="247" width="46" height="3" rx="1.5" fill="#52675d"/>
+<rect x="162" y="232" width="58" height="26" rx="2" fill="#E8F0FB" stroke="#809f90" stroke-width="2"/><rect x="168" y="239" width="42" height="4" rx="2" fill="#23332d"/><rect x="168" y="247" width="46" height="3" rx="1.5" fill="#52675d"/>
+<rect x="240" y="206" width="152" height="80" rx="6" fill="none" stroke="#719a88" stroke-width="2" stroke-dasharray="5 3"/><text x="248" y="220" fill="#52675d" font-family="sans-serif" font-size="13" font-weight="600">Dịch vụ ngoài</text>
+<rect x="250" y="232" width="62" height="26" rx="2" fill="#F4E4EF" stroke="#809f90" stroke-width="2"/><rect x="256" y="239" width="46" height="4" rx="2" fill="#23332d"/><rect x="256" y="247" width="50" height="3" rx="1.5" fill="#52675d"/>
+<rect x="320" y="232" width="62" height="26" rx="2" fill="#F4E4EF" stroke="#809f90" stroke-width="2"/><rect x="326" y="239" width="46" height="4" rx="2" fill="#23332d"/><rect x="326" y="247" width="50" height="3" rx="1.5" fill="#52675d"/>
+<rect x="8" y="72" width="56" height="26" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="2"/><rect x="14" y="79" width="40" height="4" rx="2" fill="#23332d"/><rect x="14" y="87" width="44" height="3" rx="1.5" fill="#52675d"/>
+<path d="M66,85 L94,85" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="130" width="56" height="26" rx="2" fill="#E3EFE8" stroke="#809f90" stroke-width="2"/><rect x="14" y="137" width="40" height="4" rx="2" fill="#23332d"/><rect x="14" y="145" width="44" height="3" rx="1.5" fill="#52675d"/>
+<path d="M66,143 L86,143" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="206" width="56" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2"/><rect x="14" y="213" width="40" height="4" rx="2" fill="#23332d"/><rect x="14" y="221" width="44" height="3" rx="1.5" fill="#52675d"/>
+<rect x="8" y="232" width="56" height="26" rx="2" fill="#FFF2B0" stroke="#809f90" stroke-width="2"/><rect x="14" y="239" width="40" height="4" rx="2" fill="#23332d"/><rect x="14" y="247" width="44" height="3" rx="1.5" fill="#52675d"/>
+<path d="M172,89 L200,89" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M286,102 L286,136" fill="none" stroke="#b08a4a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M246,162 L170,232" fill="none" stroke="#b08a4a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#head)"/>
+<path d="M330,162 L322,232" fill="none" stroke="#b08a4a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#head)"/>
+</svg>

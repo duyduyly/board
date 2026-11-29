@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { exportMenuAction } from './ui-driver.mjs';
 
 test('palette image is present in the canonical HTML document and editor', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   const chooser = page.waitForEvent('filechooser');
   await page.locator('[data-palette-kind=image-text]').click();
@@ -37,7 +37,7 @@ test('local image settings and attachment survive project export and import', as
     )
       external.push(r.url());
   });
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -87,7 +87,7 @@ test('local image settings and attachment survive project export and import', as
 });
 
 test('invalid image file is rejected without adding an attachment', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -106,7 +106,7 @@ test('invalid image file is rejected without adding an attachment', async ({ pag
 test('image reset removes dimensions and fit but keeps description and caption', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
@@ -139,7 +139,7 @@ test('image reset removes dimensions and fit but keeps description and caption',
 });
 
 test('local attachment survives project serialization and import', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

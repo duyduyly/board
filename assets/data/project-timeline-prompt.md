@@ -1,0 +1,58 @@
+Hãy sắp xếp lại project Card Atlas (JSON đính kèm bên dưới) theo cấu trúc best practice VÀ luôn có Timeline, mà KHÔNG làm mất hay viết lại nội dung note.
+
+## 1. Giữ nguyên (tuyệt đối)
+
+- Mọi card hiện có: giữ `id`, `title`, `summary`, `content`, `tags`, `style`, `type`, và các extension `card-atlas:document` (nội dung HTML), `card-atlas:images`/attachments, `card-atlas:comments`, `card-atlas:status`, `card-atlas:schedule`, `card-atlas:appearance`, `card-atlas:typography`, `card-atlas:metadata`. Không xóa, gộp, tách hay viết lại note; không sửa chữ trong tài liệu.
+- Mọi relation hiện có (giữ `id`, `source`, `target`); chỉ được bổ sung `label`, `type`, `style`.
+- Giữ `"version": "1.0"` và đúng contract JSON 1.0: chỉ dùng trường có trong schema; dữ liệu thêm chỉ đặt trong `extensions` có namespace `card-atlas:*`. Không thêm trường lạ, không đổi tên key, enum hay id.
+- Giới hạn: tối đa 500 cards, 2000 relations, 100000 ký tự nội dung mỗi card, JSON dưới 10 MiB.
+
+## 2. Bật Timeline (luôn luôn)
+
+- Luôn đặt `project.extensions["card-atlas:timeline"] = {"version": 1, "title": "...", "description": "..."}`.
+- `title` (tối đa 200 ký tự) là mục tiêu của project. `description` (tối đa 500 ký tự) là mục tiêu cùng deadline hoặc phạm vi trong một đến hai câu, chỉ lấy từ nội dung có sẵn. Không bịa sự kiện hay con số; nếu không rõ thì viết mô tả trung tính về nội dung project.
+- Timeline thay thế Mind Map cho project này: không bật `card-atlas:mind-map` trừ khi project đã có sẵn và các relation `branch` đang được dùng.
+
+## 3. Giai đoạn là nhóm ngoài cùng (BP-04)
+
+- Đặt nhóm trong `project.extensions["card-atlas:groups"] = {"groups": [...]}`. Mỗi nhóm: `{"id", "title", "description", "cardIds": [...], "parentId"?, "links"?}`.
+- Chia các note của Timeline thành 2 đến 5 nhóm ngoài cùng (không có `parentId`), xếp theo thứ tự thời gian hoặc logic của công việc. Mỗi nhóm ngoài cùng là một giai đoạn và là một chip trên Timeline.
+- Tên nhóm là danh từ (giai đoạn), không dùng động từ, không tạo mỗi note một nhóm. `description` là một câu ngắn (tối đa 500 ký tự).
+- Nhóm con (`parentId`, tối đa 3 cấp) chỉ là chú thích bên trong giai đoạn, không phải chip.
+- Mỗi note thuộc tối đa một nhóm (nhóm trong cùng). Mỗi nhóm có ít nhất một note hoặc một nhóm con (nhóm cha có thể để `"cardIds": []`).
+- Note thuộc cả giai đoạn nhưng không phải một bước: thêm `"links": [{"id": "<group-link-id>", "source": "<card-id>"}]` vào nhóm đó thay vì nối từng note.
+- Note gốc/tổng quan của project (board chính) để NGOÀI mọi nhóm.
+
+## 4. Lịch (không bao giờ bịa)
+
+- Lịch của note: `extensions["card-atlas:schedule"] = {"start": "YYYY-MM-DD", "end"?: "YYYY-MM-DD"}`, `end` không trước `start`. Khoảng cho việc, một ngày cho mốc.
+- Ngày thật có sẵn trong nguồn (schedule cũ, ngày trong tài liệu hoặc tiêu đề) thì chuyển thành `card-atlas:schedule`. KHÔNG BAO GIỜ bịa ngày: note chưa có ngày thì để không có schedule; chúng hiện ở mục "Chưa xếp lịch" và người dùng sẽ đặt ngày sau bằng nút lịch.
+- Giữ nguyên `card-atlas:status` ({"value": "new"|"in-progress"|"done"|"blocked"|"cancelled"}); không tự đổi trạng thái.
+
+## 5. Quan hệ có nghĩa (BP-05)
+
+- Mọi relation có `label` là động từ ngắn (ví dụ "gọi API", "phụ thuộc", "dẫn tới").
+- Gán `type` nhất quán: `calls` (đường liền), `event` (đường nét đứt), `dependency` (đường chấm hoặc nét đứt khác), với `style` `{"color": "#RRGGBB", "line": "solid"|"dashed"|"dotted", "arrow": "end"}`.
+- Không để mũi tên không nhãn; không nối card với chính nó.
+
+## 6. Board con cho chi tiết (BP-07)
+
+- Một note Timeline có hơn 3 note là bước con của nó: chuyển các note con vào board của note đó bằng `extensions["card-atlas:owner"] = {"nodeId": "<id note gốc>"}` trên mỗi note con.
+- Chỉ một cấp (board con không lồng board con). Relation và nhóm chỉ nối các note cùng board. Note đã chuyển vào board con không nằm trong nhóm của board chính.
+- Cần Mind Map trong board con: `project.extensions["card-atlas:mind-map"].boardRoots = {"<nodeId>": "<rootId>"}` với root là note của board đó.
+
+## 7. Bố cục
+
+- Đặt lại `position` theo từng khung nhóm: các khung giai đoạn xếp từ trái sang phải theo đúng thứ tự giai đoạn, không chồng lên nhau; trong mỗi khung, các note nằm trên lưới không chồng lấn (khoảng cách tối thiểu bằng kích thước note cộng khoảng trống). Note gốc/tổng quan nằm ngoài các khung.
+
+## 8. Kết quả trả về
+
+- Chỉ trả về JSON project hợp lệ và đầy đủ (toàn bộ cards và relations), không văn bản giải thích, không code fence.
+- Trước khi trả lời, tự kiểm tra: số card không đổi, mọi id còn nguyên, mọi `source`/`target`/`cardIds`/`nodeId`/`rootId` tham chiếu đến id tồn tại, có 2 đến 5 nhóm ngoài cùng, không có ngày bịa.
+- Nếu tôi hỏi tiếp, mới tóm tắt ngắn những gì đã đổi (Timeline, giai đoạn, lịch, nhãn quan hệ, board con) trong một câu trả lời thứ hai.
+
+## Dữ liệu của tôi
+
+Dưới đây là project JSON đã xuất từ Card Atlas:
+
+(dán JSON vào đây)

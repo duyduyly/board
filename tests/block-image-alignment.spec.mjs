@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('image alignment survives undo, redo and saving without losing image properties', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

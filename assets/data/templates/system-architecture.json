@@ -1,0 +1,1287 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Kiến trúc cửa hàng trực tuyến",
+    "description": "Sơ đồ mẫu: nhóm lồng nhau, mũi tên nhóm và ba loại quan hệ giữa các thành phần."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "sa-web",
+      "title": "Website bán hàng",
+      "summary": "Khách xem sản phẩm, thêm giỏ và đặt hàng.",
+      "type": "note",
+      "tags": [
+        "giao-diện"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Website bán hàng\nViệc chính\nXem danh mục\nGiỏ hàng\nThanh toán",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Website bán hàng"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc chính"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Xem danh mục"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Giỏ hàng"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thanh toán"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-admin",
+      "title": "Trang quản trị",
+      "summary": "Nhân viên cập nhật sản phẩm và xử lý đơn.",
+      "type": "note",
+      "tags": [
+        "giao-diện"
+      ],
+      "position": {
+        "x": 270,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Trang quản trị\nViệc chính\nSửa sản phẩm\nDuyệt đơn hàng",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Trang quản trị"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Việc chính"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Sửa sản phẩm"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Duyệt đơn hàng"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-gateway",
+      "title": "Cổng API",
+      "summary": "Cửa vào duy nhất của mọi yêu cầu từ giao diện.",
+      "type": "note",
+      "tags": [
+        "dịch-vụ"
+      ],
+      "position": {
+        "x": 630,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cổng API\nNhiệm vụ\nKiểm tra đăng nhập\nChuyển yêu cầu tới dịch vụ lõi",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cổng API"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Nhiệm vụ"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Kiểm tra đăng nhập"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chuyển yêu cầu tới dịch vụ lõi"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-orders",
+      "title": "Dịch vụ đơn hàng",
+      "summary": "Tạo đơn, tính tiền và theo dõi trạng thái đơn.",
+      "type": "note",
+      "tags": [
+        "lõi"
+      ],
+      "position": {
+        "x": 630,
+        "y": 340
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Dịch vụ đơn hàng\nQuy tắc\nMột đơn có nhiều dòng hàng\nChỉ thanh toán khi còn hàng",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Dịch vụ đơn hàng"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Quy tắc"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Một đơn có nhiều dòng hàng"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chỉ thanh toán khi còn hàng"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-catalog",
+      "title": "Dịch vụ danh mục",
+      "summary": "Quản lý sản phẩm, giá và tồn kho.",
+      "type": "note",
+      "tags": [
+        "lõi"
+      ],
+      "position": {
+        "x": 900,
+        "y": 340
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Dịch vụ danh mục\nQuy tắc\nGiá lưu theo đồng\nTồn kho không âm",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Dịch vụ danh mục"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Quy tắc"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Giá lưu theo đồng"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tồn kho không âm"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-db",
+      "title": "Cơ sở dữ liệu",
+      "summary": "Lưu sản phẩm, đơn hàng và khách hàng.",
+      "type": "note",
+      "tags": [
+        "dữ-liệu"
+      ],
+      "position": {
+        "x": 0,
+        "y": 760
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cơ sở dữ liệu\nBảng chính\nSản phẩm\nĐơn hàng\nKhách hàng",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cơ sở dữ liệu"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Bảng chính"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Sản phẩm"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đơn hàng"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Khách hàng"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-queue",
+      "title": "Hàng đợi sự kiện",
+      "summary": "Chuyển sự kiện đơn hàng sang các dịch vụ khác.",
+      "type": "note",
+      "tags": [
+        "dữ-liệu"
+      ],
+      "position": {
+        "x": 270,
+        "y": 760
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Hàng đợi sự kiện\nSự kiện\nĐơn đã tạo\nĐơn đã thanh toán",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Hàng đợi sự kiện"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Sự kiện"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đơn đã tạo"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Đơn đã thanh toán"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "card-atlas:comments": {
+          "version": 1,
+          "items": [
+            {
+              "id": "sa-queue-c0",
+              "createdAt": "2026-11-20T09:00:00.000Z",
+              "text": "Cần giới hạn số lần gửi lại để một sự kiện lỗi không chặn cả hàng đợi."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-payment",
+      "title": "Cổng thanh toán",
+      "summary": "Dịch vụ bên ngoài xử lý thẻ và ví điện tử.",
+      "type": "note",
+      "tags": [
+        "bên-ngoài"
+      ],
+      "position": {
+        "x": 900,
+        "y": 760
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Cổng thanh toán\nĐang làm\nMới nối được môi trường thử, chưa có khóa thật.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Cổng thanh toán"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Đang làm"
+              ]
+            },
+            {
+              "tag": "div",
+              "attributes": {
+                "class": "alert alert-warning"
+              },
+              "children": [
+                "Mới nối được môi trường thử, chưa có khóa thật."
+              ]
+            }
+          ]
+        },
+        "card-atlas:status": {
+          "value": "in-progress"
+        }
+      }
+    },
+    {
+      "id": "sa-email",
+      "title": "Dịch vụ email",
+      "summary": "Gửi email xác nhận đơn cho khách.",
+      "type": "note",
+      "tags": [
+        "bên-ngoài"
+      ],
+      "position": {
+        "x": 630,
+        "y": 760
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#F4E4EF",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Dịch vụ email\nEmail gửi đi\nXác nhận đơn\nBáo giao hàng",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Dịch vụ email"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Email gửi đi"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Xác nhận đơn"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Báo giao hàng"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-customer",
+      "title": "Khách hàng",
+      "summary": "Người mua; mũi tên chỉ vào cả nhóm “Giao diện”.",
+      "type": "note",
+      "tags": [
+        "người-dùng"
+      ],
+      "position": {
+        "x": -340,
+        "y": 270
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Khách hàng\nHọ cần\nTìm hàng nhanh\nThanh toán an toàn",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Khách hàng"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Họ cần"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Tìm hàng nhanh"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Thanh toán an toàn"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-ops",
+      "title": "Đội vận hành",
+      "summary": "Người giữ hệ thống chạy; mũi tên chỉ vào cả nhóm “Hệ thống cửa hàng”.",
+      "type": "note",
+      "tags": [
+        "người-dùng"
+      ],
+      "position": {
+        "x": -340,
+        "y": 540
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E3EFE8",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Đội vận hành\nHọ cần\nTheo dõi lỗi\nTriển khai bản mới",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Đội vận hành"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Họ cần"
+              ]
+            },
+            {
+              "tag": "ul",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Theo dõi lỗi"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Triển khai bản mới"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-overview",
+      "title": "Tổng quan và quyết định",
+      "summary": "Sơ đồ luồng chính và các quyết định kiến trúc đã chốt.",
+      "type": "note",
+      "tags": [
+        "tài-liệu"
+      ],
+      "position": {
+        "x": -340,
+        "y": 810
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Tổng quan và quyết định\nLuồng đặt hàng\nflowchart LR\n  Web[Website] --> Gateway[Cổng API]\n  Gateway --> Orders[Dịch vụ đơn hàng]\n  Orders --> DB[(Cơ sở dữ liệu)]\n  Orders -.-> Queue[Hàng đợi sự kiện]\n  Queue -.-> Email[Dịch vụ email]\nQuyết định kiến trúc\nQuyết địnhLý do\n\nMột cổng API cho mọi giao diệnĐăng nhập kiểm ở một chỗ\nGửi email qua hàng đợiĐơn không chậm khi email lỗi\nThanh toán qua dịch vụ ngoàiKhông tự giữ dữ liệu thẻ",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Tổng quan và quyết định"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Luồng đặt hàng"
+              ]
+            },
+            {
+              "tag": "pre",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "code",
+                  "attributes": {
+                    "class": "language-mermaid"
+                  },
+                  "children": [
+                    "flowchart LR\n  Web[Website] --> Gateway[Cổng API]\n  Gateway --> Orders[Dịch vụ đơn hàng]\n  Orders --> DB[(Cơ sở dữ liệu)]\n  Orders -.-> Queue[Hàng đợi sự kiện]\n  Queue -.-> Email[Dịch vụ email]"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Quyết định kiến trúc"
+              ]
+            },
+            {
+              "tag": "table",
+              "attributes": {
+                "class": "table table-bordered table-sm"
+              },
+              "children": [
+                {
+                  "tag": "thead",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Quyết định"
+                          ]
+                        },
+                        {
+                          "tag": "th",
+                          "attributes": {},
+                          "children": [
+                            "Lý do"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "attributes": {},
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Một cổng API cho mọi giao diện"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Đăng nhập kiểm ở một chỗ"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Gửi email qua hàng đợi"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Đơn không chậm khi email lỗi"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "attributes": {},
+                      "children": [
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Thanh toán qua dịch vụ ngoài"
+                          ]
+                        },
+                        {
+                          "tag": "td",
+                          "attributes": {},
+                          "children": [
+                            "Không tự giữ dữ liệu thẻ"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-guide",
+      "title": "Thử nhanh",
+      "summary": "Bốn bước thử nhóm lồng và mũi tên nhóm.",
+      "type": "note",
+      "tags": [
+        "hướng-dẫn"
+      ],
+      "position": {
+        "x": -340,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 260
+      },
+      "style": {
+        "backgroundColor": "#E8F0FB",
+        "textColor": "#23332D",
+        "borderColor": "#B8B488"
+      },
+      "content": "Thử nhanh\nGợi ý\nBấm “Sửa nhóm” trên khung “Dịch vụ” để xem tên, mô tả và nhóm cha “Hệ thống cửa hàng”.\nMũi tên từ note “Khách hàng” chỉ vào cả khung “Giao diện”; trong “Sửa nhóm” bỏ mũi tên để thử.\nKéo tên khung “Lõi nghiệp vụ” để di chuyển cả nhóm cùng hai note bên trong.\nChọn hai note chưa có nhóm rồi bấm “Tạo nhóm”; “Rã nhóm” giữ nguyên các note.",
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 20
+          },
+          "summary": {
+            "fontSize": 14
+          }
+        },
+        "card-atlas:document": {
+          "version": 1,
+          "format": "html-bs5",
+          "components": [
+            {
+              "tag": "h1",
+              "attributes": {},
+              "children": [
+                "Thử nhanh"
+              ]
+            },
+            {
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+                "Gợi ý"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attributes": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm “Sửa nhóm” trên khung “Dịch vụ” để xem tên, mô tả và nhóm cha “Hệ thống cửa hàng”."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Mũi tên từ note “Khách hàng” chỉ vào cả khung “Giao diện”; trong “Sửa nhóm” bỏ mũi tên để thử."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Kéo tên khung “Lõi nghiệp vụ” để di chuyển cả nhóm cùng hai note bên trong."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn hai note chưa có nhóm rồi bấm “Tạo nhóm”; “Rã nhóm” giữ nguyên các note."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "sa-r-web-gateway",
+      "source": "sa-web",
+      "target": "sa-gateway",
+      "label": "gọi API",
+      "description": "Website gửi mọi yêu cầu qua cổng API.",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-admin-gateway",
+      "source": "sa-admin",
+      "target": "sa-gateway",
+      "label": "gọi API",
+      "description": "Trang quản trị cũng đi qua cổng API.",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-gateway-orders",
+      "source": "sa-gateway",
+      "target": "sa-orders",
+      "label": "gọi API",
+      "description": "Cổng chuyển yêu cầu đặt hàng sang dịch vụ đơn hàng.",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-gateway-catalog",
+      "source": "sa-gateway",
+      "target": "sa-catalog",
+      "label": "gọi API",
+      "description": "Cổng chuyển yêu cầu xem sản phẩm sang dịch vụ danh mục.",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-orders-payment",
+      "source": "sa-orders",
+      "target": "sa-payment",
+      "label": "gọi API",
+      "description": "Đơn hàng nhờ dịch vụ ngoài thu tiền.",
+      "type": "calls",
+      "style": {
+        "color": "#3f6b8f",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-orders-queue",
+      "source": "sa-orders",
+      "target": "sa-queue",
+      "label": "phát sự kiện",
+      "description": "Đơn hàng phát sự kiện mỗi khi đơn đổi trạng thái.",
+      "type": "event",
+      "style": {
+        "color": "#b08a4a",
+        "line": "dashed",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-queue-email",
+      "source": "sa-queue",
+      "target": "sa-email",
+      "label": "phát sự kiện",
+      "description": "Hàng đợi giao sự kiện để gửi email xác nhận.",
+      "type": "event",
+      "style": {
+        "color": "#b08a4a",
+        "line": "dashed",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-orders-db",
+      "source": "sa-orders",
+      "target": "sa-db",
+      "label": "đọc/ghi",
+      "description": "Đơn hàng đọc và ghi bảng đơn.",
+      "type": "dependency",
+      "style": {
+        "color": "#719a88",
+        "line": "dotted",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "sa-r-catalog-db",
+      "source": "sa-catalog",
+      "target": "sa-db",
+      "label": "đọc/ghi",
+      "description": "Danh mục đọc và ghi bảng sản phẩm.",
+      "type": "dependency",
+      "style": {
+        "color": "#719a88",
+        "line": "dotted",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "sa-g-system",
+          "title": "Hệ thống cửa hàng",
+          "description": "Phần do đội mình xây và vận hành: giao diện và dịch vụ.",
+          "cardIds": [],
+          "links": [
+            {
+              "id": "sa-g-system-link",
+              "source": "sa-ops"
+            }
+          ]
+        },
+        {
+          "id": "sa-g-frontend",
+          "title": "Giao diện",
+          "description": "Nơi khách và nhân viên thao tác.",
+          "parentId": "sa-g-system",
+          "cardIds": [
+            "sa-web",
+            "sa-admin"
+          ],
+          "links": [
+            {
+              "id": "sa-g-frontend-link",
+              "source": "sa-customer"
+            }
+          ]
+        },
+        {
+          "id": "sa-g-backend",
+          "title": "Dịch vụ",
+          "description": "Cổng API và các dịch vụ xử lý nghiệp vụ.",
+          "parentId": "sa-g-system",
+          "cardIds": [
+            "sa-gateway"
+          ]
+        },
+        {
+          "id": "sa-g-core",
+          "title": "Lõi nghiệp vụ",
+          "description": "Hai dịch vụ giữ quy tắc bán hàng.",
+          "parentId": "sa-g-backend",
+          "cardIds": [
+            "sa-orders",
+            "sa-catalog"
+          ]
+        },
+        {
+          "id": "sa-g-data",
+          "title": "Dữ liệu",
+          "description": "Nơi lưu và chuyển dữ liệu giữa các dịch vụ.",
+          "cardIds": [
+            "sa-db",
+            "sa-queue"
+          ]
+        },
+        {
+          "id": "sa-g-external",
+          "title": "Dịch vụ ngoài",
+          "description": "Dịch vụ của bên khác mà hệ thống gọi tới.",
+          "cardIds": [
+            "sa-payment",
+            "sa-email"
+          ]
+        }
+      ]
+    }
+  }
+}

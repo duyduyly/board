@@ -1,31 +1,101 @@
 [
   {
+    "id": "howto",
+    "category": "mind",
+    "titleKey": "templateHowTo",
+    "path": "assets/data/templates/howto.json",
+    "preview": "assets/images/templates/howto.svg",
+    "view": "mind"
+  },
+  {
+    "id": "learn-topic",
+    "category": "learning",
+    "titleKey": "templateScenarioLearn",
+    "path": "assets/data/templates/learn-topic.json",
+    "preview": "assets/images/templates/learn-topic.svg",
+    "view": "mind"
+  },
+  {
+    "id": "learn-topic-blank",
+    "category": "learning",
+    "titleKey": "templateBlankLearn",
+    "path": "assets/data/templates/learn-topic-blank.json",
+    "preview": "assets/images/templates/learn-topic-blank.svg",
+    "view": "mind"
+  },
+  {
+    "id": "project-plan",
+    "category": "project",
+    "titleKey": "templateScenarioProject",
+    "path": "assets/data/templates/project-plan.json",
+    "preview": "assets/images/templates/project-plan.svg"
+  },
+  {
+    "id": "project-plan-blank",
+    "category": "project",
+    "titleKey": "templateBlankProject",
+    "path": "assets/data/templates/project-plan-blank.json",
+    "preview": "assets/images/templates/project-plan-blank.svg"
+  },
+  {
+    "id": "notes-journal",
+    "category": "personal",
+    "titleKey": "templateScenarioNotes",
+    "path": "assets/data/templates/notes-journal.json",
+    "preview": "assets/images/templates/notes-journal.svg"
+  },
+  {
+    "id": "notes-journal-blank",
+    "category": "personal",
+    "titleKey": "templateBlankNotes",
+    "path": "assets/data/templates/notes-journal-blank.json",
+    "preview": "assets/images/templates/notes-journal-blank.svg"
+  },
+  {
+    "id": "system-architecture",
+    "category": "work",
+    "titleKey": "templateScenarioArchitecture",
+    "path": "assets/data/templates/system-architecture.json",
+    "preview": "assets/images/templates/system-architecture.svg"
+  },
+  {
+    "id": "system-architecture-blank",
+    "category": "work",
+    "titleKey": "templateBlankArchitecture",
+    "path": "assets/data/templates/system-architecture-blank.json",
+    "preview": "assets/images/templates/system-architecture-blank.svg"
+  },
+  {
     "id": "showcase",
     "category": "project",
     "titleKey": "templateShowcase",
     "path": "assets/data/showcase-example.json",
-    "preview": "assets/images/templates/showcase.svg"
+    "preview": "assets/images/templates/showcase.svg",
+    "hidden": true
   },
   {
     "id": "learning-atlas",
     "category": "learning",
     "titleKey": "templateLearningAtlas",
     "path": "assets/data/templates/learning-atlas.json",
-    "preview": "assets/images/templates/learning-atlas.svg"
+    "preview": "assets/images/templates/learning-atlas.svg",
+    "hidden": true
   },
   {
     "id": "personal",
     "category": "personal",
     "titleKey": "templatePersonal",
     "path": "assets/data/templates/personal.json",
-    "preview": "assets/images/templates/personal.svg"
+    "preview": "assets/images/templates/personal.svg",
+    "hidden": true
   },
   {
     "id": "english",
     "category": "learning",
     "titleKey": "templateEnglish",
     "path": "assets/data/english-endings-example.json",
-    "preview": "assets/images/templates/english.svg"
+    "preview": "assets/images/templates/english.svg",
+    "hidden": true
   },
   {
     "id": "mind",
@@ -33,14 +103,16 @@
     "titleKey": "templateMind",
     "path": "assets/data/mind-map-example.json",
     "preview": "assets/images/templates/mind.svg",
-    "view": "mind"
+    "view": "mind",
+    "hidden": true
   },
   {
     "id": "architecture",
     "category": "work",
     "titleKey": "templateArchitecture",
     "path": "assets/data/example.json",
-    "preview": "assets/images/templates/architecture.svg"
+    "preview": "assets/images/templates/architecture.svg",
+    "hidden": true
   },
   {
     "id": "group-atlas",
@@ -54,14 +126,16 @@
     "category": "project",
     "titleKey": "templateRoadmap",
     "path": "assets/data/templates/roadmap.json",
-    "preview": "assets/images/templates/roadmap.svg"
+    "preview": "assets/images/templates/roadmap.svg",
+    "hidden": true
   },
   {
     "id": "timeline-plan",
     "category": "project",
     "titleKey": "templateTimeline",
     "path": "assets/data/templates/timeline-plan.json",
-    "preview": "assets/images/templates/timeline-plan.svg"
+    "preview": "assets/images/templates/timeline-plan.svg",
+    "hidden": true
   },
   {
     "id": "timeline-atlas",
@@ -75,7 +149,8 @@
     "category": "learning",
     "titleKey": "templateJournal",
     "path": "assets/data/templates/journal.json",
-    "preview": "assets/images/templates/journal.svg"
+    "preview": "assets/images/templates/journal.svg",
+    "hidden": true
   },
   {
     "id": "mind-knowledge",
@@ -83,7 +158,8 @@
     "titleKey": "templateMindKnowledge",
     "path": "assets/data/templates/mind-knowledge.json",
     "preview": "assets/images/templates/mind-knowledge.svg",
-    "view": "mind"
+    "view": "mind",
+    "hidden": true
   },
   {
     "id": "mind-project",
@@ -91,6 +167,7 @@
     "titleKey": "templateMindProject",
     "path": "assets/data/templates/mind-project.json",
     "preview": "assets/images/templates/mind-project.svg",
-    "view": "mind"
+    "view": "mind",
+    "hidden": true
   }
 ]
