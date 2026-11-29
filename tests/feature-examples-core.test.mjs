@@ -6,7 +6,14 @@ import { timelineGroups } from '../assets/js/graph/timeline-groups.js';
 import { overviewLayout } from '../assets/js/graph/board-overview.js';
 import { ownerOf } from '../assets/js/graph/card-scope.js';
 import { MIND, mindRootOf, relationKind } from '../assets/js/graph/mind-map.js';
-import { cardGroups, groupDepth, groupIssues } from '../assets/js/graph/card-groups.js';
+import {
+  cardGroups,
+  frameBounds,
+  groupCardIds,
+  groupDepth,
+  groupIssues,
+  groupTree,
+} from '../assets/js/graph/card-groups.js';
 import { TIMELINE, cardSchedule, timelineInfo } from '../assets/js/graph/timeline.js';
 import vi from '../assets/js/i18n/vi.js';
 import en from '../assets/js/i18n/en.js';
@@ -33,26 +40,66 @@ for (const path of [TIMELINE_ATLAS, GROUP_ATLAS]) {
   });
 }
 
-test('timeline-atlas derives the phase groups from Mind Map branches', () => {
+test('timeline-atlas derives the phase chips from outermost group frames', () => {
   const project = load(TIMELINE_ATLAS);
   const { groups, ungrouped } = timelineGroups(project);
   const members = Object.fromEntries(groups.map((group) => [group.id, group.memberIds]));
-  assert.deepEqual(sorted(Object.keys(members)), [
-    'ta-p2-review',
-    'ta-phase-1',
-    'ta-phase-2',
-    'ta-phase-3',
-  ]);
-  assert.deepEqual(sorted(members['ta-phase-1']), [
+  // The nested review group and the docs-board groups get no chip.
+  assert.deepEqual(sorted(Object.keys(members)), ['ta-g-phase-1', 'ta-g-phase-2', 'ta-g-phase-3']);
+  assert.deepEqual(sorted(members['ta-g-phase-1']), [
     'ta-p1-codebase',
     'ta-p1-diagram',
     'ta-p1-http',
+    'ta-phase-1',
   ]);
-  assert.deepEqual(sorted(members['ta-phase-2']), ['ta-p2-api', 'ta-p2-data', 'ta-p2-review']);
-  assert.deepEqual(sorted(members['ta-p2-review']), ['ta-p2-review-a', 'ta-p2-review-b']);
-  assert.deepEqual(sorted(members['ta-phase-3']), ['ta-p3-demo', 'ta-p3-docs', 'ta-p3-mobile']);
-  assert.ok(ungrouped.includes('ta-later'));
-  assert.ok(ungrouped.includes('ta-guide'));
+  assert.deepEqual(sorted(members['ta-g-phase-2']), [
+    'ta-p2-api',
+    'ta-p2-data',
+    'ta-p2-review',
+    'ta-p2-review-a',
+    'ta-p2-review-b',
+    'ta-phase-2',
+  ]);
+  assert.deepEqual(sorted(members['ta-g-phase-3']), [
+    'ta-later',
+    'ta-p3-demo',
+    'ta-p3-docs',
+    'ta-p3-mobile',
+    'ta-phase-3',
+  ]);
+  assert.deepEqual(sorted(ungrouped), ['ta-guide', 'ta-root', 'ta-root-detail-components']);
+  const review = cardGroups(project).find((group) => group.id === 'ta-g-review');
+  assert.equal(review.parentId, 'ta-g-phase-2');
+  assert.deepEqual(groupIssues(project), []);
+});
+
+test('timeline-atlas project-board group frames overlap neither each other nor other notes', () => {
+  const project = load(TIMELINE_ATLAS);
+  const rects = new Map(project.cards.map((card) => [card.id, card]));
+  const { byId } = groupTree(project);
+  // Frames as the canvas draws them: a parent frame encloses its subgroup frames.
+  const boundsOf = (id) =>
+    frameBounds(
+      rects,
+      byId.get(id).cardIds,
+      [...(groupTree(project).children.get(id) || [])].map(boundsOf),
+    );
+  const overlap = (a, b) =>
+    a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  const outer = cardGroups(project).filter((group) => !group.parentId);
+  const phases = outer.filter((group) => group.id.startsWith('ta-g-phase-'));
+  assert.equal(phases.length, 3);
+  const frames = phases.map((group) => ({ group, box: boundsOf(group.id) }));
+  for (const [i, a] of frames.entries())
+    for (const b of frames.slice(i + 1))
+      assert.ok(!overlap(a.box, b.box), a.group.id + ' vs ' + b.group.id);
+  for (const { group, box } of frames) {
+    const inside = new Set(groupCardIds(project, group.id));
+    for (const card of project.cards.filter((c) => !ownerOf(c) && !inside.has(c.id))) {
+      const rect = { ...card.position, ...card.size };
+      assert.ok(!overlap(box, rect), group.id + ' covers ' + card.id);
+    }
+  }
 });
 
 test('timeline-atlas has project and node-board Mind Map roots', () => {

@@ -1,5 +1,6 @@
-// Generates assets/data/timeline-atlas-example.json: a Timeline project with Mind Map groups,
-// node boards (one with its own Mind Map, one with nested groups) and a reference arrow.
+// Generates assets/data/timeline-atlas-example.json: a Timeline project whose outermost group frames
+// are the Timeline chips, node boards (one with its own Mind Map, one with nested groups) and a
+// reference arrow.
 import fs from 'node:fs/promises';
 import { stage } from '../assets/js/json/validator.js';
 import { convertMind } from '../assets/js/graph/convert-mind.js';
@@ -99,7 +100,8 @@ const point = (start) => ({ start });
 
 // --- Project board -------------------------------------------------------------------------
 const col = (n) => n * 380;
-const row = (n) => n * 400;
+// Tall enough for group frames (60px above, 28px around, +60px per nesting level) not to touch.
+const row = (n) => n * 560;
 const root = 'ta-root';
 
 const projectCards = [
@@ -235,7 +237,7 @@ const projectCards = [
     summary: 'Board con có Mind Map riêng cho các quyết định API.',
     tags: ['api', 'board-con'],
     x: col(2),
-    y: row(1) + 200,
+    y: row(1),
     color: PAPER.blue,
     status: 'in-progress',
     schedule: range('2026-12-21', '2027-01-01'),
@@ -280,7 +282,9 @@ const projectCards = [
     schedule: range('2027-01-04', '2027-01-08'),
     body: [
       h(2, 'Hai lượt'),
-      p('Mỗi lượt là một note con có ngày riêng, Timeline gom chúng thành một nhóm lồng nhau.'),
+      p(
+        'Mỗi lượt là một note con có ngày riêng; ba note nằm trong nhóm con “Review chéo” bên trong nhóm giai đoạn.',
+      ),
     ],
   }),
   card({
@@ -366,15 +370,16 @@ const projectCards = [
   card({
     id: 'ta-guide',
     title: 'Thử nhanh',
-    summary: 'Sáu thao tác để khám phá Timeline, board con và Xem tất cả.',
+    summary: 'Bảy thao tác để khám phá Timeline, nhóm, board con và Xem tất cả.',
     tags: ['hướng-dẫn'],
     x: col(0),
     y: row(0),
     body: [
-      h(2, 'Sáu thao tác thử'),
+      h(2, 'Bảy thao tác thử'),
       ol([
         'Trên Timeline, mở danh sách "Tất cả trạng thái" / "All statuses", chọn "Bị chặn" / "Blocked", rồi chọn lại "Tất cả trạng thái" / "All statuses" để bỏ lọc.',
         'Bấm chip nhóm "Giai đoạn 2 · Thực hành" để làm nổi bật các note của nhóm, rồi bấm "Tất cả" / "All" để bỏ làm nổi bật.',
+        'Bấm "Note Board" trên thanh công cụ: mỗi khung nhóm ngoài cùng là một chip trên Timeline, nhóm con "Review chéo" chỉ là chú thích, và mũi tên từ "Ý tưởng mở rộng" vào nhóm "Giai đoạn 3 · Dự án cuối" làm note đó thành thành viên của nhóm. Mục "Nhóm Timeline" / "Timeline group" trong thư viện phần tử tạo một note trong nhóm mới.',
         'Bấm "Mở board" / "Open board" ở note "Thiết kế API", rồi bấm nút "Mind Map" trên thanh công cụ để xem sơ đồ các quyết định.',
         'Bấm "Timeline" ở dòng đường dẫn phía trên tiêu đề board (hoặc nút Timeline trên thanh công cụ) để trở về.',
         'Bấm "Xem tất cả" / "View all" để thấy mọi board con cạnh nhau.',
@@ -539,7 +544,27 @@ const docsCards = [
   }),
 );
 
+// Project-board groups: each outermost one is a Timeline chip; ta-g-review is only an annotation.
+const phaseGroups = [
+  ['ta-g-phase-1', 'ta-phase-1', ['ta-p1-http', 'ta-p1-codebase', 'ta-p1-diagram']],
+  ['ta-g-phase-2', 'ta-phase-2', ['ta-p2-api', 'ta-p2-data']],
+  ['ta-g-phase-3', 'ta-phase-3', ['ta-p3-docs', 'ta-p3-mobile', 'ta-p3-demo']],
+].map(([id, phaseId, members]) => {
+  const phase = projectCards.find((c) => c.id === phaseId);
+  return { id, title: phase.title, description: phase.summary, cardIds: [phaseId, ...members] };
+});
+phaseGroups[2].links = [{ id: 'ta-g-phase-3-link', source: 'ta-later' }];
+const reviewGroup = {
+  id: 'ta-g-review',
+  title: 'Review chéo',
+  description: 'Hai lượt review nằm trong giai đoạn 2.',
+  parentId: 'ta-g-phase-2',
+  cardIds: ['ta-p2-review', 'ta-p2-review-a', 'ta-p2-review-b'],
+};
+
 const groups = [
+  ...phaseGroups,
+  reviewGroup,
   {
     id: 'ta-g-docs',
     title: 'Bộ tài liệu',
@@ -572,7 +597,7 @@ let project = {
       version: 1,
       title: 'Lộ trình học Kiến trúc phần mềm',
       description:
-        'Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ nhánh Mind Map, board con có Mind Map và nhóm lồng nhau.',
+        'Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Mỗi khung nhóm ngoài cùng trên Note Board là một chip nhóm. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ khung nhóm trên board, board con có Mind Map và nhóm lồng nhau.',
     },
     'card-atlas:groups': { groups },
   },

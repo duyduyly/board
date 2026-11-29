@@ -262,15 +262,16 @@ export function createGroupEditor({ dialog, toast, project, onApply }) {
       tip.textContent = t('groupMoveHint');
       host.append(status, tip);
       refresh();
-      // A new group starts with a placeholder name; select it so typing replaces it.
-      if (!group) window.queueMicrotask(() => name.isConnected && name.select());
+      // Select the name on open so typing replaces the placeholder; the dialog moves focus after the
+      // body is built, so also select when focus actually arrives.
+      name.addEventListener('focus', () => name.select(), { once: true });
       return host;
     };
     const choice = await dialog(group ? 'groupEdit' : 'groupCreate', body, [
       ['cancel', 'cancel'],
       [group ? 'groupSave' : 'groupCreate', 'save-group', true, blocked],
     ]);
-    if (choice !== 'save-group' || project() !== original) return;
+    if (choice !== 'save-group' || project() !== original) return false;
     onApply(group?.id || null, {
       title: title.trim(),
       description: description.trim(),
@@ -278,5 +279,6 @@ export function createGroupEditor({ dialog, toast, project, onApply }) {
       linkIds: [...keptLinks],
       ...(group ? { parentId } : {}),
     });
+    return true;
   };
 }

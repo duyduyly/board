@@ -271,7 +271,7 @@ export default {
   cornerGuide:
     'Đường vuông: kéo ô vuông 1/2 theo hai chiều để chỉnh góc riêng; chấm tròn dịch cả đường. card-atlas:edge có thể thêm corners:{card:{axis:"horizontal",source:{x:120,y:-180},target:{x:-120,y:-100}}}; mind tương tự. source/target là độ lệch world-pixel của điểm điều khiển so với tâm card ở hai đầu, không đổi ID đầu nối; mỗi tọa độ trong ±10000. corners ưu tiên hơn adjustments của cùng view. Đặt lại xóa cả hai cấu hình ở view đang mở. Đây là chỉnh thủ công, không tự né vật cản.',
   groupsGuide:
-    'Khung nhóm: chọn từ hai card chưa có nhóm rồi bấm Tạo nhóm. Kéo tên khung để di chuyển; card ghim đứng yên. Sửa nhóm để đổi tên/bỏ thành viên; Rã nhóm giữ card. Ví dụ extension của project: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Nhóm 1","cardIds":["card-1","card-2"]}]}. ID thành viên phải tồn tại; mỗi card tối đa một nhóm (nhóm trong cùng). Nhóm lồng tối đa 3 cấp bằng "parentId" (id nhóm cha); nhóm cha có thể có "cardIds":[] nếu đã có nhóm con. Tùy chọn: "description" (tối đa 500 ký tự) hiện dưới tên khung; "links":[{"id":"group-link-1","source":"card-3"}] vẽ mũi tên từ card-3 vào khung nhóm (kéo nút nối của note thả vào khung để tạo).',
+    'Khung nhóm: chọn từ hai card chưa có nhóm rồi bấm Tạo nhóm. Kéo tên khung để di chuyển; card ghim đứng yên. Sửa nhóm để đổi tên/bỏ thành viên; Rã nhóm giữ card. Ví dụ extension của project: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Nhóm 1","cardIds":["card-1","card-2"]}]}. ID thành viên phải tồn tại; mỗi card tối đa một nhóm (nhóm trong cùng). Nhóm lồng tối đa 3 cấp bằng "parentId" (id nhóm cha); nhóm cha có thể có "cardIds":[] nếu đã có nhóm con. Tùy chọn: "description" (tối đa 500 ký tự) hiện dưới tên khung; "links":[{"id":"group-link-1","source":"card-3"}] vẽ mũi tên từ card-3 vào khung nhóm (kéo nút nối của note thả vào khung để tạo). Nhóm ngoài cùng (không có parentId) trên board project cũng là nhóm Timeline khi có note Timeline.',
   routingGuide:
     'Đường nối: mở quan hệ và chọn kiểu. Ví dụ: "card-atlas:edge":{"route":"orthogonal","adjustments":{"card":-200,"mind":100}}. route: curved, straight, orthogonal, zigzag. adjustments tùy chọn theo view, độ lệch world-pixel từ -2000 đến 2000, dùng cho curved/orthogonal. Chọn Chỉnh đường nối trên Canvas, kéo điểm hoặc dùng phím mũi tên (Shift:10px), Đặt lại hoặc Xong. Đặt lại chỉ xóa phần chỉnh của view đang mở. Điểm kéo thuộc chế độ thủ công; chọn Tự động để né card. Quan hệ với card ghim vẫn khóa. Bỏ cấu hình giữ đường cũ.',
   groupCreate: 'Tạo nhóm',
@@ -279,7 +279,7 @@ export default {
   groupUngroup: 'Rã nhóm',
   groupName: 'Tên nhóm',
   groupDescription: 'Mô tả ngắn',
-  groupDescriptionHint: 'Hiện thành một dòng dưới tên khung nhóm.',
+  groupDescriptionHint: 'Hiện thành một dòng dưới tên khung nhóm, và dưới chip nhóm trên Timeline.',
   groupLinksTitle: 'Mũi tên chỉ vào nhóm ({count})',
   groupLinksHint: 'Bỏ chọn để xóa mũi tên; note nguồn vẫn giữ nguyên.',
   groupLinkFrom: 'Từ “{title}”',
@@ -336,7 +336,8 @@ export default {
   routeorthogonal: 'Vuông góc',
   routezigzag: 'Gấp khúc (zigzag)',
   quickHelpTitle: 'Hướng dẫn nhanh',
-  quickHelpIntro: 'Các thao tác chính trên Note Board, Mind Map, nhóm và tài liệu trong note.',
+  quickHelpIntro:
+    'Các thao tác chính trên Note Board, Mind Map, Timeline, nhóm và tài liệu trong note.',
   quickHelpSelect: 'Chọn nhiều & kéo nhóm',
   quickHelpSelectBody:
     'Giữ Shift và bấm từng note để chọn hoặc bỏ chọn; Shift + Space khi focus note cũng được. Kéo note đã chọn để di chuyển cả cụm.',
@@ -375,6 +376,9 @@ export default {
   quickHelpGroupLinks: 'Mũi tên vào nhóm',
   quickHelpGroupLinksBody:
     'Kéo chấm nối của note rồi thả lên khung nhóm (tên hoặc vùng trống) để vẽ mũi tên chỉ vào nhóm. Bằng bàn phím: Enter ở chấm nối, rồi Enter ở tên khung. Bỏ chọn mũi tên trong Sửa nhóm để xóa.',
+  quickHelpGroupTimeline: 'Nhóm trên Timeline',
+  quickHelpGroupTimelineBody:
+    'Mỗi nhóm ngoài cùng trên board dự án hiện thành một chip trên Timeline; tên và mô tả chip lấy từ nhóm. Thành viên là note nằm trong khung nhóm (kể cả nhóm con) hoặc có mũi tên vào nhóm. Nhóm con chỉ là chú thích. Mục "Nhóm Timeline" trong thư viện tạo một note trong nhóm mới. Muốn thêm thành viên, vào Note Board rồi kéo note vào khung nhóm hoặc vẽ mũi tên vào nhóm.',
   quickHelpWrite: 'Soạn tài liệu',
   quickHelpWriteBody:
     'Ở tab soạn thảo, các nút Đoạn văn, Tiêu đề, Danh sách, Bảng, Ảnh chèn khối ngay sau khối đang chọn. Nhấp đúp vào chữ để sửa; Enter tạo đoạn mới, Shift + Enter xuống dòng trong cùng đoạn. Bấm Áp dụng để lưu vào note.',
@@ -513,7 +517,7 @@ export default {
   fitText: 'Đo vừa nội dung',
   fitOverflow: 'Nội dung tổng quan vượt khung tối đa. Hãy rút gọn tiêu đề hoặc giảm cỡ chữ.',
   nodeLibrary: 'Thư viện note',
-  libraryHint: 'Bấm để thêm ở giữa, hoặc kéo thả lên Canvas.',
+  libraryHint: 'Bấm để thêm vào Canvas hoặc cuối Timeline, hoặc kéo thả vào.',
   searchNodes: 'Tìm note',
   projectMenu: 'Menu dự án',
   closeSearch: 'Đóng tìm kiếm',
@@ -614,6 +618,12 @@ export default {
   kindText: 'Chữ',
   kindImage: 'Ảnh',
   kindImageText: 'Ảnh và chữ',
+  kindTimelineGroup: 'Nhóm Timeline',
+  kindTimelineGroupHint:
+    'Tạo một note trong nhóm mới. Mỗi nhóm ngoài cùng trên board dự án là một nhóm trên Timeline. Thêm thành viên trên Note Board: kéo note vào khung nhóm hoặc vẽ mũi tên vào nhóm.',
+  timelineGroupCreatedUndo: 'Đã tạo nhóm và note. Bấm Hoàn tác để bỏ.',
+  timelineGroupBoardOnly:
+    'Nhóm Timeline chỉ tạo được trên board dự án; nhóm trong board con không hiện trên Timeline.',
   coverImage: 'Ảnh đại diện',
   noCover: 'Chưa chọn ảnh',
   imageFit: 'Cách hiển thị ảnh',
@@ -864,7 +874,7 @@ export default {
   relation: 'Quan hệ',
   removeConfirm: 'Xóa đối tượng đã chọn',
   aiGuide:
-    'Tạo project JSON với version "1.0", mảng cards và relations. Mỗi card cần id ổn định duy nhất và title không rỗng. Mỗi relation cần id duy nhất, source và target tham chiếu card tồn tại. Không nối thẻ với chính nó. Type là chuỗi tùy ý. Có thể bỏ position để bố trí grid. Chỉ dùng trường trong schema; dữ liệu producer đặt trong extensions có key namespace. JSON export chuẩn hóa tối đa 10 MiB. Tối đa 500 cards, 2000 relations và 100000 ký tự nội dung/card. Nội dung HTML lưu trong extensions["card-atlas:document"] với version 1, format "html-bs5", components là mảng chuỗi hoặc node {tag, attributes, children}; content chứa văn bản thuần tương ứng. Dùng thẻ và thuộc tính được hỗ trợ; không dùng script; ảnh có thể dùng URL HTTP(S) hoặc attachment. Chỉ trả JSON hợp lệ, không văn bản giải thích hoặc code fence. Extension card-atlas:appearance hỗ trợ shape rectangle|rounded|square|circle|ellipse|diamond|triangle|hexagon|star|heart|octagon|arrow|isosceles-triangle|right-triangle, sizeMode manual|fit, titleFontSize12–72, radius0–100, borderWidth0–8, align left|center|right, shadow none|soft và các boolean trong suốt. Shape không đổi kind/type. Geometry riêng từng view; hình cố định tỷ lệ nằm trong bounds cũ. Không truyền CSS/SVG path. Metadata card-atlas:metadata hỗ trợ pinned boolean và createdAt UTC ISO yyyy-MM-ddTHH:mm:ss.SSSZ và createdDate YYYY-MM-DD; bỏ ngày khi chưa biết. card-atlas:typography có title/summary/type optional, mỗi mục gồm fontSize8–72, color #RRGGBB, fontFamily system|serif|mono; bỏ override để kế thừa mặc định. Sơ đồ Mermaid đặt trong pre > code class language-mermaid và được vẽ ở màn hình đọc; không dùng %%{init}, frontmatter, style, classDef, click hay URL. Video YouTube dùng thẻ a class board-video với href là URL YouTube. Ảnh trong JSON chỉ là URL HTTP(S) hoặc attachment; data URL chỉ được nhận khi dán qua Nhập HTML. Lịch trên note nằm trong extensions["card-atlas:schedule"] {start "YYYY-MM-DD", end tùy chọn, end không trước start}; Timeline bật bằng project.extensions["card-atlas:timeline"] {version: 1, title?, description?} (title tối đa 200 ký tự, description tối đa 500, không chỉ khoảng trắng); chip nhóm Timeline lấy từ quan hệ nhánh Mind Map trên board project (note cha không phải root là nhóm, các note con là thành viên; highlight chỉ trong phiên); không tự thêm lịch khi người dùng chưa đặt. Note nằm trong board của một note khác mang extensions["card-atlas:owner"] {nodeId} trỏ tới note gốc (không lồng nhau, chỉ khi có Timeline); relation và group chỉ nối note cùng board. Root Mind của board node nằm ở project.extensions["card-atlas:mind-map"].boardRoots {nodeId: rootId}, root phải là note của board đó.',
+    'Tạo project JSON với version "1.0", mảng cards và relations. Mỗi card cần id ổn định duy nhất và title không rỗng. Mỗi relation cần id duy nhất, source và target tham chiếu card tồn tại. Không nối thẻ với chính nó. Type là chuỗi tùy ý. Có thể bỏ position để bố trí grid. Chỉ dùng trường trong schema; dữ liệu producer đặt trong extensions có key namespace. JSON export chuẩn hóa tối đa 10 MiB. Tối đa 500 cards, 2000 relations và 100000 ký tự nội dung/card. Nội dung HTML lưu trong extensions["card-atlas:document"] với version 1, format "html-bs5", components là mảng chuỗi hoặc node {tag, attributes, children}; content chứa văn bản thuần tương ứng. Dùng thẻ và thuộc tính được hỗ trợ; không dùng script; ảnh có thể dùng URL HTTP(S) hoặc attachment. Chỉ trả JSON hợp lệ, không văn bản giải thích hoặc code fence. Extension card-atlas:appearance hỗ trợ shape rectangle|rounded|square|circle|ellipse|diamond|triangle|hexagon|star|heart|octagon|arrow|isosceles-triangle|right-triangle, sizeMode manual|fit, titleFontSize12–72, radius0–100, borderWidth0–8, align left|center|right, shadow none|soft và các boolean trong suốt. Shape không đổi kind/type. Geometry riêng từng view; hình cố định tỷ lệ nằm trong bounds cũ. Không truyền CSS/SVG path. Metadata card-atlas:metadata hỗ trợ pinned boolean và createdAt UTC ISO yyyy-MM-ddTHH:mm:ss.SSSZ và createdDate YYYY-MM-DD; bỏ ngày khi chưa biết. card-atlas:typography có title/summary/type optional, mỗi mục gồm fontSize8–72, color #RRGGBB, fontFamily system|serif|mono; bỏ override để kế thừa mặc định. Sơ đồ Mermaid đặt trong pre > code class language-mermaid và được vẽ ở màn hình đọc; không dùng %%{init}, frontmatter, style, classDef, click hay URL. Video YouTube dùng thẻ a class board-video với href là URL YouTube. Ảnh trong JSON chỉ là URL HTTP(S) hoặc attachment; data URL chỉ được nhận khi dán qua Nhập HTML. Lịch trên note nằm trong extensions["card-atlas:schedule"] {start "YYYY-MM-DD", end tùy chọn, end không trước start}; Timeline bật bằng project.extensions["card-atlas:timeline"] {version: 1, title?, description?} (title tối đa 200 ký tự, description tối đa 500, không chỉ khoảng trắng); chip nhóm Timeline lấy từ nhóm ngoài cùng (không có parentId) trên board project có ít nhất một note Timeline (thành viên là note trong "cardIds" của nhóm đó và các nhóm con, hoặc note có "links" vào chúng; nhóm con chỉ là chú thích, một note có thể thuộc nhiều nhóm; highlight chỉ trong phiên); không tự thêm lịch khi người dùng chưa đặt. Note nằm trong board của một note khác mang extensions["card-atlas:owner"] {nodeId} trỏ tới note gốc (không lồng nhau, chỉ khi có Timeline); relation và group chỉ nối note cùng board. Root Mind của board node nằm ở project.extensions["card-atlas:mind-map"].boardRoots {nodeId: rootId}, root phải là note của board đó.',
   galleryTitle: 'Thư viện mẫu',
   galleryIntro: 'Chọn một mẫu để bắt đầu. Mở note để sửa nội dung trực quan hoặc bằng mã HTML.',
   templateCategories: 'Nhóm mẫu',
@@ -1080,10 +1090,10 @@ export default {
   scheduleBlocked: 'Không thể sửa thời gian lúc này.',
   errorScheduleOrder: 'Ngày kết thúc không được trước ngày bắt đầu.',
   timelineGuide:
-    'Timeline bật bằng project.extensions["card-atlas:timeline"] với dạng {version: 1, title?, description?}; title tối đa 200 ký tự, description tối đa 500, không chỉ khoảng trắng. Chip nhóm Timeline lấy từ quan hệ nhánh Mind Map trên board project: note cha không phải root là nhóm, các note con là thành viên (highlight chỉ trong phiên). Thời gian của note nằm trong extensions["card-atlas:schedule"] với dạng {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end không được trước start. Ngày là ngày lịch theo múi giờ local, không có giờ. Note không có schedule dùng "Ngày trên note" hoặc nằm ở mục Chưa xếp lịch. Timeline xếp theo thứ tự sự kiện, không theo tỷ lệ thời gian; lịch chỉ do người dùng đặt, app không tự thêm.',
+    'Timeline bật bằng project.extensions["card-atlas:timeline"] với dạng {version: 1, title?, description?}; title tối đa 200 ký tự, description tối đa 500, không chỉ khoảng trắng. Chip nhóm Timeline lấy từ nhóm ngoài cùng (không có parentId) trên board project có ít nhất một note Timeline: thành viên là note nằm trong khung nhóm (kể cả nhóm con) hoặc có mũi tên "links" vào nhóm; nhóm con chỉ là chú thích, một note có thể thuộc nhiều nhóm (highlight chỉ trong phiên). Thời gian của note nằm trong extensions["card-atlas:schedule"] với dạng {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end không được trước start. Ngày là ngày lịch theo múi giờ local, không có giờ. Note không có schedule dùng "Ngày trên note" hoặc nằm ở mục Chưa xếp lịch. Timeline xếp theo thứ tự sự kiện, không theo tỷ lệ thời gian; lịch chỉ do người dùng đặt, app không tự thêm.',
   timelineGroupsLabel: 'Nhóm',
   timelineGroupsHint:
-    'Nhóm lấy tự động từ nhánh Mind Map: note cha (không phải gốc) là nhóm, note con là thành viên.',
+    'Nhóm lấy từ khung nhóm ngoài cùng trên board dự án: note trong khung hoặc có mũi tên vào nhóm là thành viên.',
   timelineGroupAll: 'Tất cả',
   timelineGroupUngrouped: 'Chưa thuộc nhóm',
   timelineGroupChipAria: 'Làm nổi bật nhóm {name}, {count} note',

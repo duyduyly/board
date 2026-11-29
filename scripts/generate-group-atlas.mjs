@@ -50,6 +50,7 @@ const GUIDE_STEPS = [
   'Kéo chấm nối của note rồi thả lên khung nhóm để vẽ mũi tên chỉ vào nhóm.',
   'Sửa nhóm để đổi tên, thêm Mô tả ngắn hoặc bỏ mũi tên.',
   'Rã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp.',
+  'Khi bật Timeline, mỗi nhóm ngoài cùng trên board dự án là một nhóm trên Timeline.',
 ];
 
 const cards = [

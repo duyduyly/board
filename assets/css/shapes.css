@@ -152,6 +152,10 @@
   font-size: 11px;
   padding: 10px 6px;
 }
+.kind-palette button[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: default;
+}
 .shape-palette {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

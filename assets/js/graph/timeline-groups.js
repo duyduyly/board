@@ -1,11 +1,10 @@
 import { ownerOf } from './card-scope.js';
-import { MIND, mindRootOf, relationKind } from './mind-map.js';
+import { descendantGroups, groupCardIds, groupTree } from './card-groups.js';
 import { timelineEntries } from './timeline.js';
 
 /**
- * @typedef {{ id: string, title: string, memberIds: string[] }} TimelineGroup
+ * @typedef {{ id: string, title: string, description: string, memberIds: string[] }} TimelineGroup
  * @typedef {{
- *   rootId: string | null,
  *   groups: TimelineGroup[],
  *   groupsOf: Map<string, string[]>,
  *   ungrouped: string[],
@@ -16,53 +15,47 @@ import { timelineEntries } from './timeline.js';
 const groupsCache = new WeakMap();
 
 /**
- * Automatic Timeline groups from the project board's Mind Map branches: a non-root Timeline card
- * that is the branch parent of Timeline cards is a group, its members are those children. The group
- * node itself is not a member of its own group, but a nested group node is a member of its parent.
- * Group order follows the first member's Timeline order; members follow Timeline order. Cached per
- * committed snapshot; callers must not mutate the result.
+ * Timeline groups are the outermost project-board groups (card-atlas:groups, no parent). A group's
+ * members are its frame notes (nested groups included) plus the sources of the arrows of the group
+ * and of its subgroups, limited to Timeline (owner-less) notes. Nested groups are annotations and
+ * get no group of their own; groups without a Timeline member (e.g. node-board groups) are dropped.
+ * Members follow Timeline order; groups follow their first member's order, ties by groups array
+ * order. Cached per committed snapshot; callers must not mutate the result.
  * @param {any} project @returns {TimelineGroups}
  */
 export function timelineGroups(project) {
   const cached = groupsCache.get(project);
   if (cached) return cached;
   const cards = /** @type {any[]} */ (project.cards || []);
-  const byId = new Map(cards.map((card) => [card.id, card]));
-  const mindRoot = project.extensions?.[MIND] ? mindRootOf(project, null) : undefined;
-  const rootId = typeof mindRoot === 'string' && byId.has(mindRoot) ? mindRoot : null;
+  const ownerless = new Set(cards.filter((card) => !ownerOf(card)).map((card) => card.id));
 
   // Timeline order: scheduled entries, then unscheduled.
   const model = timelineEntries(project);
   const order = [...model.entries.map((entry) => entry.id), ...model.unscheduled];
   const rank = new Map(order.map((id, index) => [id, index]));
-  const onTimeline = (/** @type {string} */ id) => rank.has(id);
+  const rankOf = (/** @type {string} */ id) => /** @type {number} */ (rank.get(id));
 
-  /** @type {Map<string, Set<string>>} parent id -> children (only Timeline cards, root never a child) */
-  const children = new Map();
-  for (const relation of project.relations || []) {
-    if (relationKind(relation) !== 'branch') continue;
-    const { source, target } = relation;
-    if (!onTimeline(source) || !onTimeline(target) || target === rootId || source === target)
-      continue;
-    if (!byId.has(source) || ownerOf(byId.get(source)) || ownerOf(byId.get(target))) continue;
-    if (!children.has(source)) children.set(source, new Set());
-    /** @type {Set<string>} */ (children.get(source)).add(target);
-  }
-
-  /** @type {{ id: string, memberIds: string[] }[]} */
+  const { byId } = groupTree(project);
+  /** @type {{ id: string, title: string, description: string, memberIds: string[] }[]} */
   const found = [];
-  for (const [parentId, set] of children) {
-    if (parentId === rootId) continue;
-    const memberIds = [...set].sort(
-      (a, b) => /** @type {number} */ (rank.get(a)) - /** @type {number} */ (rank.get(b)),
+  for (const group of byId.values()) {
+    if (group.parentId && byId.has(group.parentId)) continue;
+    const linkSources = [group.id, ...descendantGroups(project, group.id)].flatMap((id) =>
+      (byId.get(id).links || []).map((/** @type {any} */ link) => link.source),
     );
-    found.push({ id: parentId, memberIds });
+    const memberIds = [...new Set([...groupCardIds(project, group.id), ...linkSources])]
+      .filter((id) => ownerless.has(id) && rank.has(id))
+      .sort((a, b) => rankOf(a) - rankOf(b));
+    if (!memberIds.length) continue;
+    found.push({
+      id: group.id,
+      title: group.title,
+      description: group.description || '',
+      memberIds,
+    });
   }
-  found.sort(
-    (a, b) =>
-      /** @type {number} */ (rank.get(a.memberIds[0])) -
-      /** @type {number} */ (rank.get(b.memberIds[0])),
-  );
+  // Array.prototype.sort is stable, so ties keep groups array order.
+  found.sort((a, b) => rankOf(a.memberIds[0]) - rankOf(b.memberIds[0]));
 
   /** @type {Map<string, string[]>} */
   const groupsOf = new Map();
@@ -72,19 +65,7 @@ export function timelineGroups(project) {
       if (list) list.push(group.id);
       else groupsOf.set(memberId, [group.id]);
     }
-  const groupIds = new Set(found.map((group) => group.id));
-  const ungrouped = order.filter((id) => id !== rootId && !groupIds.has(id) && !groupsOf.has(id));
-
-  const result = {
-    rootId,
-    groups: found.map((group) => ({
-      id: group.id,
-      title: byId.get(group.id).title,
-      memberIds: group.memberIds,
-    })),
-    groupsOf,
-    ungrouped,
-  };
+  const result = { groups: found, groupsOf, ungrouped: order.filter((id) => !groupsOf.has(id)) };
   groupsCache.set(project, result);
   return result;
 }

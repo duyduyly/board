@@ -438,7 +438,12 @@ const gallery = createTemplateGallery({
 const palette = createShapePalette({
   host: $('#shape-library'),
   region: $('#canvas-region'),
-  onCreate: createPaletteNode,
+  onCreate: (option, point, file) =>
+    option.kind === 'timeline-group'
+      ? createPaletteGroup(point)
+      : createPaletteNode(option, point, file),
+  groupLocked: () => boardScope !== null,
+  onGroupLocked: () => toast('timelineGroupBoardOnly'),
   locked: () => Boolean(home || detailOpen || layoutPreview || feedback.state || boardOverview),
 });
 const documentTransfer = createDocumentTransfer({
@@ -825,10 +830,8 @@ function timelineInfoEdit(field, anchor) {
   else timelineInfoEditor.show(field, anchor);
 }
 const TIMELINE_NOTE_GAP = 40;
-// New Timeline note: dated today, placed right of the existing notes so it never overlaps one.
-async function timelineAddNote() {
-  if (home || feedback.state || layoutPreview || !(await guardDraft())) return;
-  const view = store.activeView;
+// Right of the existing notes so a new Timeline note never overlaps one.
+function timelineNoteSpot(view) {
   const rootCards = scopedProject(store.project, null).cards;
   const right = rootCards.reduce((edge, card) => {
     const { position, size } = geometry(store.project, card, view);
@@ -838,13 +841,16 @@ async function timelineAddNote() {
     (edge, card) => Math.min(edge, geometry(store.project, card, view).position.y),
     Infinity,
   );
-  const card = newCard(
-    {
-      x: rootCards.length ? right + TIMELINE_NOTE_GAP : 0,
-      y: Number.isFinite(top) ? top : 0,
-    },
-    t('newCard'),
-  );
+  return {
+    x: rootCards.length ? right + TIMELINE_NOTE_GAP : 0,
+    y: Number.isFinite(top) ? top : 0,
+  };
+}
+// New Timeline note: dated today.
+async function timelineAddNote() {
+  if (home || feedback.state || layoutPreview || !(await guardDraft())) return;
+  const view = store.activeView;
+  const card = newCard(timelineNoteSpot(view), t('newCard'));
   if (
     !change((p) => {
       p.cards.push(card);
@@ -2502,15 +2508,16 @@ async function createPaletteNode(option, point, file) {
   if (overviewBlocked()) return;
   if (detailOpen || home || layoutPreview || feedback.state || !(await guardDraft())) return;
   const snapshot = store.project,
-    view = store.activeView;
+    view = store.activeView,
+    startView = currentView(),
+    onTimeline = timelineActive;
   const size = option.shape
     ? resizeShape(option.shape, 240, 160)
     : option.kind === 'card'
       ? { ...DEFAULT_CARD_SIZE }
       : { width: 260, height: option.kind === 'text' ? 80 : 190 };
-  const center = point ? adapter.graphPoint(point.x, point.y) : adapter.center();
   const card = newCard(
-    { x: center.x - size.width / 2, y: center.y - size.height / 2 },
+    onTimeline ? timelineNoteSpot(view) : paletteTopLeft(point, size),
     t(
       option.shape ||
         { card: 'newCard', text: 'kindText', image: 'kindImage', 'image-text': 'kindImageText' }[
@@ -2534,6 +2541,7 @@ async function createPaletteNode(option, point, file) {
         home ||
         store.project !== snapshot ||
         store.activeView !== view ||
+        currentView() !== startView ||
         detailOpen ||
         layoutPreview ||
         feedback.state
@@ -2561,6 +2569,7 @@ async function createPaletteNode(option, point, file) {
         setGeometry(p, card.id, view, 'position', card.position);
         setGeometry(p, card.id, view, 'size', size);
       }
+      if (onTimeline) setSchedule(p.cards.at(-1), { start: todayKey() });
     })
   )
     return;
@@ -2568,7 +2577,48 @@ async function createPaletteNode(option, point, file) {
   draft = null;
   draftOriginal = null;
   render();
-  adapter.cards.get(card.id)?.focus();
+  if (onTimeline) {
+    timeline.reveal(card.id);
+    timeline.element(card.id, 'title')?.focus({ preventScroll: true });
+  } else adapter.cards.get(card.id)?.focus();
+}
+// Top-left of a new palette node centred on the drop point, or on the viewport centre.
+function paletteTopLeft(point, size) {
+  const center = point ? adapter.graphPoint(point.x, point.y) : adapter.center();
+  return { x: center.x - size.width / 2, y: center.y - size.height / 2 };
+}
+// One commit: a default note plus a new group holding it, so one Undo removes both.
+async function createPaletteGroup(point) {
+  if (overviewBlocked()) return;
+  if (detailOpen || home || layoutPreview || feedback.state || !(await guardDraft())) return;
+  if (boardScope !== null) {
+    toast('timelineGroupBoardOnly');
+    return;
+  }
+  const view = store.activeView,
+    onTimeline = timelineActive,
+    groupId = newId('group');
+  const card = newCard(
+    onTimeline ? timelineNoteSpot(view) : paletteTopLeft(point, DEFAULT_CARD_SIZE),
+    t('newCard'),
+  );
+  if (
+    !change((p) => {
+      p.cards.push(card);
+      setGeometry(p, card.id, 'mind', 'size', card.size);
+      if (view === 'mind') setGeometry(p, card.id, 'mind', 'position', card.position);
+      if (onTimeline) setSchedule(p.cards.at(-1), { start: todayKey() });
+      createGroup(p, { id: groupId, title: t('newGroup'), cardIds: [card.id] });
+    })
+  )
+    return;
+  selection = { kind: 'card', id: card.id };
+  draft = null;
+  draftOriginal = null;
+  render();
+  if (onTimeline) timeline.reveal(card.id);
+  // Cancelling keeps the note and group already committed; say so and how to remove them.
+  if ((await editGroup(groupId)) === false) toast('timelineGroupCreatedUndo');
 }
 
 async function addCard() {

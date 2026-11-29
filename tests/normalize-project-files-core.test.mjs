@@ -87,7 +87,7 @@ test('timeline action is skipped when the Timeline is off', () => {
   assert.equal(result.report.actions[0].reason, 'timelineOff');
 });
 
-test('convertMind creates Timeline groups and leaves note text and cards unchanged', () => {
+test('convertMind creates no Timeline groups and leaves note text and cards unchanged', () => {
   const input = serialize(stage(text(base())).project);
   assert.deepEqual(timelineGroups(stage(input).project).groups, []);
   const result = normalizeProject(input, [{ type: 'convertMind', rootId: 'root' }]);
@@ -97,9 +97,8 @@ test('convertMind creates Timeline groups and leaves note text and cards unchang
   assert.deepEqual(after.cards, before.cards);
   assert.equal(after.extensions[MIND].rootId, 'root');
   assert.ok(after.extensions['card-atlas:views'].mindMap.positions.a);
-  const groups = timelineGroups(stage(result.text).project).groups;
-  assert.ok(groups.length > 0);
-  assert.deepEqual(groups[0].memberIds.sort(), ['b', 'c']);
+  assert.equal(after.extensions['card-atlas:groups'], undefined);
+  assert.deepEqual(timelineGroups(stage(result.text).project).groups, []);
   after.relations.forEach((r, i) => {
     const { extensions, ...rest } = r;
     const oldRest = { ...before.relations[i] };

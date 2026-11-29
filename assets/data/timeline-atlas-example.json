@@ -22,7 +22,7 @@
       ],
       "position": {
         "x": 0,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -199,7 +199,7 @@
       ],
       "position": {
         "x": 380,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -275,7 +275,7 @@
       ],
       "position": {
         "x": 380,
-        "y": 800
+        "y": 1120
       },
       "size": {
         "width": 260,
@@ -719,7 +719,7 @@
       ],
       "position": {
         "x": 760,
-        "y": 600
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -795,7 +795,7 @@
       ],
       "position": {
         "x": 1140,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -954,7 +954,7 @@
       ],
       "position": {
         "x": 1520,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -965,7 +965,7 @@
         "textColor": "#23332D",
         "borderColor": "#B8B488"
       },
-      "content": "Review chéo kiến trúc\nHai lượt\nMỗi lượt là một note con có ngày riêng, Timeline gom chúng thành một nhóm lồng nhau.",
+      "content": "Review chéo kiến trúc\nHai lượt\nMỗi lượt là một note con có ngày riêng; ba note nằm trong nhóm con “Review chéo” bên trong nhóm giai đoạn.",
       "extensions": {
         "card-atlas:typography": {
           "title": {
@@ -997,7 +997,7 @@
               "tag": "p",
               "attributes": {},
               "children": [
-                "Mỗi lượt là một note con có ngày riêng, Timeline gom chúng thành một nhóm lồng nhau."
+                "Mỗi lượt là một note con có ngày riêng; ba note nằm trong nhóm con “Review chéo” bên trong nhóm giai đoạn."
               ]
             }
           ]
@@ -1021,7 +1021,7 @@
       ],
       "position": {
         "x": 1900,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -1101,7 +1101,7 @@
       ],
       "position": {
         "x": 2280,
-        "y": 400
+        "y": 560
       },
       "size": {
         "width": 260,
@@ -1182,7 +1182,7 @@
       ],
       "position": {
         "x": 760,
-        "y": 800
+        "y": 1120
       },
       "size": {
         "width": 260,
@@ -1258,7 +1258,7 @@
       ],
       "position": {
         "x": 1140,
-        "y": 800
+        "y": 1120
       },
       "size": {
         "width": 260,
@@ -1335,7 +1335,7 @@
       ],
       "position": {
         "x": 1520,
-        "y": 800
+        "y": 1120
       },
       "size": {
         "width": 260,
@@ -1421,7 +1421,7 @@
       ],
       "position": {
         "x": 0,
-        "y": 800
+        "y": 1120
       },
       "size": {
         "width": 260,
@@ -1494,7 +1494,7 @@
     {
       "id": "ta-guide",
       "title": "Thử nhanh",
-      "summary": "Sáu thao tác để khám phá Timeline, board con và Xem tất cả.",
+      "summary": "Bảy thao tác để khám phá Timeline, nhóm, board con và Xem tất cả.",
       "type": "note",
       "tags": [
         "hướng-dẫn"
@@ -1512,7 +1512,7 @@
         "textColor": "#23332D",
         "borderColor": "#B8B488"
       },
-      "content": "Thử nhanh\nSáu thao tác thử\nTrên Timeline, mở danh sách \"Tất cả trạng thái\" / \"All statuses\", chọn \"Bị chặn\" / \"Blocked\", rồi chọn lại \"Tất cả trạng thái\" / \"All statuses\" để bỏ lọc.\nBấm chip nhóm \"Giai đoạn 2 · Thực hành\" để làm nổi bật các note của nhóm, rồi bấm \"Tất cả\" / \"All\" để bỏ làm nổi bật.\nBấm \"Mở board\" / \"Open board\" ở note \"Thiết kế API\", rồi bấm nút \"Mind Map\" trên thanh công cụ để xem sơ đồ các quyết định.\nBấm \"Timeline\" ở dòng đường dẫn phía trên tiêu đề board (hoặc nút Timeline trên thanh công cụ) để trở về.\nBấm \"Xem tất cả\" / \"View all\" để thấy mọi board con cạnh nhau.\nBấm tiêu đề Timeline để sửa tên và mô tả, rồi bấm \"Áp dụng\" / \"Apply\".",
+      "content": "Thử nhanh\nBảy thao tác thử\nTrên Timeline, mở danh sách \"Tất cả trạng thái\" / \"All statuses\", chọn \"Bị chặn\" / \"Blocked\", rồi chọn lại \"Tất cả trạng thái\" / \"All statuses\" để bỏ lọc.\nBấm chip nhóm \"Giai đoạn 2 · Thực hành\" để làm nổi bật các note của nhóm, rồi bấm \"Tất cả\" / \"All\" để bỏ làm nổi bật.\nBấm \"Note Board\" trên thanh công cụ: mỗi khung nhóm ngoài cùng là một chip trên Timeline, nhóm con \"Review chéo\" chỉ là chú thích, và mũi tên từ \"Ý tưởng mở rộng\" vào nhóm \"Giai đoạn 3 · Dự án cuối\" làm note đó thành thành viên của nhóm. Mục \"Nhóm Timeline\" / \"Timeline group\" trong thư viện phần tử tạo một note trong nhóm mới.\nBấm \"Mở board\" / \"Open board\" ở note \"Thiết kế API\", rồi bấm nút \"Mind Map\" trên thanh công cụ để xem sơ đồ các quyết định.\nBấm \"Timeline\" ở dòng đường dẫn phía trên tiêu đề board (hoặc nút Timeline trên thanh công cụ) để trở về.\nBấm \"Xem tất cả\" / \"View all\" để thấy mọi board con cạnh nhau.\nBấm tiêu đề Timeline để sửa tên và mô tả, rồi bấm \"Áp dụng\" / \"Apply\".",
       "extensions": {
         "card-atlas:typography": {
           "title": {
@@ -1537,7 +1537,7 @@
               "tag": "h2",
               "attributes": {},
               "children": [
-                "Sáu thao tác thử"
+                "Bảy thao tác thử"
               ]
             },
             {
@@ -1556,6 +1556,13 @@
                   "attributes": {},
                   "children": [
                     "Bấm chip nhóm \"Giai đoạn 2 · Thực hành\" để làm nổi bật các note của nhóm, rồi bấm \"Tất cả\" / \"All\" để bỏ làm nổi bật."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Bấm \"Note Board\" trên thanh công cụ: mỗi khung nhóm ngoài cùng là một chip trên Timeline, nhóm con \"Review chéo\" chỉ là chú thích, và mũi tên từ \"Ý tưởng mở rộng\" vào nhóm \"Giai đoạn 3 · Dự án cuối\" làm note đó thành thành viên của nhóm. Mục \"Nhóm Timeline\" / \"Timeline group\" trong thư viện phần tử tạo một note trong nhóm mới."
                   ]
                 },
                 {
@@ -3688,10 +3695,59 @@
     "card-atlas:timeline": {
       "version": 1,
       "title": "Lộ trình học Kiến trúc phần mềm",
-      "description": "Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ nhánh Mind Map, board con có Mind Map và nhóm lồng nhau."
+      "description": "Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Mỗi khung nhóm ngoài cùng trên Note Board là một chip nhóm. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ khung nhóm trên board, board con có Mind Map và nhóm lồng nhau."
     },
     "card-atlas:groups": {
       "groups": [
+        {
+          "id": "ta-g-phase-1",
+          "title": "Giai đoạn 1 · Nền tảng",
+          "description": "Hiểu cách các hệ thống nói chuyện với nhau.",
+          "cardIds": [
+            "ta-phase-1",
+            "ta-p1-http",
+            "ta-p1-codebase",
+            "ta-p1-diagram"
+          ]
+        },
+        {
+          "id": "ta-g-phase-2",
+          "title": "Giai đoạn 2 · Thực hành",
+          "description": "Thiết kế API, dữ liệu và buổi review chéo.",
+          "cardIds": [
+            "ta-phase-2",
+            "ta-p2-api",
+            "ta-p2-data"
+          ]
+        },
+        {
+          "id": "ta-g-phase-3",
+          "title": "Giai đoạn 3 · Dự án cuối",
+          "description": "Viết tài liệu, cân nhắc bản di động và demo.",
+          "cardIds": [
+            "ta-phase-3",
+            "ta-p3-docs",
+            "ta-p3-mobile",
+            "ta-p3-demo"
+          ],
+          "links": [
+            {
+              "id": "ta-g-phase-3-link",
+              "source": "ta-later"
+            }
+          ]
+        },
+        {
+          "id": "ta-g-review",
+          "title": "Review chéo",
+          "description": "Hai lượt review nằm trong giai đoạn 2.",
+          "parentId": "ta-g-phase-2",
+          "cardIds": [
+            "ta-p2-review",
+            "ta-p2-review-a",
+            "ta-p2-review-b"
+          ]
+        },
         {
           "id": "ta-g-docs",
           "title": "Bộ tài liệu",
@@ -3824,71 +3880,71 @@
         "positions": {
           "ta-root": {
             "x": 0,
-            "y": 400
+            "y": 560
           },
           "ta-guide": {
             "x": 199.28388277184126,
-            "y": -221.77605140704543
+            "y": -61.77605140704543
           },
           "ta-later": {
             "x": 492.49216863520405,
-            "y": -52.49216863520422
+            "y": 107.50783136479578
           },
           "ta-phase-1": {
             "x": 661.7760514070454,
-            "y": 579.2838827718411
+            "y": 739.2838827718411
           },
           "ta-phase-2": {
             "x": -297.03134868762476,
-            "y": 976.4349115947402
+            "y": 1136.4349115947402
           },
           "ta-phase-3": {
             "x": -432.4921686352042,
-            "y": -52.49216863520405
+            "y": 107.50783136479595
           },
           "ta-p1-codebase": {
             "x": 988.8074000946704,
-            "y": 153.0883314476485
+            "y": 313.0883314476485
           },
           "ta-p1-diagram": {
             "x": 988.8074000946704,
-            "y": 666.9116685523511
+            "y": 826.9116685523511
           },
           "ta-p1-http": {
             "x": 731.8957315423193,
-            "y": 1111.895731542319
+            "y": 1271.895731542319
           },
           "ta-p2-api": {
             "x": 286.9116685523517,
-            "y": 1368.8074000946704
+            "y": 1528.8074000946704
           },
           "ta-p2-data": {
             "x": -226.9116685523507,
-            "y": 1368.8074000946704
+            "y": 1528.8074000946704
           },
           "ta-p2-review": {
             "x": -829.6431974581025,
-            "y": 906.3152314594671
+            "y": 1066.3152314594672
           },
           "ta-p3-demo": {
             "x": -928.8074000946705,
-            "y": 153.08833144764913
+            "y": 313.0883314476491
           },
           "ta-p3-docs": {
             "x": -671.8957315423193,
-            "y": -291.895731542319
+            "y": -131.89573154231903
           },
           "ta-p3-mobile": {
             "x": -226.91166855235116,
-            "y": -548.8074000946704
+            "y": -388.80740009467036
           },
           "ta-p2-review-a": {
             "x": -911.2992944494331,
-            "y": 1351.299294449435
+            "y": 1511.299294449435
           },
           "ta-p2-review-b": {
             "x": -1255.8387487822952,
-            "y": 754.5394543328623
+            "y": 914.5394543328623
           },
           "ta-p2-api-root": {
             "x": 380,
@@ -3912,7 +3968,7 @@
           },
           "ta-root-detail-components": {
             "x": 1358.8074000946704,
-            "y": -538.8074000946704
+            "y": -378.80740009467036
           }
         }
       }

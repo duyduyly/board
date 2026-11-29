@@ -2,7 +2,7 @@
   "version": "1.0",
   "metadata": {
     "title": "Timeline groups fixture",
-    "description": "Mind Map branch groups on the Timeline."
+    "description": "Project-board groups on the Timeline."
   },
   "canvas": {
     "zoom": 1,
@@ -610,6 +610,38 @@
     },
     "card-atlas:mind-map": {
       "rootId": "R"
+    },
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "grp-dev",
+          "title": "Development",
+          "description": "Build and ship the core features.",
+          "cardIds": ["G1", "m1", "m2", "m3"],
+          "links": [
+            {
+              "id": "lk-u2",
+              "source": "u2"
+            }
+          ]
+        },
+        {
+          "id": "grp-dev-test",
+          "title": "Dev testing",
+          "parentId": "grp-dev",
+          "cardIds": ["m4", "m5", "m6"]
+        },
+        {
+          "id": "grp-qa",
+          "title": "QA",
+          "cardIds": ["G2", "t1", "t2", "t3"]
+        },
+        {
+          "id": "grp-board",
+          "title": "Node board group",
+          "cardIds": ["o1"]
+        }
+      ]
     }
   }
 }

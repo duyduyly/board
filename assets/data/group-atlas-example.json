@@ -193,7 +193,7 @@
         "textColor": "#23332D",
         "borderColor": "#B8B488"
       },
-      "content": "Thử nhanh\nThử các thao tác nhóm ngay trên board này.\nGợi ý\nChọn từ hai note chưa có nhóm rồi bấm Tạo nhóm.\nThêm vào nhóm… đưa các note đang chọn vào một nhóm có sẵn; Bỏ khỏi nhóm đưa chúng ra. Trên từng note cũng có nút nhóm ở dải trạng thái: + để thêm vào nhóm, − để bỏ khỏi nhóm.\nKéo chấm nối của note rồi thả lên khung nhóm để vẽ mũi tên chỉ vào nhóm.\nSửa nhóm để đổi tên, thêm Mô tả ngắn hoặc bỏ mũi tên.\nRã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp.",
+      "content": "Thử nhanh\nThử các thao tác nhóm ngay trên board này.\nGợi ý\nChọn từ hai note chưa có nhóm rồi bấm Tạo nhóm.\nThêm vào nhóm… đưa các note đang chọn vào một nhóm có sẵn; Bỏ khỏi nhóm đưa chúng ra. Trên từng note cũng có nút nhóm ở dải trạng thái: + để thêm vào nhóm, − để bỏ khỏi nhóm.\nKéo chấm nối của note rồi thả lên khung nhóm để vẽ mũi tên chỉ vào nhóm.\nSửa nhóm để đổi tên, thêm Mô tả ngắn hoặc bỏ mũi tên.\nRã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp.\nKhi bật Timeline, mỗi nhóm ngoài cùng trên board dự án là một nhóm trên Timeline.",
       "extensions": {
         "card-atlas:typography": {
           "title": {
@@ -265,6 +265,13 @@
                   "attributes": {},
                   "children": [
                     "Rã nhóm giữ nguyên các note; nhóm lồng tối đa 3 cấp."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Khi bật Timeline, mỗi nhóm ngoài cùng trên board dự án là một nhóm trên Timeline."
                   ]
                 }
               ]

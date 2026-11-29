@@ -14,7 +14,11 @@ const TILE_LABELS = {
   },
 };
 const TIMELINE_TITLE = 'Lộ trình học Kiến trúc phần mềm';
-const PHASE_CHIPS = 4;
+const PHASE_CHIPS = [
+  'Giai đoạn 1 · Nền tảng',
+  'Giai đoạn 2 · Thực hành',
+  'Giai đoạn 3 · Dự án cuối',
+]; // outermost groups only; the Review subgroup has no chip
 
 const frames = (page) => page.locator('.group-frame[data-group-id]');
 const groupArrows = (page) => page.locator('.group-links path[data-link-id]');
@@ -62,9 +66,11 @@ test('timeline atlas opens on Timeline with group chips that dim and clear', asy
   await openTimelineAtlas(page);
   await expect(page.locator('.timeline-intro')).toContainText(TIMELINE_TITLE);
   await expect(page.locator('.timeline-groups')).toBeVisible();
-  await expect(chips(page)).toHaveCount(PHASE_CHIPS + 2); // All + groups + Ungrouped
+  await expect(chips(page)).toHaveCount(PHASE_CHIPS.length + 2); // All + groups + Ungrouped
   const phaseChips = page.locator('button.timeline-group-chip[data-timeline-group]');
-  await expect(phaseChips).toHaveCount(PHASE_CHIPS);
+  await expect(phaseChips).toHaveCount(PHASE_CHIPS.length);
+  for (const [i, title] of PHASE_CHIPS.entries())
+    await expect(phaseChips.nth(i)).toContainText(title);
   const all = page.locator('button.timeline-group-chip[data-timeline-group-kind="all"]');
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(

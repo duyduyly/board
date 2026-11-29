@@ -32,12 +32,12 @@
     #mind-view-banner,
     #mind-map-hint,
     #connect-hint,
-    #connection-preview,
-    #shape-library
+    #connection-preview
   ) {
   visibility: hidden;
 }
-.workspace.timeline-active #shape-library {
+/* Shapes do not apply to Timeline notes: keep only the content kinds in the library. */
+.workspace.timeline-active #shape-library :is(.kind-palette + h3, .shape-palette) {
   display: none;
 }
 /* Timeline's own title and purpose, top-left like the node board header (.board-scope). */
@@ -184,6 +184,7 @@
 /* No frame of its own: each chip floats on the strip beside the title card, lined up with the
    title row. Only the chips take clicks, so the gaps keep dragging the strip. */
 .timeline-groups {
+  position: relative;
   display: flex;
   flex: 0 1 auto;
   align-items: center;
@@ -205,6 +206,24 @@
   background: var(--surface);
   color: var(--muted);
   font-size: 12px;
+}
+/* Out of flow under the chips, so showing it never moves the chips, toolbar or strip. */
+.timeline-groups > .timeline-group-description {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  max-width: min(36rem, 100%);
+  margin: 0;
+  padding: 2px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .timeline-group-chips {
   display: flex;

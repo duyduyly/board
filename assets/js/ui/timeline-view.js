@@ -16,6 +16,7 @@ const TIMELINE_CREAM = '#FFF5D6';
 const DRAG_THRESHOLD = 4;
 const DRAG_IGNORE = 'button, a, input, select, textarea, summary, .timeline-card';
 
+const DESCRIPTION_ID = 'timeline-group-description';
 const ACTION_SELECTOR = '[data-timeline-action]';
 const TITLE_SELECTOR = '.timeline-title';
 // Parts a caller can focus again after an editor closes (see `element`).
@@ -148,6 +149,12 @@ export function createTimelineView({
     host.querySelector('.timeline-overview')
   );
 
+  // One line under the chips naming what the highlighted group is for; filled by applyHighlight.
+  const descriptionEl = node('p', 'timeline-group-description');
+  descriptionEl.id = DESCRIPTION_ID;
+  descriptionEl.hidden = true;
+  groupsEl?.append(descriptionEl);
+
   let filter = '';
   // Session only: null (All) | { kind: 'group', id } | { kind: 'ungrouped' }.
   /** @type {{ kind: 'group', id: string } | { kind: 'ungrouped' } | null} */
@@ -264,13 +271,13 @@ export function createTimelineView({
     }
   }
 
-  /** @param {string} kind @param {string} label @param {string} aria @param {number} [count] @param {string} [id] */
-  function groupChip(kind, label, aria, count, id) {
+  /** @param {string} kind @param {string} label @param {string} aria @param {number} [count] @param {string} [id] @param {string} [description] */
+  function groupChip(kind, label, aria, count, id, description) {
     const chip = actionButton('group', '', 'timeline-group-chip');
     chip.dataset.timelineGroupKind = kind;
     if (id) chip.dataset.timelineGroup = id;
     const name = node('span', 'timeline-group-name', label);
-    if (id) name.title = label;
+    if (id) chip.title = description ? `${label}\n${description}` : label;
     chip.append(name);
     if (count !== undefined) chip.append(node('span', 'timeline-group-count', String(count)));
     chip.setAttribute('aria-label', aria);
@@ -290,7 +297,7 @@ export function createTimelineView({
           name: group.title,
           count,
         });
-        chips.push(groupChip('group', group.title, aria, count, group.id));
+        chips.push(groupChip('group', group.title, aria, count, group.id, group.description));
       }
       if (ungrouped.length) {
         const count = ungrouped.length;
@@ -311,12 +318,16 @@ export function createTimelineView({
     if (highlight.kind === 'ungrouped') return new Set(groupData.ungrouped);
     const id = highlight.id;
     const group = groupData.groups.find((candidate) => candidate.id === id);
-    return new Set(group ? [id, ...group.memberIds] : []);
+    return new Set(group ? group.memberIds : []);
   }
 
   // Class toggles only, so changing the highlight never rebuilds the strip (CC-31).
   function applyHighlight() {
     const lit = highlightedIds();
+    const description =
+      highlight?.kind === 'group'
+        ? groupData.groups.find((group) => group.id === highlight.id)?.description || ''
+        : '';
     for (const chip of chipsEl?.querySelectorAll('.timeline-group-chip') || []) {
       const { timelineGroupKind: kind, timelineGroup: id } = /** @type {HTMLElement} */ (chip)
         .dataset;
@@ -324,7 +335,12 @@ export function createTimelineView({
         ? kind === highlight.kind && (kind !== 'group' || id === /** @type {any} */ (highlight).id)
         : kind === 'all';
       chip.setAttribute('aria-pressed', String(pressed));
+      if (pressed && kind === 'group' && description)
+        chip.setAttribute('aria-describedby', DESCRIPTION_ID);
+      else chip.removeAttribute('aria-describedby');
     }
+    descriptionEl.textContent = description;
+    descriptionEl.hidden = !description;
     let visible = 0;
     const dim = (/** @type {HTMLElement} */ el, /** @type {string} */ id) => {
       el.classList.toggle('is-dimmed', !!lit && !lit.has(id));

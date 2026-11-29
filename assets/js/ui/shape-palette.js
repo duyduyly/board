@@ -6,8 +6,9 @@ const kindIcons = {
   text: 'M4 5V3h16v2M12 3v18M8 21h8',
   image: 'M3 4 21 3v18L3 20V4Zm0 12 6-6 5 5 3-3 4 5M16 8h.01',
   'image-text': 'M3 3h18v13H3V3Zm0 10 6-6 6 6 3-3 3 3M4 20h16',
+  'timeline-group': 'M3 4h18v16H3V4Zm5 5h8v6H8V9Zm2 2h4',
 };
-export function createShapePalette({ host, region, onCreate, locked }) {
+export function createShapePalette({ host, region, onCreate, locked, groupLocked, onGroupLocked }) {
   const file = document.createElement('input');
   file.type = 'file';
   file.accept = 'image/png,image/jpeg,image/webp,image/gif';
@@ -15,9 +16,14 @@ export function createShapePalette({ host, region, onCreate, locked }) {
   host.after(file);
   let pending = null,
     renderedLocale = null,
-    renderedLocked = null;
+    renderedLocked = null,
+    renderedGroupLocked = null;
   const create = (option, point) => {
     if (locked()) return;
+    if (option.kind === 'timeline-group' && groupLocked()) {
+      onGroupLocked();
+      return;
+    }
     if (['image', 'image-text'].includes(option.kind)) {
       pending = { option, point };
       file.click();
@@ -43,7 +49,7 @@ export function createShapePalette({ host, region, onCreate, locked }) {
     try {
       const option = JSON.parse(value);
       if (
-        ['card', 'text', 'image', 'image-text'].includes(option.kind) &&
+        ['card', 'text', 'image', 'image-text', 'timeline-group'].includes(option.kind) &&
         (!option.shape || Object.hasOwn(shapes, option.shape))
       )
         create(
@@ -56,11 +62,13 @@ export function createShapePalette({ host, region, onCreate, locked }) {
   });
   function render() {
     const locale = getLocale(),
-      disabled = locked();
+      disabled = locked(),
+      blockedGroup = groupLocked();
     if (renderedLocale === locale) {
       if (renderedLocked !== disabled)
         for (const button of host.querySelectorAll('button')) button.disabled = disabled;
       renderedLocked = disabled;
+      if (renderedGroupLocked !== blockedGroup) syncGroupButton();
       return;
     }
     renderedLocale = locale;
@@ -79,6 +87,7 @@ export function createShapePalette({ host, region, onCreate, locked }) {
       ['card', 'kindCard'],
       ['text', 'kindText'],
       ['image-text', 'kindImageText'],
+      ['timeline-group', 'kindTimelineGroup'],
     ]) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -92,6 +101,7 @@ export function createShapePalette({ host, region, onCreate, locked }) {
       wire(button, { kind });
       host.querySelector('.kind-palette').append(button);
     }
+    syncGroupButton();
     for (const shape of Object.keys(shapes)) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -107,6 +117,15 @@ export function createShapePalette({ host, region, onCreate, locked }) {
       wire(button, { shape, kind: 'text' });
       host.querySelector('.shape-palette').append(button);
     }
+  }
+  // aria-disabled (not disabled) keeps the tooltip that explains why Timeline groups are unavailable.
+  function syncGroupButton() {
+    const button = host.querySelector('[data-palette-kind="timeline-group"]');
+    renderedGroupLocked = groupLocked();
+    if (!button) return;
+    if (renderedGroupLocked) button.setAttribute('aria-disabled', 'true');
+    else button.removeAttribute('aria-disabled');
+    button.title = t(renderedGroupLocked ? 'timelineGroupBoardOnly' : 'kindTimelineGroupHint');
   }
   function wire(button, option) {
     button.disabled = locked();
