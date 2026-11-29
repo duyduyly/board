@@ -342,7 +342,25 @@ export default {
   groupCardsMoved: 'Moved {count} notes from “{from}” to “{to}”. Press Ctrl+Z to undo.',
   groupCardsMovedOne: 'Moved {count} note from “{from}” to “{to}”. Press Ctrl+Z to undo.',
   groupRemoveCardFrom: 'Remove from group “{title}”',
-  groupAlreadyAssigned: 'A note already belongs to another group. Remove it from that group first.',
+  groupAlreadyAssigned:
+    'A note already belongs to another group. Select whole groups to wrap them in a parent group, or remove the note from its group first.',
+  groupWrap: 'Wrap in parent group',
+  groupWrapHint:
+    'Wrap the {count} selected groups (and notes at the same level) in a new parent group',
+  groupWrapHintOne: 'Wrap the selected group (and notes at the same level) in a new parent group',
+  groupWrapTimelineHint:
+    'Wrap the {count} selected groups (and notes at the same level) in a new parent group. On the Timeline the parent becomes one chip in place of these groups.',
+  groupWrapTimelineHintOne:
+    'Wrap the selected group (and notes at the same level) in a new parent group. On the Timeline the parent becomes one chip in place of this group.',
+  groupWrapPartial: 'To wrap a group, select all of its notes, including those in its subgroups.',
+  groupWrapLevel:
+    'The selected groups and notes must be at the same level: inside the same group, or outside every group.',
+  groupWrapTooDeep: 'Cannot wrap: groups would nest deeper than 3 levels.',
+  groupWrapCreatedUndo: 'Parent group created. Press Undo to separate the groups again.',
+  groupWrapTimelineDone:
+    'On the Timeline, “{title}” is now one chip in place of {count} groups; the groups inside are annotations.',
+  groupWrapTimelineDoneOne:
+    'On the Timeline, “{title}” is now one chip in place of {count} group; the group inside is an annotation.',
   edgeRoute: 'Connector route',
   routecurved: 'Curved',
   routestraight: 'Straight',
@@ -385,7 +403,7 @@ export default {
     'Select two or more ungrouped notes and choose Create group. Drag the frame title to move the group; pinned notes stay fixed. Edit to rename, add a short description shown under the title or remove members. Ungroup keeps all notes.',
   quickHelpGroupNest: 'Subgroups',
   quickHelpGroupNestBody:
-    'Select two or more notes that sit in the same group and choose Create group to make a subgroup; groups nest up to 3 levels. Inside group in the edit dialog moves a group under another parent. Dragging a parent frame moves every subgroup; Ungroup moves notes and subgroups up one level.',
+    'Select two or more notes that sit in the same group and choose Create group to make a subgroup; groups nest up to 3 levels. Inside group in the edit dialog moves a group under another parent. Dragging a parent frame moves every subgroup; Ungroup moves notes and subgroups up one level. Select whole groups at the same level (marquee around their frames) and press Wrap in parent group to add a group around them.',
   quickHelpGroupLinks: 'Arrows to a group',
   quickHelpGroupLinksBody:
     'Drag a note connector and drop it on a group frame (its title or an empty area) to draw an arrow to the group. With the keyboard: Enter on the connector, then Enter on the frame title. Uncheck an arrow in the edit dialog to remove it.',

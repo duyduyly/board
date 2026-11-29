@@ -212,3 +212,16 @@ Thư viện note (`#shape-library`) hiện trên Timeline: bấm một mục th�
 - Test: `gallery-visibility-core.test.mjs`, `gallery-hidden.spec.mjs`, `best-practice-examples.spec.mjs`, `best-practice-i18n-core.test.mjs` và các `*-example-core.test.mjs` của từng example.
 
 Prompt ChatGPT (E075): menu ? có 2 mục sao chép prompt — "sắp xếp lại theo best practice" (`docs/project-restructure-prompt.md`, Timeline chỉ khi có ngày thật) và "sắp xếp lại có Timeline" (`docs/project-timeline-prompt.md`, luôn bật Timeline, 2–5 nhóm giai đoạn ngoài cùng, không bịa ngày). Sửa nguồn trong `docs/` rồi chạy `npm run sync:prompt`; app chỉ đọc `assets/data/`. Test: restructure-prompt-core, restructure-prompt.spec.
+
+## E076 — Gộp nhóm thành nhóm cha
+
+Đọc `wordspace/tasks/35_wrap_groups_into_parent/planner/plan.md` (D1–D7, Q1–Q5) khi sửa. Không đổi contract JSON 1.0.
+
+- Phát hiện (`wrapGroupsPlan`, thuần): vùng chọn gồm trọn các nhóm cùng một cấp (kể cả nhóm con) cộng note rời ở cùng cấp đó. Thiếu note của nhóm → `groupWrapPartial`; lẫn nhiều cấp → `groupWrapLevel`; kết quả lồng quá 3 cấp → `groupWrapTooDeep`. Không có nhóm trọn vẹn → rơi về `newGroupParent` (tạo nhóm con như cũ).
+- Chọn trọn một nhóm phẳng duy nhất = gộp (nhóm cha nằm trên nó); chọn một phần nhóm vẫn tạo nhóm con.
+- Cùng nút "Tạo nhóm" đổi thành "Gộp thành nhóm cha" (`groupWrap`), không thêm control mới (CA-UX-08). Nhóm 1 note đơn lẻ không gộp được vì nút cần ≥2 note.
+- Một commit (một Undo) rồi mở group editor trên nhóm cha mới với tên được chọn sẵn (đặt tên = bước Undo thứ hai); Cancel → toast `groupWrapCreatedUndo` nhắc Undo. Link giữ nguyên trên các nhóm con.
+- Timeline: gộp các nhóm ngoài cùng thì nhóm cha là chip duy nhất (tooltip `groupWrapTimelineHint*` + toast `groupWrapTimelineDone*`). `timelineAffected` tính trong `app.js` (tránh import cycle).
+- Helper `graph/card-groups.js`: `wrapGroupsPlan`, `wrapGroups`.
+- Test: `wrap-groups-core.test.mjs`, `group-wrap-i18n-core.test.mjs`, `group-wrap.spec.mjs`, `group-wrap-timeline.spec.mjs`.
+Sau review E076: nút `group-create` khoá bằng `aria-disabled` (như group-add/remove), bấm khi khoá thì toast lý do; editor nhóm luôn focus và chọn sẵn `#group-name` (kể cả màn ≤ 800px cao); gộp xong bỏ chọn và đưa focus về khung nhóm cha mới (fallback nút Fit, không bao giờ `body`); toast gộp hiện ở trên. Đề xuất ngoài phạm vi: Fit chừa chỗ cho thanh chọn.

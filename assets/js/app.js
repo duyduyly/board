@@ -13,6 +13,7 @@ import {
   setEdgeMode,
 } from './graph/edge-routing.js';
 import { enableAutoRoutes } from './graph/auto-routing.js';
+import { timelineGroups } from './graph/timeline-groups.js';
 import { createGroupEditor } from './ui/group-editor.js';
 import {
   removeGroup,
@@ -20,6 +21,8 @@ import {
   addGroupLink,
   groupLinkIssue,
   newGroupParent,
+  wrapGroupsPlan,
+  wrapGroups,
   updateGroup,
   cardGroups,
   groupOfCard,
@@ -1534,11 +1537,18 @@ function render() {
   $('#selection-count').textContent = t('selectedCardsCount', { count: selectedCards.size });
   const createGroupButton = $('[data-action=group-create]');
   createGroupButton.hidden = selectedCards.size < 2;
-  // Notes that all sit directly in one group form a subgroup of it.
-  const place = selectedCards.size ? newGroupParent(store.project, [...selectedCards]) : {};
-  createGroupButton.disabled = Boolean(place.issue) || boardOverview;
+  // Whole groups in the selection get a new parent; notes that all sit directly in one group form a subgroup of it.
+  const { wrap, place } = groupCreatePlan();
+  const wrapping = Boolean(wrap && !wrap.issue);
+  createGroupButton.dataset.i18n = wrapping ? 'groupWrap' : 'groupCreate';
+  // aria-disabled keeps the button focusable so the reason in its title/toast stays reachable.
+  createGroupButton.setAttribute('aria-disabled', String(Boolean(place.issue) || boardOverview));
   createGroupButton.title = t(
-    place.issue || (place.parentId ? 'groupCreateSubgroup' : 'groupCreate'),
+    boardOverview
+      ? 'boardOverviewLocked'
+      : place.issue ||
+          (wrapping ? wrapHintKey(wrap) : place.parentId ? 'groupCreateSubgroup' : 'groupCreate'),
+    wrapping ? { count: wrap.groupIds.length } : undefined,
   );
   $('#mind-map-tools').hidden = timelineActive || store.activeView !== 'mind';
   $('#layout-preview-bar').hidden = !layoutPreview;
@@ -2625,6 +2635,62 @@ async function createPaletteGroup(point) {
   if ((await editGroup(groupId)) === false) toast('timelineGroupCreatedUndo');
 }
 
+// Whole groups in the selection get a new parent; otherwise the notes form a (sub)group.
+function groupCreatePlan() {
+  const ids = [...selectedCards];
+  const wrap = ids.length > 1 ? wrapGroupsPlan(store.project, ids) : null;
+  return { wrap, place: wrap || (ids.length ? newGroupParent(store.project, ids) : {}) };
+}
+
+// Timeline chips are the outermost groups, so wrapping top-level groups replaces them with one chip.
+function wrapAffectsTimeline(plan) {
+  return (
+    hasTimeline(store.project) &&
+    boardScope === null &&
+    plan.parentId === null &&
+    timelineGroups(store.project).groups.some((group) => plan.groupIds.includes(group.id))
+  );
+}
+
+function wrapHintKey(plan) {
+  const suffix = plan.groupIds.length === 1 ? 'One' : '';
+  return (wrapAffectsTimeline(plan) ? 'groupWrapTimelineHint' : 'groupWrapHint') + suffix;
+}
+
+// One commit wraps the groups; naming the new parent is a second step, so Cancel keeps the wrap.
+async function wrapSelectedGroups() {
+  if (layoutPreview || feedback.state || overviewBlocked() || adapter.callbacks.groupLocked())
+    return;
+  const ids = [...selectedCards],
+    plan = wrapGroupsPlan(store.project, ids);
+  if (!plan || plan.issue) return;
+  const id = newId('group'),
+    onTimeline = wrapAffectsTimeline(plan);
+  if (!change((p) => wrapGroups(p, ids, { id, title: t('newGroup') }))) return;
+  render();
+  const saved = await editGroup(id);
+  // The old selection would offer another wrap, so clear it and hand focus to the new group.
+  selectMany([]);
+  focusGroupFrame(id);
+  if (saved === false) toast('groupWrapCreatedUndo', { position: 'top' });
+  else if (onTimeline) {
+    const title = cardGroups(store.project).find((group) => group.id === id)?.title ?? '';
+    toast(plan.groupIds.length === 1 ? 'groupWrapTimelineDoneOne' : 'groupWrapTimelineDone', {
+      position: 'top',
+      params: { title, count: plan.groupIds.length },
+    });
+  }
+}
+
+// Focus the group's frame control when it is on screen, else a stable toolbar control (never body).
+function focusGroupFrame(groupId) {
+  const frame = document.querySelector('.group-frame[data-group-id="' + groupId + '"]');
+  const target =
+    frame?.querySelector('.group-frame-handle[tabindex="0"], [data-group-action=edit]') ||
+    $('[data-action=fit]');
+  target?.focus({ preventScroll: true });
+}
+
 async function addCard() {
   if (overviewBlocked() || !(await guardDraft())) return;
   const pos = adapter.center(),
@@ -3609,7 +3675,12 @@ const actions = {
   'selection-download-json': () => exportSelectionJSON('download'),
   'group-create': () => {
     if (overviewBlocked()) return;
-    if (!adapter.callbacks.groupLocked()) editGroup(null, [...selectedCards]);
+    if (adapter.callbacks.groupLocked()) return;
+    const { wrap, place } = groupCreatePlan();
+    // An aria-disabled press explains the reason instead of acting.
+    if (place.issue) return toast(place.issue);
+    if (wrap && !wrap.issue) wrapSelectedGroups();
+    else editGroup(null, [...selectedCards]);
   },
   'group-add': () => {
     if (overviewBlocked() || adapter.callbacks.groupLocked() || layoutPreview) return;

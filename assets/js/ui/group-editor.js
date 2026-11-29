@@ -262,9 +262,13 @@ export function createGroupEditor({ dialog, toast, project, onApply }) {
       tip.textContent = t('groupMoveHint');
       host.append(status, tip);
       refresh();
-      // Select the name on open so typing replaces the placeholder; the dialog moves focus after the
-      // body is built, so also select when focus actually arrives.
-      name.addEventListener('focus', () => name.select(), { once: true });
+      // The body is built before the dialog opens, and a scrollable .modal-body can take the default
+      // focus, so focus the name once the dialog is open and select it so typing replaces the placeholder.
+      Promise.resolve().then(() => {
+        if (!name.isConnected) return;
+        name.focus({ preventScroll: true });
+        name.select();
+      });
       return host;
     };
     const choice = await dialog(group ? 'groupEdit' : 'groupCreate', body, [

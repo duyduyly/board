@@ -338,7 +338,24 @@ export default {
   groupCardsMoved: 'Đã chuyển {count} note từ “{from}” về “{to}”. Nhấn Ctrl+Z để hoàn tác.',
   groupCardsMovedOne: 'Đã chuyển {count} note từ “{from}” về “{to}”. Nhấn Ctrl+Z để hoàn tác.',
   groupRemoveCardFrom: 'Bỏ khỏi nhóm “{title}”',
-  groupAlreadyAssigned: 'Note đã thuộc nhóm khác. Bỏ note khỏi nhóm cũ trước khi tạo nhóm mới.',
+  groupAlreadyAssigned:
+    'Note đã thuộc nhóm khác. Chọn trọn các nhóm để gộp thành nhóm cha, hoặc bỏ note khỏi nhóm cũ trước.',
+  groupWrap: 'Gộp thành nhóm cha',
+  groupWrapHint: 'Gộp {count} nhóm đang chọn (và các note cùng cấp) vào một nhóm cha mới',
+  groupWrapHintOne: 'Gộp {count} nhóm đang chọn (và các note cùng cấp) vào một nhóm cha mới',
+  groupWrapTimelineHint:
+    'Gộp {count} nhóm đang chọn (và các note cùng cấp) vào một nhóm cha mới. Trên Timeline, nhóm cha sẽ là một chip thay cho các nhóm này.',
+  groupWrapTimelineHintOne:
+    'Gộp {count} nhóm đang chọn (và các note cùng cấp) vào một nhóm cha mới. Trên Timeline, nhóm cha sẽ là một chip thay cho nhóm này.',
+  groupWrapPartial: 'Chỉ gộp được nhóm khi chọn đủ mọi note của nhóm, kể cả nhóm con.',
+  groupWrapLevel:
+    'Các nhóm và note đang chọn phải cùng cấp: cùng nằm trong một nhóm, hoặc cùng ở ngoài mọi nhóm.',
+  groupWrapTooDeep: 'Không gộp được: nhóm sẽ lồng quá 3 cấp.',
+  groupWrapCreatedUndo: 'Đã gộp thành nhóm cha. Bấm Hoàn tác để tách lại.',
+  groupWrapTimelineDone:
+    'Trên Timeline, “{title}” giờ là một chip thay cho {count} nhóm; các nhóm bên trong chỉ còn là chú thích.',
+  groupWrapTimelineDoneOne:
+    'Trên Timeline, “{title}” giờ là một chip thay cho {count} nhóm; nhóm bên trong chỉ còn là chú thích.',
   edgeRoute: 'Kiểu đường nối',
   routecurved: 'Đường cong',
   routestraight: 'Đường thẳng',
@@ -381,7 +398,7 @@ export default {
     'Chọn từ hai note chưa có nhóm rồi bấm Tạo nhóm. Kéo tên khung để di chuyển cả nhóm; note ghim đứng yên. Sửa nhóm để đổi tên, thêm mô tả ngắn hiện dưới tên khung hoặc bỏ thành viên. Rã nhóm giữ nguyên các note.',
   quickHelpGroupNest: 'Nhóm con',
   quickHelpGroupNestBody:
-    'Chọn từ hai note đang cùng nằm trong một nhóm rồi bấm Tạo nhóm để tạo nhóm con; nhóm lồng tối đa 3 cấp. Ô Nằm trong nhóm trong Sửa nhóm chuyển nhóm sang nhóm cha khác. Kéo khung cha kéo theo mọi nhóm con; Rã nhóm đưa note và nhóm con lên một cấp.',
+    'Chọn từ hai note đang cùng nằm trong một nhóm rồi bấm Tạo nhóm để tạo nhóm con; nhóm lồng tối đa 3 cấp. Ô Nằm trong nhóm trong Sửa nhóm chuyển nhóm sang nhóm cha khác. Kéo khung cha kéo theo mọi nhóm con; Rã nhóm đưa note và nhóm con lên một cấp. Chọn trọn vài nhóm cùng cấp (quét vùng chọn quanh các khung) rồi bấm Gộp thành nhóm cha để thêm một nhóm bên ngoài chúng.',
   quickHelpGroupLinks: 'Mũi tên vào nhóm',
   quickHelpGroupLinksBody:
     'Kéo chấm nối của note rồi thả lên khung nhóm (tên hoặc vùng trống) để vẽ mũi tên chỉ vào nhóm. Bằng bàn phím: Enter ở chấm nối, rồi Enter ở tên khung. Bỏ chọn mũi tên trong Sửa nhóm để xóa.',

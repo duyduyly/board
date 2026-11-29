@@ -120,6 +120,77 @@ export function createGroup(project, group) {
   project.extensions[GROUPS].groups.push(added);
 }
 
+/** Direct owner group id of every grouped note. */
+function ownerMap(project) {
+  return new Map(cardGroups(project).flatMap((g) => g.cardIds.map((id) => [id, g.id])));
+}
+
+/** Issue for the notes in `ids` that sit outside every wrapped group, or null when all are in `parentId`. */
+function looseNotesIssue(ids, owners, parentId) {
+  for (const id of ids) {
+    const owner = owners.get(id) ?? null;
+    if (owner === parentId) continue;
+    return owner === null ? 'groupWrapLevel' : 'groupWrapPartial';
+  }
+  return null;
+}
+
+/**
+ * What wrapping the selection in a new parent group would do: the whole groups (those whose every
+ * note, subgroups included, is selected and whose own parent is not) plus the loose notes beside
+ * them. Null when no selected note is grouped, so callers fall back to `newGroupParent`.
+ * @returns {{ parentId: string | null, groupIds: string[], cardIds: string[] }
+ *   | { issue: 'groupWrapPartial' | 'groupWrapLevel' | 'groupWrapTooDeep' } | null}
+ */
+export function wrapGroupsPlan(project, ids) {
+  const owners = ownerMap(project);
+  if (!ids.some((id) => owners.has(id))) return null;
+  const selected = new Set(ids);
+  const { byId } = groupTree(project);
+  const whole = new Set(
+    cardGroups(project)
+      .filter((g) => {
+        const cards = groupCardIds(project, g.id);
+        return cards.length && cards.every((id) => selected.has(id));
+      })
+      .map((g) => g.id),
+  );
+  const top = cardGroups(project).filter((g) => whole.has(g.id) && !whole.has(g.parentId));
+  if (!top.length) return null;
+  const parents = new Set(top.map((g) => (byId.has(g.parentId) ? g.parentId : null)));
+  if (parents.size !== 1) return { issue: 'groupWrapLevel' };
+  const [parentId] = parents;
+  const inside = new Set(top.flatMap((g) => groupCardIds(project, g.id)));
+  const cardIds = ids.filter((id) => !inside.has(id));
+  const issue = looseNotesIssue(cardIds, owners, parentId);
+  if (issue) return { issue };
+  const height = Math.max(...top.map((g) => groupHeight(project, g.id)));
+  if ((parentId ? groupDepth(project, parentId) : 0) + 1 + height > MAX_GROUP_DEPTH)
+    return { issue: 'groupWrapTooDeep' };
+  return { parentId, groupIds: top.map((g) => g.id), cardIds };
+}
+
+/**
+ * Wraps the selected whole groups (and loose notes beside them) in a new parent group inside a
+ * store command. Arrows stay on the groups they were drawn to.
+ * @returns {{ parentId: string | null, groupIds: string[], cardIds: string[] }} the applied plan
+ */
+export function wrapGroups(project, ids, { id, title }) {
+  const plan = wrapGroupsPlan(project, ids);
+  if (!plan) throw Error('groupWrapNone');
+  if (plan.issue) throw Error(plan.issue);
+  const groups = cardGroups(project);
+  const wrapper = { id, title, cardIds: [...plan.cardIds] };
+  if (plan.parentId) {
+    wrapper.parentId = plan.parentId;
+    const parent = groups.find((g) => g.id === plan.parentId);
+    parent.cardIds = parent.cardIds.filter((card) => !plan.cardIds.includes(card));
+  }
+  for (const group of groups) if (plan.groupIds.includes(group.id)) group.parentId = id;
+  groups.push(wrapper);
+  return plan;
+}
+
 /** Ungroups: the group's notes and subgroups move up one level; nothing is deleted. */
 export function removeGroup(project, id) {
   if (!project.extensions?.[GROUPS]) return;
