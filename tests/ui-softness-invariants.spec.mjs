@@ -237,9 +237,18 @@ const contrastOf = (locator) =>
   });
 
 // Colour transitions (added by later motion tasks) would make a mid-flight sample meaningless.
+// Infinite animations (the pixel cat) never finish, so only finite ones are awaited.
 const settle = (page) =>
   page.evaluate(() =>
-    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => {
+          a.finish(); // jump to the end state so a stalled frame loop cannot delay the sample
+          return a.finished.catch(() => undefined);
+        }),
+    ),
   );
 
 async function expectContrast(page, name, selector) {

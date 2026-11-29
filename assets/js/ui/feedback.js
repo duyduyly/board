@@ -1,15 +1,25 @@
 import { query as $ } from '../common/dom.js';
 import { escapeHTML as esc } from '../common/html.js';
 import { t } from '../i18n/index.js';
+const TOAST_MS = 5000;
+const TOAST_MAX_MS = 10000;
+const TOAST_FREE_CHARS = 80;
+const TOAST_MS_PER_EXTRA_CHAR = 60;
+// Reading time grows with the message: 5 s up to 80 characters, +60 ms per extra character, capped at 10 s.
+export function toastDuration(text) {
+  const extra = Math.max(0, text.length - TOAST_FREE_CHARS);
+  return Math.min(TOAST_MAX_MS, TOAST_MS + extra * TOAST_MS_PER_EXTRA_CHAR);
+}
 export function createFeedback() {
   let modalState = null,
     toastTimer = null;
-  function toast(key, { position = 'bottom', detail = null, params = {} } = {}) {
+  function toast(key, { position = 'bottom', detail = null, params = {}, duration = null } = {}) {
     clearTimeout(toastTimer);
-    $('#toast').textContent = t(key, params) + (detail ? ' ' + t(detail) : '');
+    const text = t(key, params) + (detail ? ' ' + t(detail) : '');
+    $('#toast').textContent = text;
     $('#toast').dataset.position = position;
     $('#toast').hidden = false;
-    toastTimer = setTimeout(() => ($('#toast').hidden = true), 5000);
+    toastTimer = setTimeout(() => ($('#toast').hidden = true), duration ?? toastDuration(text));
   }
   function dialog(titleKey, body, buttons) {
     if (modalState) throw Error('dialog already open');

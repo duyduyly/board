@@ -18,6 +18,8 @@ import { applyAppearance } from '../detail/appearance.js';
 import cytoscape from '../../vendor/cytoscape-entry.js';
 import { t, getLocale } from '../i18n/index.js';
 const ARRANGED_DRAG_SLOP = 4; // px of movement that counts as a drag attempt
+const FIT_PADDING = 65; // px margin kept around fitted content
+const FIT_TOOLS_GAP = 12; // px kept clear between fitted content and the selection toolbar
 const cid = (id) => 'c:' + id,
   rid = (id) => 'r:' + id;
 export class GraphAdapter {
@@ -669,11 +671,20 @@ export class GraphAdapter {
     this.cy.viewport({ zoom: v.zoom, pan: v.position });
     this.view();
   }
+  // Extra bottom margin so the selection toolbar (an overlay on the region) never covers fitted notes.
+  fitToolsReserve() {
+    const tools = document.getElementById('selection-tools');
+    if (!tools || tools.hidden) return 0;
+    const covered = this.region.getBoundingClientRect().bottom - tools.getBoundingClientRect().top;
+    return covered > 0 ? Math.max(0, covered + FIT_TOOLS_GAP - FIT_PADDING) : 0;
+  }
   fit() {
+    const reserve = this.fitToolsReserve();
     this.cy.resize();
     const visible = this.cy.elements().filter((e) => e.style('display') !== 'none');
     const frames = this.groupFrames.bounds();
-    if (frames.length && visible.nodes().length) {
+    const hasNodes = visible.nodes().length > 0;
+    if (hasNodes && (frames.length || reserve)) {
       const b = visible.boundingBox();
       const left = Math.min(b.x1, ...frames.map((f) => f.x)),
         top = Math.min(b.y1, ...frames.map((f) => f.y));
@@ -684,8 +695,8 @@ export class GraphAdapter {
         Math.max(
           0.1,
           Math.min(
-            (this.region.clientWidth - 130) / (right - left),
-            (this.region.clientHeight - 130) / (bottom - top),
+            (this.region.clientWidth - 2 * FIT_PADDING) / (right - left),
+            (this.region.clientHeight - 2 * FIT_PADDING - reserve) / (bottom - top),
           ),
         ),
       );
@@ -693,13 +704,13 @@ export class GraphAdapter {
         zoom,
         pan: {
           x: this.region.clientWidth / 2 - ((left + right) * zoom) / 2,
-          y: this.region.clientHeight / 2 - ((top + bottom) * zoom) / 2,
+          y: (this.region.clientHeight - reserve) / 2 - ((top + bottom) * zoom) / 2,
         },
       });
       this.view();
       return;
     }
-    if (visible.nodes().length) this.cy.fit(visible, 65);
+    if (hasNodes) this.cy.fit(visible, FIT_PADDING);
     else this.cy.viewport({ zoom: 1, pan: { x: 0, y: 0 } });
     this.view();
   }

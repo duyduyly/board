@@ -2632,7 +2632,8 @@ async function createPaletteGroup(point) {
   render();
   if (onTimeline) timeline.reveal(card.id);
   // Cancelling keeps the note and group already committed; say so and how to remove them.
-  if ((await editGroup(groupId)) === false) toast('timelineGroupCreatedUndo');
+  if ((await editGroup(groupId)) === false)
+    toast('timelineGroupCreatedUndo', { duration: LONG_TOAST_MS });
 }
 
 // Whole groups in the selection get a new parent; otherwise the notes form a (sub)group.
@@ -2657,6 +2658,8 @@ function wrapHintKey(plan) {
   return (wrapAffectsTimeline(plan) ? 'groupWrapTimelineHint' : 'groupWrapHint') + suffix;
 }
 
+const LONG_TOAST_MS = 8000; // explanations that also tell the user how to Undo need more reading time
+
 // One commit wraps the groups; naming the new parent is a second step, so Cancel keeps the wrap.
 async function wrapSelectedGroups() {
   if (layoutPreview || feedback.state || overviewBlocked() || adapter.callbacks.groupLocked())
@@ -2672,11 +2675,12 @@ async function wrapSelectedGroups() {
   // The old selection would offer another wrap, so clear it and hand focus to the new group.
   selectMany([]);
   focusGroupFrame(id);
-  if (saved === false) toast('groupWrapCreatedUndo', { position: 'top' });
+  if (saved === false) toast('groupWrapCreatedUndo', { position: 'top', duration: LONG_TOAST_MS });
   else if (onTimeline) {
     const title = cardGroups(store.project).find((group) => group.id === id)?.title ?? '';
     toast(plan.groupIds.length === 1 ? 'groupWrapTimelineDoneOne' : 'groupWrapTimelineDone', {
       position: 'top',
+      duration: LONG_TOAST_MS,
       params: { title, count: plan.groupIds.length },
     });
   }
