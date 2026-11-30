@@ -8,7 +8,6 @@ export function createCardOverviewEditor({
   current,
   onApply,
   fallback,
-  isShared = () => false,
   context = () => ({ draft: false, count: 0 }),
   onClose = () => {},
 }) {
@@ -244,7 +243,8 @@ export function createCardOverviewEditor({
       styles = Object.fromEntries(textFields.map((f) => [f, { ...textStyle(card, f) }]));
       baseColor = card.style.textColor;
       defaultTitleSize = appearance(card).titleFontSize;
-      shared.checked = isShared();
+      // Each open starts with the shared style off; nothing stays pending between opens.
+      shared.checked = false;
       initial = snapshot();
       error.hidden = true;
       syncLocale();

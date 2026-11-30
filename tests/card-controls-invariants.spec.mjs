@@ -204,7 +204,10 @@ const settle = (page) =>
       document
         .getAnimations()
         .filter((a) => Number.isFinite(a.effect.getComputedTiming().endTime))
-        .map((a) => a.finished.catch(() => undefined)),
+        .map((a) => {
+          a.finish(); // jump to the end state so a stalled frame loop cannot delay the measurement
+          return a.finished.catch(() => undefined);
+        }),
     ),
   );
 

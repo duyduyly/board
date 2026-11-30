@@ -35,6 +35,9 @@ test('dragging image and text to the canvas opens file selection and creates a n
   await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
   const region = page.locator('#canvas-region');
+  // Measure only after the example has rendered; boundingBox() is null while the canvas is hidden.
+  await expect(region).toBeVisible();
+  await expect(page.locator('.graph-card').first()).toBeVisible();
   const box = await region.boundingBox();
   const target = { x: box.width * 0.7, y: box.height * 0.7 };
   const chooser = page.waitForEvent('filechooser');

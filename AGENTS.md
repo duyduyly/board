@@ -138,7 +138,7 @@ User giao2026-10-15: đọc planning/inline-overview-plan.md và task E015. Popu
 
 ## E016 — Đồng nhất typography
 
-Đọc planning/uniform-overview-plan.md và E016 khi sửa bulk style. Đây là action cho mọi card hiện có, không profile mặc định cho card mới. Chỉ copy style, giữ chữ của các card khác; Canvas một command, Detail pending WeakMap theo draftOriginal, dirty/Cancel/opt-in recovery phải giữ intent. Apply/Fit validate toàn candidate và fail atomic, chỉ geometry activeview. Không ghi pending checkbox vào project JSON. Anchor popup dùng shared anchorDialog observer, không để locale/textarea đẩy actions khỏi viewport.
+Đọc planning/uniform-overview-plan.md và E016 khi sửa bulk style. Đây là action cho mọi card hiện có, không profile mặc định cho card mới. Chỉ copy style, giữ chữ của các card khác; Canvas một command, Detail không còn staged style pending (Apply trong Format dock commit ngay, profile truyền thẳng vào applyDraft; không lưu vào recovery snapshot). Apply/Fit validate toàn candidate và fail atomic, chỉ geometry activeview. Không ghi pending checkbox vào project JSON. Anchor popup dùng shared anchorDialog observer, không để locale/textarea đẩy actions khỏi viewport.
 
 ## E017 — Format/Edit UX
 

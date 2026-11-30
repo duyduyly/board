@@ -148,7 +148,6 @@ const READING_SCALES = [100, 112.5, 125, 140];
 let blockEditor = null;
 let blockEditorDraft = null;
 let pendingEditorRecovery = null;
-const uniformDrafts = new WeakMap();
 export const store = new ProjectStore();
 export let layoutPreview = null;
 let selection = null,
@@ -536,7 +535,6 @@ function draftDirty() {
     draft &&
     (blockEditor?.hasPending() ||
       Boolean(document.querySelector('#panel-body [data-hex-for]:invalid')) ||
-      uniformDrafts.has(draftOriginal) ||
       JSON.stringify(draft) !== JSON.stringify(draftOriginal) ||
       JSON.stringify(draftMindSize) !== JSON.stringify(originalMindSize))
   );
@@ -1172,7 +1170,6 @@ const overviewEditor = createCardOverviewEditor({
     ),
     count: store.project.cards.filter((c) => !isPinned(c)).length,
   }),
-  isShared: () => Boolean(draftOriginal && uniformDrafts.has(draftOriginal)),
   current: (id) =>
     isPinned(projectIndex(store.project).cards.get(id))
       ? null
@@ -1228,20 +1225,14 @@ const overviewEditor = createCardOverviewEditor({
     if (editing) {
       const previousDraft = draft;
       const previousMindSize = clone(draftMindSize);
-      const previousProfile = uniformDrafts.get(draftOriginal);
-      const hadProfile = uniformDrafts.has(draftOriginal);
-      if (shared) uniformDrafts.set(draftOriginal, profile);
-      else uniformDrafts.delete(draftOriginal);
       draft = project.cards[index];
       if (store.activeView === 'mind') draftMindSize = clone(geometry(project, draft, 'mind').size);
       const combined =
         tab === 'format' && !$('#format-inspector').hidden && inspector.active === 'text';
       if (combined) {
-        if (applyDraft()) return announceApplied(true);
+        if (applyDraft(profile)) return announceApplied(true);
         draft = previousDraft;
         draftMindSize = previousMindSize;
-        if (hadProfile) uniformDrafts.set(draftOriginal, previousProfile);
-        else uniformDrafts.delete(draftOriginal);
         updateStatus();
         return false;
       }
@@ -2345,7 +2336,7 @@ function renderPanelContent() {
   if ($('#duplicate')) $('#duplicate').onclick = duplicate;
   if ($('#delete')) $('#delete').onclick = deleteSelected;
 }
-function applyDraft() {
+function applyDraft(profile = null) {
   if (selectionLocked(store.project, selection)) {
     toast('pinnedCardLocked');
     return false;
@@ -2376,7 +2367,6 @@ function applyDraft() {
     JSON.stringify(draftMindSize) !== JSON.stringify(originalMindSize)
   )
     setGeometry(p, selection.id, 'mind', 'size', draftMindSize);
-  const profile = selection.kind === 'card' ? uniformDrafts.get(draftOriginal) : null;
   if (profile) {
     try {
       applyUniformStyles(
@@ -2864,7 +2854,6 @@ function recoverySnapshot() {
     draft: clone(draft),
     draftOriginal: clone(draftOriginal),
     editorSource: blockEditor?.recoveryState() || null,
-    uniformStyles: clone(uniformDrafts.get(draftOriginal) || null),
     tab,
     time: Date.now(),
   };
@@ -2953,8 +2942,6 @@ async function restoreRecovery() {
     selection?.kind === 'card' && draft?.extensions?.[DOCUMENT] && snapshot.tab === 'edit'
       ? snapshot.editorSource
       : null;
-  if (draftOriginal && snapshot.uniformStyles)
-    uniformDrafts.set(draftOriginal, clone(snapshot.uniformStyles));
   draftMindSize =
     snapshot.draftMindSize ||
     (selection?.kind === 'card' && entity()

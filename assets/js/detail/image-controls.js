@@ -49,11 +49,6 @@ export function createImageControls(onReplace) {
       }
     input.dataset.imageControl = key;
     label.append(caption, input);
-    // Keep the unfinished alignment control out of the UI until its Undo regression is resolved.
-    if (key === 'alignment') {
-      label.hidden = true;
-      label.style.display = 'none';
-    }
     root.append(label);
     fields[key] = { label, caption, input, translation };
   }
@@ -78,7 +73,9 @@ export function createImageControls(onReplace) {
     };
   fields.caption.input.onchange = () => {
     const caption = captionComponent();
-    if (caption) caption.components(escapeHTML(fields.caption.input.value));
+    const value = fields.caption.input.value;
+    // A repeated change event (for example on blur) must not register a new Undo step over the real one.
+    if (caption && caption.getEl()?.textContent !== value) caption.components(escapeHTML(value));
   };
   fields.fit.input.onchange = () => {
     if (!image) return;

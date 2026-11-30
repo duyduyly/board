@@ -1,6 +1,4 @@
 import { view as switchMapView } from './ui-driver.mjs';
-import { applyAndContinue } from './ui-driver.mjs';
-import { projectAction } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 async function start(page) {
   await page.goto('/?examples=all');
@@ -84,37 +82,4 @@ test('uniform Format draft is committed only by the combined Apply and Cancel di
     await expect(title).toHaveCSS('font-size', '23px');
   await page.locator('[data-action=undo]').first().click();
   await expect(source(page).locator('h3')).not.toHaveCSS('font-size', '23px');
-});
-
-test('opt-in recovery restores pending shared style without committing it early', async ({
-  page,
-}) => {
-  await start(page);
-  await source(page).locator('.card-open').click();
-  await page.locator('#panel-tabs button').nth(2).click();
-  await source(page).locator('h3').click();
-  await page.locator('#overview-size').fill('21');
-  await page.locator('#overview-uniform').check();
-  await page.locator('[data-overview-apply]').click();
-  await projectAction(page, 'recovery');
-  await page.locator('[data-choice=enable]').click();
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const { readRecovery } = await import('/assets/js/store/recovery.js');
-        return (await readRecovery())?.uniformStyles?.title?.fontSize;
-      }),
-    )
-    .toBe(21);
-  page.on('dialog', (d) => d.accept());
-  await page.reload();
-  await page.locator('[data-choice=restore]').click();
-  await page.locator('#panel-tabs button').nth(2).click();
-  await source(page).locator('h3').click();
-  await expect(page.locator('#overview-uniform')).toBeChecked();
-  await page.locator('[data-overview-cancel]').click();
-  await expect(source(page).locator('h3')).not.toHaveCSS('font-size', '21px');
-  await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
-  for (const title of await page.locator('.graph-card h3').all())
-    await expect(title).toHaveCSS('font-size', '21px');
 });
