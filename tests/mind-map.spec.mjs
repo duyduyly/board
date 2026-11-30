@@ -94,23 +94,37 @@ test('mixed nodes, image decode, Detail click and curves in both themes', async 
 test('switch preserves draft, geometry resize isolation and atomic undo', async ({ page }) => {
   await sample(page);
   const before = await data(page);
+  expect(before.view).toBe('mind');
   await format(page, 'english-overview');
-  await page.locator('input[name=width]').fill('300');
-  await view(page, 'mind');
-  await expect(page.locator('input[name=width]')).toHaveValue('260');
   await page.locator('input[name=width]').fill('340');
-  await view(page, 'card');
-  await expect(page.locator('input[name=width]')).toHaveValue('300');
-  await view(page, 'mind');
+  // CA-UX-01: a dirty draft is guarded on view switch; Cancel keeps both view and draft.
+  await page.locator('[data-map-view=card]').click();
+  await expect(page.locator('#modal')).toBeVisible();
+  await page.locator('[data-choice=cancel]').click();
+  await expect(page.locator('[data-map-view=mind]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('input[name=width]')).toHaveValue('340');
+  expect((await data(page)).history).toBe(before.history);
+  // Apply from the guard commits the Mind Map size; the guard consumes that click, so switch again.
+  await page.locator('[data-map-view=card]').click();
+  await page.locator('[data-choice=apply]').click();
+  await page.locator('[data-map-view=card]').click();
+  await expect(page.locator('[data-map-view=card]')).toHaveAttribute('aria-pressed', 'true');
+  // The card is still selected, so reopen Detail from the card like a keyboard user.
+  await page.locator('.graph-card[data-id=english-overview]').focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Format', exact: true }).click();
+  await expect(page.locator('input[name=width]')).not.toHaveValue('340');
+  await page.locator('input[name=width]').fill('300');
   await applyAndContinue(page, page.locator('.editor button[type=submit]'));
   const after = await data(page);
   expect(after.project.cards[0].size.width).toBe(300);
   expect(after.project.extensions['card-atlas:views'].mindMap.sizes['english-overview'].width).toBe(
     340,
   );
-  expect(after.history).toBe(before.history + 1);
-  await projectAction(page, 'undo');
+  expect(after.history).toBe(before.history + 2);
+  // The docked inspector hides the Detail tools, so undo from the toolbar.
+  await page.locator('[data-action=undo]').click();
+  await page.locator('[data-action=undo]').click();
   expect((await data(page)).project).toEqual(before.project);
 });
 test('view switch alone leaves model and history unchanged; export retains both viewport sets', async ({
@@ -134,9 +148,9 @@ test('view switch alone leaves model and history unchanged; export retains both 
   expect(output.errors).toEqual([]);
   expect(output.project.extensions['card-atlas:views'].mindMap.viewport).toBeTruthy();
 });
-test('cover picker style Apply Cancel and referenced attachment deletion guard', async ({
-  page,
-}) => {
+// The attachment-removal control and its cover-delete guard left the Edit tab when images moved into
+// the block editor (d828231), so only the cover picker style flow remains testable here.
+test('cover picker style Apply and Cancel', async ({ page }) => {
   await sample(page);
   await format(page);
   await page.locator('select[name=node-kind]').selectOption('image-text');
@@ -150,21 +164,15 @@ test('cover picker style Apply Cancel and referenced attachment deletion guard',
       'card-atlas:node'
     ].kind,
   ).toBe('image-text');
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.locator('[data-remove-image=cover]').click();
-  await expect(page.locator('#toast')).toContainText('Choose another cover');
-  await expect(page.locator('[data-remove-image=cover]')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Format', exact: true }).click();
+  await expect(page.locator('select[name=node-coverImageId]')).toHaveValue('cover');
   await page.locator('select[name=node-kind]').selectOption('text');
   await page.locator('select[name=node-coverImageId]').selectOption('');
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.locator('[data-remove-image=cover]').click();
   await applyAndContinue(page, page.locator('.editor button[type=submit]'));
-  expect(
-    (await data(page)).project.cards.find((c) => c.id === 'illustration').extensions[
-      'card-atlas:images'
-    ],
-  ).toBeUndefined();
+  const node = (await data(page)).project.cards.find((c) => c.id === 'illustration').extensions[
+    'card-atlas:node'
+  ];
+  expect(node.kind).toBe('text');
+  expect(node.coverImageId).toBeUndefined();
 });
 test('Root detach explicit atomic, relation invariants and delete undo', async ({ page }) => {
   await sample(page);
@@ -180,11 +188,16 @@ test('Root detach explicit atomic, relation invariants and delete undo', async (
   let state = await data(page);
   expect(state.project.extensions['card-atlas:mind-map'].rootId).toBe('english-s-use');
   expect(state.history).toBe(before.history + 1);
-  await projectAction(page, 'undo');
+  await page.locator('[data-action=undo]').click();
   expect((await data(page)).project).toEqual(before.project);
+  // Undo closes the dock; reopen the card's Detail to reach Delete.
+  await page.locator('.graph-card[data-id=english-s-use]').focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Format', exact: true }).click();
   await page.locator('#delete').click();
-  expect((await data(page)).project.cards.length).toBe(11);
-  await projectAction(page, 'undo');
+  expect((await data(page)).project.cards.length).toBe(12);
+  await expect(page.locator('#detail-panel')).not.toBeVisible();
+  await page.locator('[data-action=undo]').click();
   expect((await data(page)).project).toEqual(before.project);
 });
 test('Mind Map drag duplicate delete and Focus remain atomic', async ({ page }) => {
@@ -206,9 +219,9 @@ test('Mind Map drag duplicate delete and Focus remain atomic', async ({ page }) 
   );
   await projectAction(page, 'undo');
   await openRow(page, page.locator('.card-row[data-card-id=illustration]'));
-  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('button', { name: 'Format', exact: true }).click();
   await page.locator('#duplicate').click();
-  await expect(page.locator('.graph-card')).toHaveCount(13);
+  await expect(page.locator('.graph-card')).toHaveCount(14);
   const duplicate = await data(page);
   expect(duplicate.project.cards.at(-1).extensions['card-atlas:node'].kind).toBe('image');
   expect(
@@ -220,9 +233,9 @@ test('Mind Map drag duplicate delete and Focus remain atomic', async ({ page }) 
     y: before.project.extensions['card-atlas:views'].mindMap.positions.illustration.y + 36,
   });
   await page.locator('#delete').click();
-  await expect(page.locator('.graph-card')).toHaveCount(12);
-  await projectAction(page, 'undo');
   await expect(page.locator('.graph-card')).toHaveCount(13);
+  await projectAction(page, 'undo');
+  await expect(page.locator('.graph-card')).toHaveCount(14);
 });
 test('opt-in recovery restores Mind Map draft and geometry; disable removes storage', async ({
   page,
@@ -241,6 +254,8 @@ test('opt-in recovery restores Mind Map draft and geometry; disable removes stor
   await expect(page.locator('#map-view')).toHaveAttribute('data-active-view', 'mind');
   await expect(page.locator('input[name=width]')).toHaveValue('360');
   await discardDraft(page);
+  // The docked inspector stays open after Discard and hides the Detail tools; close it first.
+  await page.locator('#inspector-close').click();
   await projectAction(page, 'recovery');
   await page.locator('[data-choice=disable]').click();
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
@@ -263,6 +278,8 @@ test('relation branch validation rejects second parent; image connector stays at
     ].kind,
   ).toBe('reference');
   await discardDraft(page);
+  // The relation editor is a docked inspector that stays open after Discard; close it first.
+  await page.locator('#inspector-close').click();
   await openRow(page, page.locator('.card-row[data-card-id=illustration]'));
   await projectAction(page, 'focus');
   const before = await data(page);
@@ -281,7 +298,7 @@ test('relation branch validation rejects second parent; image connector stays at
   });
   await page.mouse.move(empty.x, empty.y, { steps: 8 });
   await page.mouse.up();
-  await expect(page.locator('.graph-card')).toHaveCount(13);
+  await expect(page.locator('.graph-card')).toHaveCount(14);
   const after = await data(page);
   expect(after.history).toBe(before.history + 1);
   expect(after.project.relations.length).toBe(before.project.relations.length + 1);

@@ -53,7 +53,7 @@ test('new Note paper is square in both views; imported cards retain geometry and
 }) => {
   await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await expect(page.locator('[data-map-view=card]')).toHaveText('Note Board');
   await page.locator('#locale').selectOption('en');
   await expect(page.locator('[data-map-view=card]')).toHaveText('Note Board');
@@ -65,17 +65,17 @@ test('new Note paper is square in both views; imported cards retain geometry and
     await switchMapView(page, view);
     await expect(page.locator('[data-palette-kind=card]')).toHaveText('Note paper');
     await page.locator('[data-palette-kind=card]').click();
-    await expect(page.locator('.graph-card')).toHaveCount(4);
-    const value = await page.evaluate(async () => {
+    await expect(page.locator('.graph-card')).toHaveCount(5);
+    const value = await page.evaluate(async (oldCount) => {
       const { store } = await import('/assets/js/app.js');
       const { geometry } = await import('/assets/js/graph/mind-map.js');
       const card = store.project.cards.at(-1);
       return {
         card,
         mind: geometry(store.project, card, 'mind').size,
-        old: store.project.cards.slice(0, 3),
+        old: store.project.cards.slice(0, oldCount),
       };
-    });
+    }, original.length);
     expect(value.old).toEqual(original);
     expect(value.card.size).toEqual({ width: 260, height: 260 });
     expect(value.mind).toEqual(value.card.size);
@@ -85,7 +85,7 @@ test('new Note paper is square in both views; imported cards retain geometry and
     else await expect(page.locator('[data-id="' + value.card.id + '"]')).toHaveClass(/mind-node/);
     await page.screenshot({ path: 'planning/design/new-note-' + view + '.png' });
     await page.keyboard.press('Control+z');
-    await expect(page.locator('.graph-card')).toHaveCount(3);
+    await expect(page.locator('.graph-card')).toHaveCount(4);
   }
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');

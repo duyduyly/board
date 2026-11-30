@@ -5,6 +5,7 @@ test('editor undo and redo change the draft independently of project history', a
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   const frame = page.frameLocator('#block-editor .gjs-frame');
   await expect(page.locator('#block-editor .gjs-frame')).toBeVisible();
   const history = await page.evaluate(
@@ -39,6 +40,7 @@ test('keyboard undo inside the editor does not undo the project', async ({ page 
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await expect(page.locator('#block-editor .gjs-frame')).toBeVisible();
   await page.locator('[data-block-label=blockParagraph]').click();
   const paragraph = page.frameLocator('#block-editor .gjs-frame').locator('p');
@@ -69,6 +71,7 @@ test('undo and redo inline formatting preserves the chosen result on Apply', asy
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -95,6 +98,7 @@ test('undo in the link address input stays in that input', async ({ page }) => {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();

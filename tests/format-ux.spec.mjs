@@ -1,6 +1,5 @@
 import { discardDraft } from './ui-driver.mjs';
 import { view as switchMapView } from './ui-driver.mjs';
-import { applyAndContinue } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 async function start(page) {
   await page.goto('/?examples=all');
@@ -30,21 +29,18 @@ test('contextual Format has sticky preview and one typography editor; tags stage
   }));
   expect(boxes.preview).toBeGreaterThanOrEqual(boxes.body - 1);
   await page.screenshot({ path: 'planning/design/format-ux-light.png' });
-  await page.locator('#panel-tabs button').nth(1).click();
+  await page.locator('#inspector-tabs button').nth(1).click();
   expect(await page.locator('#panel-body').evaluate((el) => el.scrollTop)).toBe(0);
-  await expect(page.locator('#edit-card-overview')).toBeVisible();
-  await page.locator('#edit-card-overview').click();
-  await expect(page.locator('[data-overview-apply]')).toHaveText('Cập nhật bản nháp');
+  await expect(page.locator('[data-overview-apply]')).toHaveText('Áp dụng thay đổi');
   await page.locator('#overview-tags').fill('important, grammar');
   await page.locator('[data-overview-apply]').click();
-  await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
   const tags = () =>
     page.evaluate(async () => {
       const { store } = await import('/assets/js/app.js');
       return store.project.cards.find((c) => c.id === 'card-user-service').tags;
     });
   expect(await tags()).toEqual(['important', 'grammar']);
-  await page.locator('[data-action=close]').click();
+  await page.locator('#inspector-close').click();
   await page.locator('[data-action=undo]').first().click();
   expect(await tags()).toEqual(['backend', 'user']);
   expect(errors).toEqual([]);
@@ -56,6 +52,8 @@ test('display context, integrated rounded preset, Auto Fit and responsive dark p
   await start(page);
   await page.locator('#panel-tabs button').nth(2).click();
   await page.locator('[name=appearance-sizeMode]').selectOption('fit');
+  await expect(page.locator('[name=width]')).toBeDisabled();
+  await page.locator('[name=appearance-sizeMode]').selectOption('manual');
   await page.locator('[name=width]').fill('320');
   await expect(page.locator('[name=appearance-sizeMode]')).toHaveValue('manual');
   await expect(page.locator('#format-card-preview .graph-card')).toHaveCSS('width', '320px');
@@ -73,10 +71,10 @@ test('display context, integrated rounded preset, Auto Fit and responsive dark p
       .locator('#format-card-preview .card-summary')
       .evaluate((el) => el.scrollHeight - el.clientHeight),
   ).toBeLessThanOrEqual(1);
-  await page.locator('#detail-theme').click();
+  await page.locator('#theme-toggle').click();
   await page.screenshot({ path: 'planning/design/format-ux-dark-1050.png' });
   await discardDraft(page);
-  await page.locator('[data-action=close]').click();
+  await page.locator('#inspector-close').click();
   await switchMapView(page, 'mind');
   await page.locator('.graph-card[data-id=card-user-service] .card-open').click();
   await page.locator('#panel-tabs button').nth(2).click();
@@ -97,18 +95,17 @@ test('frame reset preserves legacy font defaults and popup override', async ({ p
     buffer: Buffer.from(JSON.stringify(project)),
   });
   await page.locator('[data-choice=apply]').click();
-  await page.locator('.graph-card[data-id=card-user-service] .card-open').click();
+  await page.locator('.graph-card[data-id=card-user-service]').focus();
+  await page.keyboard.press('Enter');
   await page.locator('#panel-tabs button').nth(2).click();
   await page.locator('#format-card-preview h3').click();
   await expect(page.locator('[name=appearance-radius]')).toHaveValue('40');
   await expect(page.locator('#card-overview-editor')).not.toBeVisible();
   await page.locator('#reset-appearance').click();
   await expect(page.locator('#format-card-preview h3')).toHaveCSS('font-size', '24px');
-  await page.locator('#edit-card-overview').click();
+  await page.locator('#inspector-tabs button').nth(1).click();
   await page.locator('[data-overview-reset]').click();
   await page.locator('[data-overview-apply]').click();
-  await expect(page.locator('#format-card-preview h3')).toHaveCSS('font-size', '18px');
-  await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
   const data = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
     const { serialize, stage } = await import('/assets/js/json/validator.js');

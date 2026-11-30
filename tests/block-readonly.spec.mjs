@@ -10,6 +10,7 @@ test('HTML document can be viewed, image opened and edited again', async ({ page
   await page.locator('#panel-tabs button').nth(1).click();
   await page
     .locator('#block-editor input[type=file][accept^="image/"]')
+    .first()
     .setInputFiles('tests/fixtures/english-endings.png');
   const img = page.frameLocator('#block-editor .gjs-frame').locator('figure img');
   await expect(img).toBeVisible();
@@ -71,13 +72,11 @@ test('pinned HTML image remains read-only and opens with keyboard', async ({ pag
     ],
     relations: [],
   };
-  await page
-    .locator('#file-input')
-    .setInputFiles({
-      name: 'pinned.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(project)),
-    });
+  await page.locator('#file-input').setInputFiles({
+    name: 'pinned.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(project)),
+  });
   await page.locator('[data-choice=apply]').click();
   await page.locator('[data-id=pinned-img]').focus();
   await page.keyboard.press('Enter');

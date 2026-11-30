@@ -11,7 +11,7 @@ const viewports = [
 async function sample(page) {
   await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
 }
 async function emptyProject(page) {
   await page.goto('/?examples=all');
@@ -43,7 +43,12 @@ for (const viewport of viewports)
 
       await page.goto('/?examples=all');
       await page.locator('[data-action=example]').click();
-      for (const id of ['card-user-api', 'card-user-service', 'card-database'])
+      for (const id of [
+        'card-user-api',
+        'card-user-service',
+        'card-database',
+        'card-user-api-detail-components',
+      ])
         await page.locator(`.graph-card[data-id="${id}"] .card-pin`).click();
       if (mode === 'dark') await theme(page);
       await projectAction(page, 'convert-mind');
@@ -70,12 +75,12 @@ for (const how of ['key', 'button'])
       await page.locator('#panel-tabs button').nth(1).click();
       await page.locator('#delete').click();
     }
-    await expect(page.locator('.graph-card')).toHaveCount(2);
+    await expect(page.locator('.graph-card')).toHaveCount(3);
     await expect(page.locator('#toast')).toContainText('“User Service” và 2 quan hệ');
     await expect(page.locator('#toast')).toHaveAttribute('data-position', 'bottom');
-    expect(await history(page)).toBe('2:0');
+    expect(await history(page)).toBe('3:0');
     await page.keyboard.press('Control+z');
-    await expect(page.locator('.graph-card')).toHaveCount(3);
+    await expect(page.locator('.graph-card')).toHaveCount(4);
     expect(await history(page)).toBe(before);
   });
 

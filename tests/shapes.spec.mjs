@@ -377,7 +377,9 @@ test('bundled shapes import, polygon edges and corner hit areas match; Mind Fit 
     text: el.textContent,
     width: el.clientWidth,
     scrollWidth: el.scrollWidth,
-    height: el.clientHeight,
+    // The handwriting font's glyph box is taller than the 1.35 line box, so the title is judged
+    // against the shape content area that must contain it rather than its own line box.
+    height: el.parentElement.clientHeight,
     scrollHeight: el.scrollHeight,
   }));
   expect(fitTitle.text).toBe('circle');

@@ -15,6 +15,7 @@ test('writing mode preserves HTML draft and HTML export is self-contained', asyn
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -48,8 +49,9 @@ test('HTML export embeds local image instead of an attachment URI', async ({ pag
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page
-    .locator('#block-editor input[type=file][accept^="image/"]')
+    .locator('#block-editor input[type=file][accept^="image/"]:not([data-image-replace-file])')
     .setInputFiles('tests/fixtures/english-endings.png');
   await expect(page.frameLocator('#block-editor .gjs-frame').locator('img')).toBeVisible();
   await page.evaluate(() => {
@@ -73,6 +75,7 @@ test('HTML writing template appends editable blocks and stays in draft until App
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const frame = page.frameLocator('#block-editor .gjs-frame');
   const original = frame.locator('p').first();

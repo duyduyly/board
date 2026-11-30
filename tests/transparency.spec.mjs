@@ -1,6 +1,17 @@
 import { discardDraft } from './ui-driver.mjs';
 import { applyAndContinue } from './ui-driver.mjs';
-import { projectAction, locale, theme, view, openRow } from './ui-driver.mjs';
+import { projectAction, locale, openRow } from './ui-driver.mjs';
+
+// The docked Format inspector hides the Detail tools, so switch views from the toolbar.
+async function toolbarView(page, value) {
+  await page.locator('[data-map-view="' + value + '"]').click();
+  if (await page.locator('#mind-convert-root').isVisible())
+    await page.locator('[data-choice=apply]').click();
+  await expect(page.locator('[data-map-view="' + value + '"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+}
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 
@@ -12,7 +23,7 @@ test('transparent background/border preview, themes, views, undo and portable ex
   await page.goto('/?examples=all');
   await expect(page).toHaveTitle(/Card Atlas/);
   await page.locator('[data-action=example]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await openRow(page, page.locator('.card-row[data-card-id=card-user-service]'));
   await locale(page, 'en');
   await page.locator('#panel-tabs button').nth(2).click();
@@ -27,19 +38,20 @@ test('transparent background/border preview, themes, views, undo and portable ex
   await expect(preview).toHaveCSS('box-shadow', 'none');
   await expect(page.getByText('Transparent background', { exact: true })).toBeVisible();
   await expect(bg).toBeChecked();
-  await theme(page);
+  await page.locator('#theme-toggle').click();
   await expect(preview).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await applyAndContinue(page, page.locator('.editor [type=submit]'));
   const card = page.locator('.graph-card[data-id=card-user-service]');
   await expect(card).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(card).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
-  await view(page, 'mind');
+  await page.locator('[data-action=undo]').first().click();
+  await expect(card).not.toHaveClass(/transparent-background/);
+  await page.locator('[data-action=redo]').first().click();
+  await expect(card).toHaveClass(/transparent-background/);
+  // Mind conversion is its own explicit step, so Undo/Redo is checked before switching views.
+  await toolbarView(page, 'mind');
   await expect(card).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
   await page.screenshot({ path: 'planning/design/transparent-dark-mind.png' });
-  await projectAction(page, 'undo');
-  await expect(card).not.toHaveClass(/transparent-background/);
-  await projectAction(page, 'redo');
-  await expect(card).toHaveClass(/transparent-background/);
   const downloadPromise = page.waitForEvent('download');
   await projectAction(page, 'export');
   const downloaded = await downloadPromise;
@@ -59,15 +71,14 @@ test('transparent background/border preview, themes, views, undo and portable ex
   }, text);
   expect(imported).toEqual([]);
   await openRow(page, page.locator('.card-row[data-card-id=card-user-service]'));
-  await page.locator('#panel-tabs button').nth(2).click();
   await expect(bg).toBeChecked();
   await bg.uncheck();
   await border.uncheck();
   await applyAndContinue(page, page.locator('.editor [type=submit]'));
   await expect(card).not.toHaveClass(/transparent-background/);
-  await theme(page);
-  await view(page, 'card');
-  await expect(card).toHaveCSS('background-color', 'rgb(237, 233, 254)');
+  await page.locator('#theme-toggle').click();
+  await toolbarView(page, 'card');
+  await expect(card).toHaveCSS('background-color', 'rgb(227, 239, 232)');
   await page.screenshot({ path: 'planning/design/transparent-restored-light.png' });
   expect(errors).toEqual([]);
 });
@@ -75,7 +86,7 @@ test('transparent background/border preview, themes, views, undo and portable ex
 test('Cancel and reset transparent draft keep applied colors', async ({ page }) => {
   await page.goto('/?examples=all');
   await page.locator('[data-action=example]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await openRow(page, page.locator('.card-row[data-card-id=card-user-api]'));
   await page.locator('#panel-tabs button').nth(2).click();
   const bg = page.locator('[name=appearance-backgroundTransparent]');

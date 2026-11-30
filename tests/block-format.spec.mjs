@@ -4,6 +4,7 @@ test('inline bold survives Apply', async ({ page }) => {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -25,6 +26,7 @@ test('selected link can be assigned a safe address', async ({ page }) => {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -49,6 +51,7 @@ test('selected link can be assigned a safe address', async ({ page }) => {
   );
   await page.locator(`[data-id="${card.id}"]`).focus();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   const reopenedLink = page.frameLocator('#block-editor .gjs-frame').locator('a');
   await expect(reopenedLink).toHaveAttribute('href', 'https://example.com/learn');
   await reopenedLink.click();
@@ -71,6 +74,7 @@ test('rich text controls use the chosen language and expose keyboard labels', as
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -78,7 +82,10 @@ test('rich text controls use the chosen language and expose keyboard labels', as
   await expect(bold).toHaveAttribute('aria-label', 'Bold');
   await expect(bold).toHaveAttribute('role', 'button');
   await expect(bold).toHaveAttribute('tabindex', '0');
-  await expect(page.locator('[data-block-label=blockParagraph]')).toHaveAttribute('aria-label', 'Paragraph');
+  await expect(page.locator('[data-block-label=blockParagraph]')).toHaveAttribute(
+    'aria-label',
+    'Paragraph',
+  );
 });
 
 test('keyboard activates bold on selected text', async ({ page }) => {
@@ -86,6 +93,7 @@ test('keyboard activates bold on selected text', async ({ page }) => {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -110,6 +118,7 @@ for (const [block, selector] of [
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');
+    await page.locator('#panel-tabs button').nth(1).click();
     await page.locator(`[data-block-label=${block}]`).click();
     const element = page.frameLocator('#block-editor .gjs-frame').locator(selector);
     await element.dblclick();
@@ -134,6 +143,7 @@ for (const [block, tag] of [
     await page.locator('[data-template=personal]').click();
     await page.locator('[data-palette-kind=card]').click();
     await page.keyboard.press('Enter');
+    await page.locator('#panel-tabs button').nth(1).click();
     await page.locator(`[data-block-label=${block}]`).click();
     const list = page.frameLocator('#block-editor .gjs-frame').locator(tag);
     await list.locator('li').dblclick();
@@ -151,6 +161,7 @@ for (const [block, tag] of [
     expect(card.content).toContain('Two');
     await page.locator(`[data-id="${card.id}"]`).focus();
     await page.keyboard.press('Enter');
+    await page.locator('#panel-tabs button').nth(1).click();
     await expect(list.locator('li')).toHaveCount(2);
     await expect(list.locator('li').nth(1)).toHaveText('Two');
   });

@@ -96,10 +96,15 @@ test('supplied fanout auto routing, manual option, view isolation, Undo and over
   expect((await state(page)).p).toEqual(after.p);
   await switchMapView(page, 'mind');
   await enable(page);
-  await expect(page.locator('#auto-route-status')).toHaveClass(/warning/);
+  // E041: Mind Map keeps curved connectors only, so automatic routing explains itself and changes nothing.
+  await expect(page.locator('#toast')).toContainText('Mind Map dùng đường cong');
   const mind = await state(page);
+  // Root conversion commits Mind geometry/branch kinds; routing data and Note Board geometry stay.
   expect(mind.p.cards).toEqual(before.p.cards);
-  expect(mind.p.extensions).toEqual(before.p.extensions);
+  expect(mind.p.relations.map((r) => r.extensions['card-atlas:edge'])).toEqual(
+    after.p.relations.map((r) => r.extensions['card-atlas:edge']),
+  );
+  expect(mind.n).toBe(after.n + 1);
   await switchMapView(page, 'card');
   await expect(page.locator('#auto-route-status')).not.toHaveClass(/warning/);
   await page.locator('[data-action=fit]').click();
@@ -228,7 +233,6 @@ test('mode selector restores manual corners and persists automatic choice throug
   await open();
   await page.locator('[name=edge-mode]').selectOption('auto');
   await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
-  await page.locator('[data-action=close]').click();
   const auto = await state(page);
   expect(auto.p.relations[0].extensions['card-atlas:edge'].modes.card).toBe('auto');
   expect(auto.p.relations[0].extensions['card-atlas:edge'].corners.card).toEqual(
@@ -237,14 +241,12 @@ test('mode selector restores manual corners and persists automatic choice throug
   await open();
   await page.locator('[name=edge-mode]').selectOption('manual');
   await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
-  await page.locator('[data-action=close]').click();
   expect((await state(page)).p.relations[0].extensions['card-atlas:edge'].corners.card).toEqual(
     p.relations[0].extensions['card-atlas:edge'].corners.card,
   );
   await open();
   await page.locator('[name=edge-mode]').selectOption('auto');
   await applyAndContinue(page, page.locator('#panel-body form [type=submit]'));
-  await page.locator('[data-action=close]').click();
   const downloading = page.waitForEvent('download');
   await exportMenuAction(page, 'export');
   const file = await downloading,
@@ -262,7 +264,7 @@ test('mode selector restores manual corners and persists automatic choice throug
   await page.locator('#theme-toggle').click();
   await page.setViewportSize({ width: 1050, height: 900 });
   await page.locator('[data-action=fit]').click();
-  await expect(page.locator('#auto-route-status')).toHaveCSS('color', 'rgb(228, 238, 232)');
+  await expect(page.locator('#auto-route-status')).toHaveCSS('color', 'rgb(236, 236, 221)');
   await expect
     .poll(() =>
       page.evaluate(async () =>

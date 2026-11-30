@@ -12,7 +12,7 @@ const NARROW = { width: 1000, height: 800 };
 const openProject = async (page) => {
   await page.goto('/?examples=all');
   await page.locator('[data-template=personal]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(4);
+  await expect(page.locator('.graph-card')).toHaveCount(5);
 };
 const durations = (page, selector) =>
   page

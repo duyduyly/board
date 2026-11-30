@@ -18,6 +18,7 @@ test('new note opens local block editor, Apply commits once and Undo retains ori
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await expect(page.locator('#block-editor .gjs-frame')).toBeVisible({ timeout: 20000 });
   await page.locator('.block-editor-tools [data-block-label=blockHeading]').click();
   const frame = page.frameLocator('#block-editor .gjs-frame');

@@ -2,7 +2,6 @@ import { view as switchMapView } from './ui-driver.mjs';
 import { applyAndContinue } from './ui-driver.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
-import { projectAction } from './ui-driver.mjs';
 import { exportMenuAction } from './ui-driver.mjs';
 const state = (page) =>
   page.evaluate(async () => {
@@ -70,7 +69,13 @@ test('legacy 80px text nodes show a readable summary without changing geometry',
     expect(summary.y + summary.height).toBeLessThanOrEqual(bounds.y + bounds.height);
     await expect(card(page, 'a').locator('h3')).toHaveText('Title a');
   }
-  expect((await state(page)).p).toEqual(before.p);
+  // Switching to Mind Map asks for an explicit root conversion, which re-lays out Mind Map positions
+  // and adds the mind-map root metadata; Note Board geometry and the legacy 80px size must survive.
+  const after = (await state(page)).p;
+  expect(after.cards).toEqual(before.p.cards);
+  expect(after.extensions['card-atlas:views'].mindMap.sizes.a).toEqual(
+    before.p.extensions['card-atlas:views'].mindMap.sizes.a,
+  );
 });
 async function select(page, id, shift = false) {
   const box = await card(page, id).boundingBox();
@@ -133,7 +138,11 @@ test('named frames drag members with pinned card fixed, cancel, rename, ungroup 
       view === 'card'
         ? Object.fromEntries(p.cards.map((c) => [c.id, c.position]))
         : p.extensions['card-atlas:views'].mindMap.positions;
-    expect(positions(after.p).a.x - positions(before.p).a.x).toBeCloseTo(50, 1);
+    // The screen drag is 50px; the model delta is divided by the current viewport zoom.
+    const zoom = await page.evaluate(async () =>
+      (await import('/assets/js/app.js')).adapter.cy.zoom(),
+    );
+    expect(positions(after.p).a.x - positions(before.p).a.x).toBeCloseTo(50 / zoom, 1);
     expect(positions(after.p).b).toEqual(positions(before.p).b);
     await page.keyboard.press('Control+z');
     expect((await state(page)).p).toEqual(before.p);
@@ -193,9 +202,10 @@ test('routing editor persists straight, orthogonal and zigzag with Undo, preserv
         return adapter.cy.getElementById('r:r').style('curve-style');
       }),
     ).toBe(style);
-    await projectAction(page, 'undo');
+    // The docked edge editor hides the Detail tools, so use the shortcuts like the canvas does.
+    await page.keyboard.press('Control+z');
     expect((await state(page)).p).toEqual(before.p);
-    await projectAction(page, 'redo');
+    await page.keyboard.press('Control+Shift+z');
     expect((await state(page)).p).toEqual(s.p);
   }
 });

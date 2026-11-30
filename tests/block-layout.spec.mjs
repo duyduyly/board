@@ -5,6 +5,7 @@ test('nested Bootstrap layout survives Apply and reopen', async ({ page }) => {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   const frame = page.frameLocator('#block-editor .gjs-frame');
   await page.locator('[data-block-label=blockContainer]').click();
   await frame.locator('.container').click({ position: { x: 4, y: 4 } });
@@ -21,6 +22,7 @@ test('nested Bootstrap layout survives Apply and reopen', async ({ page }) => {
   );
   await page.locator(`[data-id="${card.id}"]`).focus();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await expect(frame.locator('.container > .row > .col-md-6')).toHaveCount(1);
 });
 
@@ -29,6 +31,7 @@ test('layout settings persist responsive width, gap and text alignment', async (
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   const frame = page.frameLocator('#block-editor .gjs-frame');
   await page.locator('[data-block-label=blockColumns]').click();
   const row = frame.locator('.row');
@@ -67,6 +70,7 @@ test('layout settings persist responsive width, gap and text alignment', async (
   );
   await page.locator(`[data-id="${card.id}"]`).focus();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await expect(frame.locator('.row')).toHaveClass(/g-5/);
   await expect(frame.locator('.row')).toHaveClass(/text-center/);
   await expect(frame.locator('.col-lg-4')).toHaveCount(1);
@@ -80,6 +84,7 @@ test('layout reset removes supported formatting while retaining nested content',
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockColumns]').click();
   const frame = page.frameLocator('#block-editor .gjs-frame');
   const row = frame.locator('.row');

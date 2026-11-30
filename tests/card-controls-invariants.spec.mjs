@@ -196,10 +196,16 @@ async function openView(page, view) {
   await page.locator('[data-action=fit]').click();
 }
 
-// Transitions would make a mid-flight sample meaningless.
+// Transitions would make a mid-flight sample meaningless. Infinite loops (the pixel pet) never
+// finish and are not card transitions, so only finite animations are awaited.
 const settle = (page) =>
   page.evaluate(() =>
-    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(a.effect.getComputedTiming().endTime))
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
   );
 
 // Read-only: card rect vs model, plus every control box relative to the card and its hit test.

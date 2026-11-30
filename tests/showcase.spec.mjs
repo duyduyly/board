@@ -16,7 +16,7 @@ test('complete showcase opens from Gallery, captions and both views render offli
   await page.locator('#locale').selectOption('en');
   await expect(page.locator('[data-template=showcase]')).toContainText('Complete examples');
   await page.locator('[data-template=showcase]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(37);
+  await expect(page.locator('.graph-card')).toHaveCount(38);
   await expect(page.locator('.group-frame')).toHaveCount(6);
   await expect(page.locator('[data-id=story-0] .card-summary')).toContainText('ArrayList');
   await expect(page.locator('[data-id=story-0] h3')).toContainText('CÂU HỎI');
@@ -32,10 +32,18 @@ test('complete showcase opens from Gallery, captions and both views render offli
       g.cardIds.map((id) => [id, g.id]),
     ),
   );
-  for (const edge of before.project.relations)
+  // The Detail-components card is intentionally ungrouped; every other relation stays inside one group.
+  const ungrouped = 'roadmap-intro-detail-components';
+  for (const edge of before.project.relations) {
+    if (edge.source === ungrouped || edge.target === ungrouped) continue;
     expect(memberships.get(edge.source)).toBe(memberships.get(edge.target));
+  }
   expect(
-    new Set(before.project.relations.map((e) => e.extensions['card-atlas:edge'].route)).size,
+    new Set(
+      before.project.relations
+        .filter((e) => e.extensions?.['card-atlas:edge'])
+        .map((e) => e.extensions['card-atlas:edge'].route),
+    ).size,
   ).toBe(4);
   await page.screenshot({ path: 'planning/design/showcase-start.png' });
   await page.evaluate(async () => {

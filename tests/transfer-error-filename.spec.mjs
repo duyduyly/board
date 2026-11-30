@@ -5,7 +5,7 @@ async function importBroken(page, name, locale = 'vi') {
   await page.goto('/?examples=all');
   await page.locator('#locale').selectOption(locale);
   await page.locator('[data-template=architecture]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   await openSearch(page);
   await page.locator('.card-row[data-card-id=card-user-service]').click();
   if (!(await page.locator('.node-transfer-tools').evaluate((e) => e.open)))

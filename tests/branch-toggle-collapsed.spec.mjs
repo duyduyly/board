@@ -138,7 +138,8 @@ for (const theme of ['light', 'dark'])
 for (const theme of ['light', 'dark'])
   test(`Focus button pressed shows an inset ring and keeps its box ${theme}`, async ({ page }) => {
     await openMind(page, 'vi', theme);
-    await page.locator('.graph-card.root-node').click();
+    // Click the card edge: clicking the node text would open the overview popup instead.
+    await page.locator('.graph-card.root-node').click({ position: { x: 4, y: 4 } });
     const focus = page.locator('[data-action=focus]');
     const read = () =>
       focus.evaluate((el) => {

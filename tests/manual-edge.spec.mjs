@@ -93,14 +93,15 @@ for (const route of ['curved', 'orthogonal'])
       ).toBeUndefined();
       await page.keyboard.press('Control+z');
       expect((await state(page)).p).toEqual(moved.p);
+      // E041: Mind Map has no manual rails; entering it closes the editor, stored Note Board data stays.
       await switchMapView(page, 'mind');
-      await expect(handle).toBeVisible();
-      await handle.focus();
-      await page.keyboard.press('ArrowRight');
-      const both = (await state(page)).p.relations[0].extensions['card-atlas:edge'].adjustments;
-      expect(both.card).toBe(moved.p.relations[0].extensions['card-atlas:edge'].adjustments.card);
-      expect(both.mind).toBeDefined();
-      await page.locator('[data-edge-action=done]').click();
+      await expect(handle).toBeHidden();
+      const mindEdge = (await state(page)).p.relations[0].extensions['card-atlas:edge'];
+      expect(mindEdge.adjustments.card).toBe(
+        moved.p.relations[0].extensions['card-atlas:edge'].adjustments.card,
+      );
+      expect(mindEdge.adjustments.mind).toBeUndefined();
+      await switchMapView(page, 'card');
       await expect(handle).toBeHidden();
       expect(errors).toEqual([]);
     },
@@ -206,20 +207,13 @@ test('independent corner drags detour obstacle with90degree legs and survive exp
   ).toEqual(corners.target);
   await page.keyboard.press('Control+z');
   expect((await state(page)).p).toEqual(two.p);
+  // E041: Mind Map has no manual rails; entering it closes the editor, stored Note Board corners stay.
   await switchMapView(page, 'mind');
-  await source.focus();
-  await page.keyboard.press('ArrowUp');
+  await expect(source).toBeHidden();
   const both = await state(page);
   expect(both.p.relations[0].extensions['card-atlas:edge'].corners.card).toEqual(corners);
-  expect(both.p.relations[0].extensions['card-atlas:edge'].corners.mind).toBeDefined();
-  await page.locator('[data-edge-action=reset]').click();
-  expect((await state(page)).p.relations[0].extensions['card-atlas:edge'].corners.card).toEqual(
-    corners,
-  );
-  expect(
-    (await state(page)).p.relations[0].extensions['card-atlas:edge'].corners.mind,
-  ).toBeUndefined();
-  await page.locator('[data-edge-action=done]').click();
+  expect(both.p.relations[0].extensions['card-atlas:edge'].corners.mind).toBeUndefined();
+  await switchMapView(page, 'card');
   const downloadPromise = page.waitForEvent('download');
   await exportMenuAction(page, 'export');
   const download = await downloadPromise;

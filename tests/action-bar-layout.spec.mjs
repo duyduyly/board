@@ -67,7 +67,7 @@ for (const viewport of [
         await page.setViewportSize(viewport);
         await page.goto('/?examples=all');
         await page.locator('[data-action=example]').click();
-        await expect(page.locator('.graph-card')).toHaveCount(3);
+        await expect(page.locator('.graph-card')).toHaveCount(4);
         await locale(page, lang);
         if (mode === 'dark') await theme(page);
 

@@ -7,7 +7,7 @@ test('paper hover stays visual; root conversion uses curved compact nodes and op
 }) => {
   await page.goto('/?examples=all');
   await page.locator('[data-template=architecture]').click();
-  await expect(page.locator('.graph-card')).toHaveCount(3);
+  await expect(page.locator('.graph-card')).toHaveCount(4);
   const note = page.locator('[data-id=card-user-service]');
   await note.hover({ position: { x: 15, y: 100 } });
   await expect
@@ -71,12 +71,20 @@ test('Mind Map image nodes show their cover and double-click opens shared Markdo
         id: 'image',
         title: 'Image lesson',
         summary: 'Chú thích cho bức ảnh',
-        content: '# Image lesson',
+        content: '',
         position: { x: 400, y: 0 },
         size: { width: 260, height: 190 },
         extensions: {
           'card-atlas:node': { kind: 'image', coverImageId: 'cover' },
           'card-atlas:images': { cover: image },
+          'card-atlas:document': {
+            version: 1,
+            format: 'html-bs5',
+            components: [
+              { tag: 'h1', attributes: {}, children: ['Image lesson'] },
+              { tag: 'p', attributes: {}, children: ['Original body'] },
+            ],
+          },
         },
       },
     ],
@@ -102,11 +110,17 @@ test('Mind Map image nodes show their cover and double-click opens shared Markdo
   await expect(node.locator('.node-image-frame img')).toBeVisible();
   await node.locator('.node-image-frame img').dblclick();
   await expect(page.locator('#detail-panel')).toBeVisible();
-  await expect(page.locator('#panel-body .markdown')).toContainText('Image lesson');
+  const reader = page.frameLocator('.html-document-frame');
+  await expect(reader.locator('h1')).toHaveText('Image lesson');
   await page.locator('#panel-tabs button').nth(1).click();
-  await page.locator('[name=content]').fill('# Updated from Mind Map');
+  const paragraph = page.frameLocator('#block-editor .gjs-frame').locator('p').last();
+  await paragraph.dblclick();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.insertText('Updated from Mind Map');
   await page.locator('#panel-body [type=submit]').click();
   await switchMapView(page, 'card');
   await node.locator('.card-open').click();
-  await expect(page.locator('#panel-body .markdown')).toContainText('Updated from Mind Map');
+  await expect(page.frameLocator('.html-document-frame').locator('p')).toHaveText(
+    'Updated from Mind Map',
+  );
 });

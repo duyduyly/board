@@ -6,6 +6,7 @@ async function openNew(page) {
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
@@ -41,6 +42,7 @@ test('invalid document retains editor draft and never commits', async ({ page })
   await page.locator('[data-template=personal]').click();
   await page.locator('[data-palette-kind=card]').click();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockCode]').click();
   const code = page.frameLocator('#block-editor .gjs-frame').locator('code');
   await code.click();
@@ -105,6 +107,7 @@ test('Fit failure preserves the HTML draft and project transaction', async ({ pa
   await page.locator('[data-choice=apply]').click();
   await page.locator('[data-id=fit-html]').focus();
   await page.keyboard.press('Enter');
+  await page.locator('#panel-tabs button').nth(1).click();
   await page.locator('[data-block-label=blockParagraph]').click();
   const p = page.frameLocator('#block-editor .gjs-frame').locator('p');
   await p.dblclick();
