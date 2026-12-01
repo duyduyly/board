@@ -18,9 +18,9 @@ Hãy sắp xếp lại project Card Atlas (JSON đính kèm bên dưới) theo c
 - Đặt nhóm trong `project.extensions["card-atlas:groups"] = {"groups": [...]}`. Mỗi nhóm: `{"id", "title", "description", "cardIds": [...], "parentId"?, "links"?}`.
 - Tên nhóm là danh từ (giai đoạn hoặc thành phần), không dùng động từ, không tạo mỗi note một nhóm.
 - `description` là một câu ngắn (tối đa 500 ký tự).
-- Lồng tối đa 3 cấp bằng `parentId`. Nhóm ngoài cùng (không có `parentId`) trên board dự án chính là chip nhóm của Timeline; nhóm con chỉ là chú thích.
+- Lồng tối đa 3 cấp bằng `parentId`. Nhóm ngoài cùng (không có `parentId`) trên board dự án chính là một node của Timeline (ngày suy ra từ các note thành viên); nhóm con chỉ là chú thích.
 - Mỗi note thuộc tối đa một nhóm (nhóm trong cùng). Mỗi nhóm có ít nhất một note hoặc một nhóm con (nhóm cha có thể để `"cardIds": []`).
-- Note liên quan tới cả nhóm: thêm `"links": [{"id": "<group-link-id>", "source": "<card-id>"}]` vào nhóm đó thay vì nối từng note.
+- Note liên quan tới cả nhóm: để note ngoài nhóm rồi thêm `"links": [{"id": "<group-link-id>", "source": "<card-id>"}]` vào nhóm đó thay vì nối từng note.
 
 ## 4. Quan hệ có nghĩa (BP-05)
 

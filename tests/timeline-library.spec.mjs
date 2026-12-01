@@ -6,6 +6,9 @@ const FIXTURE = JSON.parse(
   fs.readFileSync(new URL('./fixtures/timeline-boards-project.json', import.meta.url), 'utf8'),
 );
 const TIMELINE_GROUP = '[data-palette-kind=timeline-group]';
+const GROUPS_FIXTURE = JSON.parse(
+  fs.readFileSync(new URL('./fixtures/timeline-groups.json', import.meta.url), 'utf8'),
+);
 const BOARD_ONLY = {
   vi: 'Nhóm Timeline chỉ tạo được trên board dự án',
   en: 'Timeline groups are created on the project board',
@@ -13,8 +16,11 @@ const BOARD_ONLY = {
 
 const timelineView = (page) => page.locator('#timeline-view');
 const entries = (page) => page.locator('#timeline-view li.timeline-entry');
-const chip = (page, title) =>
-  page.locator('button.timeline-group-chip', { hasText: title }).first();
+const groupNodes = (page) =>
+  page.locator('#timeline-view .timeline-group-node, #timeline-view .timeline-group-row');
+const addNoteButton = (page) => page.locator('#timeline-view [data-timeline-action=add-note]');
+const addGroupButton = (page) => page.locator('#timeline-view [data-timeline-action=add-group]');
+const NOTE_ITEMS = '[data-palette-kind]:not([data-palette-kind=timeline-group])';
 const project = (page) =>
   page.evaluate(async () => (await import('/assets/js/app.js')).store.project);
 const localToday = () => {
@@ -29,12 +35,12 @@ const newGroups = (state) => groups(state).filter((g) => g.id !== 'group-b');
 const nodeBoardButton = (page) =>
   page.locator('#timeline-view li.timeline-entry[data-card-id="node-a"] button.timeline-board');
 
-async function openFixture(page) {
+async function openFixture(page, fixture = FIXTURE) {
   await page.goto('/');
   await page.locator('#file-input').setInputFiles({
     name: 'timeline-boards.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify(FIXTURE)),
+    buffer: Buffer.from(JSON.stringify(fixture)),
   });
   await page
     .locator('[data-choice=apply]')
@@ -88,11 +94,18 @@ test.describe('Timeline note library', () => {
     await expect(entries(page)).toHaveCount(before);
   });
 
-  test('Timeline group makes a note in a new group, opens the editor, chip and description follow, Undo twice', async ({
+  test('Timeline group creates a new node with its first note, the board switches to group mode, Undo twice', async ({
     page,
   }) => {
     await openFixture(page);
     const before = await entries(page).count();
+    // Legacy mode: per-note entries, "Add note" in the toolbar, note items free.
+    await expect(addNoteButton(page)).toBeVisible();
+    await expect(addGroupButton(page)).toBeHidden();
+    await expect(page.locator('[data-palette-kind=card]')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     await page.locator(TIMELINE_GROUP).click();
     const title = page.getByLabel('Tên nhóm');
     await expect(title).toBeVisible();
@@ -106,11 +119,29 @@ test.describe('Timeline note library', () => {
     await title.fill('Sprint 7');
     await page.locator('textarea[name=group-description]').fill('Release prep');
     await page.locator('[data-choice=save-group]').click();
-    await expect(entries(page)).toHaveCount(before + 1);
-    await expect(chip(page, 'Sprint 7')).toBeVisible();
-    await chip(page, 'Sprint 7').click();
-    await expect(chip(page, 'Sprint 7')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#timeline-group-description')).toHaveText('Release prep');
+    // The group is the only node; the earlier notes are loose (no chips) and stay as plain note cards.
+    await expect(groupNodes(page)).toHaveCount(1);
+    const node = groupNodes(page).first();
+    await expect(node.locator('.timeline-group-title')).toHaveText('Sprint 7');
+    await expect(node.locator('.timeline-group-summary')).toHaveText('Release prep');
+    await expect(node.locator('.timeline-date.is-derived .timeline-date-source')).toHaveText(
+      'từ các note',
+    );
+    await expect(node.locator('.timeline-group-toggle')).toContainText('1 note');
+    // The count opens the node's notes on Note Board; the new note is its only member.
+    await expect(node.locator('.timeline-group-toggle')).not.toHaveAttribute('aria-expanded', /.*/);
+    await expect(node.locator('li.timeline-member')).toHaveCount(0);
+    await expect(page.locator('#timeline-view li.timeline-entry[data-card-id]')).toHaveCount(
+      before,
+    );
+    // Group mode: the toolbar offers "Thêm nhóm"; note items stay available.
+    await expect(addGroupButton(page)).toBeVisible();
+    await expect(addGroupButton(page)).toHaveText('Thêm nhóm');
+    await expect(addNoteButton(page)).toBeHidden();
+    await expect(page.locator('[data-palette-kind=card]')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
 
     // The first Undo reverts the rename only; the second removes note and group.
     await projectAction(page, 'undo');
@@ -122,6 +153,74 @@ test.describe('Timeline note library', () => {
     expect(newGroups(state)).toHaveLength(0);
     expect(newCards(state)).toHaveLength(0);
     await expect(entries(page)).toHaveCount(before);
+    await expect(groupNodes(page)).toHaveCount(0);
+    await expect(addNoteButton(page)).toBeVisible();
+    await expect(addGroupButton(page)).toBeHidden();
+  });
+
+  test('in group mode a note item adds one loose note under Other, Add group makes a node, Undo removes each', async ({
+    page,
+  }) => {
+    await openFixture(page, GROUPS_FIXTURE);
+    await expect(groupNodes(page).first()).toBeVisible();
+    const nodesBefore = await groupNodes(page).count();
+    const cardsBefore = (await project(page)).cards.length;
+    const groupsBefore = groups(await project(page)).length;
+
+    // Note kinds and shapes are not locked in group mode.
+    for (const item of await page.locator(NOTE_ITEMS).all())
+      await expect(item).not.toHaveAttribute('aria-disabled', 'true');
+    await page.locator('[data-palette-kind=card]').click();
+    let state = await project(page);
+    expect(state.cards).toHaveLength(cardsBefore + 1);
+    expect(groups(state)).toHaveLength(groupsBefore);
+    const added = state.cards.at(-1);
+    expect(added.extensions['card-atlas:schedule'].start).toBe(localToday());
+    // The new note is a loose card (counted under chip Other), not a group node.
+    const loose = page.locator(`#timeline-view li.timeline-entry[data-card-id="${added.id}"]`);
+    await expect(loose).toBeVisible();
+    await expect(groupNodes(page)).toHaveCount(nodesBefore);
+    await projectAction(page, 'undo');
+    expect((await project(page)).cards).toHaveLength(cardsBefore);
+    await expect(loose).toHaveCount(0);
+
+    // The toolbar replaces "Thêm note" with "Thêm nhóm"; one click creates note and group at once.
+    await expect(addNoteButton(page)).toBeHidden();
+    await expect(addGroupButton(page)).toBeVisible();
+    await expect(addGroupButton(page)).toHaveText('Thêm nhóm');
+    await addGroupButton(page).click();
+    const title = page.getByLabel('Tên nhóm');
+    await expect(title).toBeFocused();
+    await page.keyboard.type('Sprint 9');
+    await page.locator('[data-choice=save-group]').click();
+    await expect(groupNodes(page)).toHaveCount(nodesBefore + 1);
+    await expect(groupNodes(page).filter({ hasText: 'Sprint 9' })).toHaveCount(1);
+    state = await project(page);
+    expect(state.cards).toHaveLength(cardsBefore + 1);
+    expect(groups(state)).toHaveLength(groupsBefore + 1);
+
+    // Rename is one step, creation is another.
+    await projectAction(page, 'undo');
+    await projectAction(page, 'undo');
+    state = await project(page);
+    expect(state.cards).toHaveLength(cardsBefore);
+    expect(groups(state)).toHaveLength(groupsBefore);
+    await expect(groupNodes(page)).toHaveCount(nodesBefore);
+  });
+
+  test('the Add group toolbar button follows the locale and note items stay free in both views', async ({
+    page,
+  }) => {
+    await openFixture(page, GROUPS_FIXTURE);
+    await locale(page, 'en');
+    await expect(addGroupButton(page)).toHaveText('Add group');
+    await expect(addGroupButton(page)).toHaveAttribute('title', /Create a new group/);
+    const note = page.locator('[data-palette-kind=card]');
+    await expect(note).not.toHaveAttribute('aria-disabled', 'true');
+    await page.locator('[data-map-view="card"]').click();
+    await expect(note).not.toHaveAttribute('aria-disabled', 'true');
+    await page.locator('[data-map-view="timeline"]').click();
+    await expect(note).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('typing right after creating a Timeline group replaces the default name', async ({
@@ -221,7 +320,7 @@ test.describe('Timeline note library', () => {
     await expect(item).toContainText('Nhóm Timeline');
     await locale(page, 'en');
     await expect(item).toContainText('Timeline group');
-    await expect(item).toHaveAttribute('title', /Creates a note in a new group/);
+    await expect(item).toHaveAttribute('title', /Creates a new node with its first note/);
     for (const mode of ['light', 'dark']) {
       const current = await page.evaluate(() => document.documentElement.dataset.theme || 'light');
       if (current !== mode) await theme(page);

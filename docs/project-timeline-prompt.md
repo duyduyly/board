@@ -24,15 +24,16 @@ Hãy sắp xếp lại project Card Atlas (JSON đính kèm bên dưới) theo c
 ## 3. Giai đoạn là nhóm ngoài cùng (BP-04)
 
 - Đặt nhóm trong `project.extensions["card-atlas:groups"] = {"groups": [...]}`. Mỗi nhóm: `{"id", "title", "description", "cardIds": [...], "parentId"?, "links"?}`.
-- Chia các note của Timeline thành 2 đến 5 nhóm ngoài cùng (không có `parentId`), xếp theo thứ tự thời gian hoặc logic của công việc. Mỗi nhóm ngoài cùng là một giai đoạn và là một chip trên Timeline.
+- Chia các note của Timeline thành 2 đến 5 nhóm ngoài cùng (không có `parentId`), xếp theo thứ tự thời gian hoặc logic của công việc. Mỗi nhóm ngoài cùng là một giai đoạn và là MỘT NODE trên Timeline (không phải chip); các note bên trong là thành viên của node đó.
 - Tên nhóm là danh từ (giai đoạn), không dùng động từ, không tạo mỗi note một nhóm. `description` là một câu ngắn (tối đa 500 ký tự).
-- Nhóm con (`parentId`, tối đa 3 cấp) chỉ là chú thích bên trong giai đoạn, không phải chip.
+- Nhóm con (`parentId`, tối đa 3 cấp) chỉ là chú thích bên trong giai đoạn, không phải node riêng trên Timeline.
 - Mỗi note thuộc tối đa một nhóm (nhóm trong cùng). Mỗi nhóm có ít nhất một note hoặc một nhóm con (nhóm cha có thể để `"cardIds": []`).
-- Note thuộc cả giai đoạn nhưng không phải một bước: thêm `"links": [{"id": "<group-link-id>", "source": "<card-id>"}]` vào nhóm đó thay vì nối từng note.
-- Note gốc/tổng quan của project (board chính) để NGOÀI mọi nhóm.
+- Note đóng khung giai đoạn từ bên ngoài (ví dụ một mục tiêu, chủ đề hoặc nhóm người phụ trách chung cho cả giai đoạn): để note NGOÀI nhóm và thêm `"links": [{"id": "<group-link-id>", "source": "<card-id>"}]` vào nhóm đó (mũi tên từ note vào nhóm). Note này trở thành chip lọc trên Timeline; nhóm không có note nào trỏ vào sẽ nằm dưới chip "Khác".
+- Note gốc/tổng quan của project (board chính) và mọi note cấu trúc chỉ dùng để đóng khung: để NGOÀI mọi nhóm. Khi project có nhóm, Timeline vẫn hiện note nằm ngoài mọi nhóm như note thường dưới chip "Khác", trừ note cấu trúc: note có mũi tên nhóm trỏ vào nhóm (chip), note dẫn tới chip qua relation và con trực tiếp của chúng (ví dụ At Home → 01. Bedroom → nhóm) thì được ẩn. Vì vậy note cần nằm trong một node nhóm thì hãy cho vào nhóm ngoài cùng; note rời còn lại chỉ hiện như note lẻ.
 
 ## 4. Lịch (không bao giờ bịa)
 
+- Ngày của node nhóm không được ghi riêng: Card Atlas tự suy ra từ lịch của các note thành viên (sớm nhất đến muộn nhất). Nhóm mà không note nào có ngày sẽ hiện ở "Chưa xếp lịch".
 - Lịch của note: `extensions["card-atlas:schedule"] = {"start": "YYYY-MM-DD", "end"?: "YYYY-MM-DD"}`, `end` không trước `start`. Khoảng cho việc, một ngày cho mốc.
 - Ngày thật có sẵn trong nguồn (schedule cũ, ngày trong tài liệu hoặc tiêu đề) thì chuyển thành `card-atlas:schedule`. KHÔNG BAO GIỜ bịa ngày: note chưa có ngày thì để không có schedule; chúng hiện ở mục "Chưa xếp lịch" và người dùng sẽ đặt ngày sau bằng nút lịch.
 - Giữ nguyên `card-atlas:status` ({"value": "new"|"in-progress"|"done"|"blocked"|"cancelled"}); không tự đổi trạng thái.

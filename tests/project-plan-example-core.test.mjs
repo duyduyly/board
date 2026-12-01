@@ -34,14 +34,17 @@ for (const path of [PLAN, BLANK]) {
   });
 }
 
-test('project-plan shows exactly the three phase chips', () => {
-  const { groups, ungrouped } = timelineGroups(load(PLAN));
+test('project-plan shows exactly the three phase groups as nodes and risks as a chip', () => {
+  const { groups, chips, otherIds, ungrouped } = timelineGroups(load(PLAN));
   const members = Object.fromEntries(groups.map((group) => [group.id, group.memberIds]));
   assert.deepEqual(sorted(Object.keys(members)), ['pp-g-build', 'pp-g-discover', 'pp-g-launch']);
-  assert.ok(members['pp-g-launch'].includes('pp-risks'), 'risks join the launch chip by link');
   assert.deepEqual(sorted(members['pp-g-discover']), ['pp-kickoff', 'pp-research', 'pp-scope']);
+  assert.deepEqual(sorted(members['pp-g-launch']), ['pp-launch', 'pp-measure', 'pp-test']);
+  // Risks sits outside every group; its link makes it a chip of the launch group.
+  assert.deepEqual(chips, [{ id: 'pp-risks', title: 'Rủi ro ra mắt', groupIds: ['pp-g-launch'] }]);
+  assert.deepEqual(sorted(otherIds), ['pp-g-build', 'pp-g-discover']);
   assert.ok(ungrouped.includes('pp-later') && ungrouped.includes('pp-guide'));
-  assert.ok(!ungrouped.includes('pp-risks'));
+  assert.ok(ungrouped.includes('pp-risks'));
 });
 
 test('project-plan carries the timeline info, dates and one blocked note with a comment', () => {

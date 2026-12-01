@@ -256,6 +256,10 @@ schema.properties.extensions = extensions({
             },
             description: { type: 'string', maxLength: 500 },
             parentId: { $ref: '#/$defs/id' },
+            // Same shape as a note's card-atlas:document and card-atlas:images; the content is
+            // checked by documentIssues and imageAttachmentIssues (validator.js).
+            document: { type: 'object' },
+            images: { type: 'object' },
             links: {
               type: 'array',
               maxItems: 500,

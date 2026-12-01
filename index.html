@@ -307,6 +307,14 @@
                 data-timeline-action="add-note"
                 data-i18n="timelineAddNote"
               ></button>
+              <button
+                type="button"
+                class="timeline-add-group primary"
+                data-timeline-action="add-group"
+                data-i18n="timelineAddGroup"
+                data-i18n-title="timelineAddGroupHint"
+                hidden
+              ></button>
             </div>
             <div class="timeline-body">
               <!-- Title card and group chips share one floating row over the strip. -->
@@ -538,6 +546,21 @@
               ><button data-panel-action="fit" data-i18n="fitLabel"></button>
             </div>
           </details>
+        </dialog>
+        <!-- Detail of a Timeline group node: same panel look as a note, over the group's own document. -->
+        <dialog
+          id="group-detail-panel"
+          class="detail-panel detail-reading"
+          aria-labelledby="group-detail-title"
+        >
+          <div class="panel-header">
+            <h2 id="group-detail-title" data-group-detail="title" tabindex="-1"></h2>
+            <div class="panel-actions">
+              <button type="button" data-group-detail="close" data-i18n-title="close">×</button>
+            </div>
+          </div>
+          <nav class="panel-tabs" data-group-detail="tabs"></nav>
+          <div class="panel-body" data-group-detail="body"></div>
         </dialog>
       </main>
       <div class="mobile-notice" data-i18n="desktop"></div>

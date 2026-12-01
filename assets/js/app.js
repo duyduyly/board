@@ -15,6 +15,7 @@ import {
 import { enableAutoRoutes } from './graph/auto-routing.js';
 import { timelineGroups } from './graph/timeline-groups.js';
 import { createGroupEditor } from './ui/group-editor.js';
+import { createGroupDetail } from './detail/group-detail.js';
 import {
   removeGroup,
   createGroup,
@@ -24,6 +25,7 @@ import {
   wrapGroupsPlan,
   wrapGroups,
   updateGroup,
+  setGroupDocument,
   cardGroups,
   groupOfCard,
   groupOutline,
@@ -216,7 +218,7 @@ const relationInBoardScope = (project) => {
   return (relation) => ids.has(relation.source) && ids.has(relation.target);
 };
 const feedback = createFeedback();
-const { toast, dialog, renderModal, finishDialog, showMessage } = feedback;
+const { toast, dismissToast, dialog, renderModal, finishDialog, showMessage } = feedback;
 const formatGuide = createFormatGuide({ dialog, toast });
 const editGroup = createGroupEditor({
   dialog,
@@ -834,6 +836,46 @@ function timelineInfoEdit(field, anchor) {
     toast('timelineInfoBlocked');
   else timelineInfoEditor.show(field, anchor);
 }
+// Same guards as the other Timeline editors; `run` starts the group dialog or confirmation.
+function timelineGroupAction(run) {
+  if (inspector.hasPending()) {
+    void inspector.close();
+    return;
+  }
+  if (
+    feedback.state ||
+    layoutPreview ||
+    statusBlocked() ||
+    dateEditor.open ||
+    statusPopover.open ||
+    scheduleEditor.open ||
+    overviewEditor.open
+  )
+    toast('timelineEditBlocked');
+  else void run();
+}
+// The group dialog returns focus to the clicked title.
+const timelineGroupEdit = (groupId) => timelineGroupAction(() => editGroup(groupId));
+const timelineGroupDetail = (groupId) => timelineGroupAction(() => groupDetail.show(groupId));
+// Ungrouping drops the group's own Detail too, so it asks first; Undo brings everything back.
+function timelineGroupRemove(groupId) {
+  const group = cardGroups(store.project).find((item) => item.id === groupId);
+  if (!group) return;
+  timelineGroupAction(async () => {
+    const choice = await dialog(
+      'groupRemoveTitle',
+      () => '<p>' + esc(t('groupRemoveBody', { name: group.title })) + '</p>',
+      [
+        ['confirmNo', 'cancel'],
+        ['confirmYes', 'remove', true],
+      ],
+    );
+    if (choice !== 'remove' || !change((p) => removeGroup(p, groupId))) return;
+    toast('timelineGroupRemoved', { position: 'top' });
+    // The node is gone, so its button cannot take the focus back; the toolbar action is next to it.
+    $('.timeline-toolbar [data-timeline-action^="add-"]:not([hidden])')?.focus();
+  });
+}
 const TIMELINE_NOTE_GAP = 40;
 // Right of the existing notes so a new Timeline note never overlaps one.
 function timelineNoteSpot(view) {
@@ -870,6 +912,18 @@ async function timelineAddNote() {
   render();
   timeline.reveal(card.id);
 }
+// A group node's member count opens its notes on Note Board; a blocked switch (draft guard) stays here.
+async function timelineGroupOpen(groupId) {
+  const group = timelineGroups(store.project).groups.find((item) => item.id === groupId);
+  if (!group) return;
+  await switchMapView('card');
+  if (timelineActive || !selectMany(group.memberIds)) return;
+  adapter.fitCards(group.memberIds);
+  // The Timeline button that had the focus is hidden now; keep the focus on the opened notes.
+  adapter.cards.get(group.memberIds[0])?.focus({ preventScroll: true });
+  if (document.activeElement === document.body || !document.activeElement)
+    $('[data-action=fit]')?.focus({ preventScroll: true });
+}
 const timeline = createTimelineView({
   host: $('#timeline-view'),
   onOpen: timelineOpen,
@@ -883,7 +937,25 @@ const timeline = createTimelineView({
   onBoard: () => switchMapView('card'),
   onOpenBoard: (id) => enterBoard(id),
   onAddNote: () => timelineAddNote(),
+  onAddGroup: () => createPaletteGroup(null),
+  onGroupEdit: (groupId) => timelineGroupEdit(groupId),
+  onGroupDetail: (groupId) => timelineGroupDetail(groupId),
+  onGroupRemove: (groupId) => timelineGroupRemove(groupId),
+  onGroupOpen: (groupId) => timelineGroupOpen(groupId),
   isPinned: (id) => isPinned(projectIndex(store.project).cards.get(id)),
+});
+const groupDetail = createGroupDetail({
+  dialog: $('#group-detail-panel'),
+  group: (id) => cardGroups(store.project).find((item) => item.id === id),
+  onApply: (id, values) => change((p) => setGroupDocument(p, id, values)),
+  confirmDraft: () =>
+    dialog('draftTitle', () => '<p>' + esc(t('draftBody')) + '</p>', [
+      ['cancel', 'cancel'],
+      ['discard', 'discard'],
+      ['apply', 'apply', true],
+    ]),
+  fallback: () => timeline.groupElement(groupDetail.groupId, 'detail'),
+  announce: (key) => toast(key, { position: 'top' }),
 });
 const scopeBar = createBoardScopeBar({
   host: $('#board-scope'),
@@ -1653,6 +1725,8 @@ const renderCardList = createCardList({
     }
     if (await select({ kind: 'card', id }, false, true)) {
       closeSearch();
+      // Loose notes have no row on a grouped Timeline: show them where they live, the Note Board.
+      if (timelineActive && !timeline.shows(id)) await switchMapView('card');
       if (timelineActive) timeline.reveal(id);
       else adapter.focus(id);
     }
@@ -2633,7 +2707,7 @@ function groupCreatePlan() {
   return { wrap, place: wrap || (ids.length ? newGroupParent(store.project, ids) : {}) };
 }
 
-// Timeline chips are the outermost groups, so wrapping top-level groups replaces them with one chip.
+// Timeline nodes are the outermost groups, so wrapping top-level groups replaces them with one node.
 function wrapAffectsTimeline(plan) {
   return (
     hasTimeline(store.project) &&
@@ -3710,6 +3784,7 @@ const actions = {
     draft = null;
     draftOriginal = null;
     store.undo();
+    dismissToast('timelineGroupRemoved');
   },
   redo: async () => {
     if (!(await guardDraft())) return;
@@ -3849,6 +3924,7 @@ document.addEventListener('keydown', (e) => {
   if (
     e.target.closest('input,textarea,select,[contenteditable=true]') ||
     feedback.state ||
+    groupDetail.open ||
     home ||
     document.querySelector('.image-preview[open]')
   )
@@ -3921,7 +3997,8 @@ window.addEventListener('beforeunload', (e) => {
     dateEditor.dirty ||
     scheduleEditor.dirty ||
     timelineInfoEditor.dirty ||
-    overviewEditor.dirty
+    overviewEditor.dirty ||
+    groupDetail.dirty
   ) {
     e.preventDefault();
     e.returnValue = '';

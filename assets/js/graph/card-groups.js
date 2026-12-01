@@ -232,6 +232,20 @@ export function updateGroup(project, id, { title, description, cardIds, linkIds,
   }
 }
 
+/**
+ * Stores the group's Detail document inside a store command. A document without components, and an
+ * empty image map, are removed instead of kept as empty values.
+ * @param {{ document: any, images?: Record<string, any> }} values
+ */
+export function setGroupDocument(project, id, { document, images = {} }) {
+  const group = cardGroups(project).find((g) => g.id === id);
+  if (!group) throw Error('groupLinkMissing');
+  if (document?.components?.length) group.document = structuredClone(document);
+  else delete group.document;
+  if (group.document && Object.keys(images).length) group.images = structuredClone(images);
+  else delete group.images;
+}
+
 /** Groups that `id` may be moved into: not itself or its subgroups, and within the depth limit. */
 export function parentOptions(project, id) {
   const blocked = new Set([id, ...descendantGroups(project, id)]);

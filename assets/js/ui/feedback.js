@@ -21,6 +21,13 @@ export function createFeedback() {
     $('#toast').hidden = false;
     toastTimer = setTimeout(() => ($('#toast').hidden = true), duration ?? toastDuration(text));
   }
+  // Hides the toast only while it still shows that message (a newer toast stays).
+  function dismissToast(key) {
+    const el = $('#toast');
+    if (el.hidden || el.textContent !== t(key)) return;
+    clearTimeout(toastTimer);
+    el.hidden = true;
+  }
   function dialog(titleKey, body, buttons) {
     if (modalState) throw Error('dialog already open');
     return new Promise((resolve) => {
@@ -69,6 +76,7 @@ export function createFeedback() {
 
   return {
     toast,
+    dismissToast,
     dialog,
     renderModal,
     finishDialog,

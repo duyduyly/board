@@ -15,6 +15,10 @@ export interface CardGroup {
   parentId?: string;
   /** Short text shown under the title on the frame (max 500 characters). */
   description?: string;
+  /** Detail document of the group, same shape as a note's card-atlas:document (html-bs5). */
+  document?: { version: 1; format: 'html-bs5'; components: unknown[] };
+  /** Image attachments the document references as attachment:<id>, like card-atlas:images. */
+  images?: Record<string, { name: string; mimeType: string; data: string }>;
   links?: GroupLink[];
 }
 export interface ProjectGroups {

@@ -21,7 +21,7 @@ import { outline } from './order.js';
  * @typedef {import('./document-blocks.js').Inline} Inline
  * @typedef {{ ungrouped: string, links: string, type: string, tags: string, legacySource: string, mermaidSource: string, remoteImage: string, image: string, group: string, contents: string, contentsHint: string, contentsTip: string, comments: string, commentTime?: (iso: string) => string, status?: string, statuses?: Record<string, string>, schedule?: string, dateRange?: (start: string, end: string | null) => string }} Labels
  * @typedef {{ title: string, description: string, blocks: Block[] }} DocModel
- * @typedef {{ project: Project, index: ReturnType<typeof projectIndex>, labels: Labels, listIds: { next: number }, cardMark: Map<string, string>, groups: Map<string, { title: string, bookmark: string }>, openings: Map<string, string>, groupLinks: Map<string, string[]> }} Context
+ * @typedef {{ project: Project, index: ReturnType<typeof projectIndex>, labels: Labels, listIds: { next: number }, cardMark: Map<string, string>, groups: Map<string, { title: string, bookmark: string }>, openings: Map<string, string>, groupLinks: Map<string, string[]>, groupSource: Map<string, any> }} Context
  */
 
 const MAX_HEADING_LEVEL = 9;
@@ -334,6 +334,26 @@ function cardContent(card, level, ctx, withStatus = false) {
   ];
 }
 
+/**
+ * The group's own Detail document, printed below its description; like a note's it drops a leading
+ * heading that repeats the title.
+ * @param {OutlineGroup} group @param {Context} ctx @returns {Block[]}
+ */
+function groupDocumentBlocks(group, ctx) {
+  const source = ctx.groupSource.get(group.id);
+  if (!source?.document) return [];
+  return withoutRepeatedHead(
+    documentBlocks(source.document, {
+      cardId: 'group:' + group.id,
+      headingBase: group.depth,
+      images: source.images || {},
+      labels: ctx.labels,
+      listIds: ctx.listIds,
+    }),
+    /** @type {Card} */ (/** @type {unknown} */ ({ title: group.title, summary: group.description })),
+  );
+}
+
 /** @param {OutlineGroup} group @param {Context} ctx @returns {Block[]} */
 function groupBlocks(group, ctx) {
   /** @type {Block[]} */
@@ -341,6 +361,7 @@ function groupBlocks(group, ctx) {
     { type: 'heading', level: group.depth, inlines: [text(group.title)], bookmark: group.bookmark },
   ];
   if (group.description) blocks.push(paragraph('Lead', [text(group.description)]));
+  blocks.push(...groupDocumentBlocks(group, ctx));
   const openingId = ctx.openings.get(group.id);
   if (openingId)
     blocks.push(...cardContent(ctx.index.cards.get(openingId), group.depth, ctx, true));
@@ -406,6 +427,7 @@ export function wordDocument(project, { view = 'card', labels }) {
     groups: groupInfo(tree.groups),
     openings,
     groupLinks: groupLinksBySource(project),
+    groupSource: new Map(cardGroups(project).map((group) => [group.id, group])),
   };
   // An opening card has no heading to carry a bookmark, so links to it use its group's bookmark.
   for (const [groupId, cardId] of openings)

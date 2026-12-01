@@ -7,7 +7,7 @@ import {
   todayIndex,
   todayKey,
 } from '../graph/timeline.js';
-import { timelineGroups } from '../graph/timeline-groups.js';
+import { groupStatus, timelineGroups } from '../graph/timeline-groups.js';
 import { calendarDate, dateRange, getLocale, statusLabel, t } from '../i18n/index.js';
 
 const TIMELINE_CREAM = '#FFF5D6';
@@ -18,7 +18,9 @@ const DRAG_IGNORE = 'button, a, input, select, textarea, summary, .timeline-card
 
 const DESCRIPTION_ID = 'timeline-group-description';
 const ACTION_SELECTOR = '[data-timeline-action]';
-const TITLE_SELECTOR = '.timeline-title';
+// Strip-level titles only.
+const STRIP_TITLE_SELECTOR = '.timeline-entry > article h3 > .timeline-title';
+const GROUP_SELECTOR = '[data-group-id]';
 // Parts a caller can focus again after an editor closes (see `element`).
 const PART_SELECTOR = {
   title: '[data-timeline-action="edit"][data-timeline-field="title"]',
@@ -87,6 +89,68 @@ function editButton(field, text, className, pinned) {
   return button;
 }
 
+/** @param {string} status @param {boolean} pinned */
+function statusChipButton(status, pinned) {
+  const chip = actionButton('status', '', 'timeline-status-chip');
+  const label = statusLabel(status);
+  chip.append(node('span', 'card-status-text', label));
+  chip.setAttribute('aria-label', t('statusChangeFor', { status: label }));
+  if (pinned) chip.setAttribute('aria-disabled', 'true');
+  return chip;
+}
+
+/** @param {{ title: string }} card */
+function openDetailButton(card) {
+  const button = actionButton('open', '', 'timeline-open');
+  const text = `${t('openDetail')}: ${card.title}`;
+  button.title = text;
+  button.setAttribute('aria-label', text);
+  return button;
+}
+
+/**
+ * Same appearance variables as the canvas card, so the note keeps its own colours. The default
+ * yellow note paper reads as a softer cream on the Timeline; other colours stay.
+ * @param {HTMLElement} article @param {any} [card]
+ */
+function applyCardColors(article, card) {
+  const { backgroundColor, textColor, borderColor } = card?.style || {};
+  const paper = /^#fff2b0$/i.test(backgroundColor || '') ? TIMELINE_CREAM : backgroundColor;
+  if (paper) article.style.setProperty('--card-background', paper);
+  if (textColor) article.style.setProperty('--card-ink', textColor);
+  if (borderColor) article.style.setProperty('--card-border', borderColor);
+}
+
+/** Read-only status chip of a group node: looks like the note's chip but cannot be changed. @param {string} status */
+function derivedStatusChip(status) {
+  const label = statusLabel(status);
+  const chip = node('span', 'timeline-status-chip is-derived');
+  chip.append(node('span', 'card-status-text', label));
+  const text = t('timelineGroupStatusDerived', { status: label });
+  chip.title = text;
+  chip.setAttribute('aria-label', text);
+  return chip;
+}
+
+/**
+ * Top-right icons of a group node: the palette edits title and description (group editor), the arrow
+ * opens the group's Detail like a note's, and the minus ungroups it after a confirmation.
+ * @param {'color' | 'open' | 'remove'} kind @param {string} name
+ */
+function groupIcon(kind, name) {
+  const action = { color: 'group-edit', open: 'group-detail', remove: 'group-remove' }[kind];
+  const key = {
+    color: 'timelineGroupEdit',
+    open: 'timelineGroupDetail',
+    remove: 'timelineGroupRemove',
+  }[kind];
+  const button = actionButton(action, '', `timeline-${kind}`);
+  const text = t(key, { name });
+  button.title = text;
+  button.setAttribute('aria-label', text);
+  return button;
+}
+
 /** @param {unknown} selection @returns {Set<string>} */
 function selectedIds(selection) {
   if (!selection) return new Set();
@@ -110,6 +174,11 @@ function selectedIds(selection) {
  *   onBoard: () => void,
  *   onOverview: () => void,
  *   onAddNote: () => void,
+ *   onGroupEdit: (groupId: string, anchor: HTMLElement) => void,
+ *   onGroupDetail: (groupId: string, anchor: HTMLElement) => void,
+ *   onGroupRemove: (groupId: string, anchor: HTMLElement) => void,
+ *   onGroupOpen: (groupId: string) => void,
+ *   onAddGroup: () => void,
  *   isPinned: (id: string) => boolean,
  * }} ports
  */
@@ -125,6 +194,11 @@ export function createTimelineView({
   onBoard,
   onOverview,
   onAddNote,
+  onGroupEdit,
+  onGroupDetail,
+  onGroupRemove,
+  onGroupOpen,
+  onAddGroup,
   isPinned,
 }) {
   const filterSelect = /** @type {HTMLSelectElement} */ (
@@ -145,6 +219,12 @@ export function createTimelineView({
   };
   const groupsEl = /** @type {HTMLElement | null} */ (host.querySelector('.timeline-groups'));
   const chipsEl = /** @type {HTMLElement | null} */ (host.querySelector('.timeline-group-chips'));
+  const addNoteButton = /** @type {HTMLElement | null} */ (
+    host.querySelector('.timeline-toolbar [data-timeline-action="add-note"]')
+  );
+  const addGroupButton = /** @type {HTMLElement | null} */ (
+    host.querySelector('.timeline-toolbar [data-timeline-action="add-group"]')
+  );
   const overviewButton = /** @type {HTMLElement | null} */ (
     host.querySelector('.timeline-overview')
   );
@@ -156,18 +236,32 @@ export function createTimelineView({
   groupsEl?.append(descriptionEl);
 
   let filter = '';
-  // Session only: null (All) | { kind: 'group', id } | { kind: 'ungrouped' }.
-  /** @type {{ kind: 'group', id: string } | { kind: 'ungrouped' } | null} */
+  // Session only: null (All) | { kind: 'note', id } | { kind: 'other' }; lights the linked groups.
+  /** @type {{ kind: 'note', id: string } | { kind: 'other' } | null} */
   let highlight = null;
   let groupData = timelineGroups({ cards: [], relations: [] });
   let shownCount = 0;
+  // Group mode: how many of those are group nodes and how many are loose notes.
+  let shownGroups = 0;
   let current = { project: null, selection: null };
   /** @type {{ project: any, locale: string, filter: string } | null} */
   let built = null;
-  /** @type {Map<string, HTMLElement>} */
+  /** @type {Map<string, HTMLElement[]>} */
   let entryEls = new Map();
+  /** @type {Map<string, HTMLElement>} */
+  let groupEls = new Map();
+  // Group mode: member note id -> the group nodes that hold it (a note has no row of its own there).
+  /** @type {Map<string, HTMLElement[]>} */
+  let memberEls = new Map();
+  // Group mode: loose notes (outside every group, not structural) drawn as plain note cards.
+  /** @type {Map<string, HTMLElement>} */
+  let looseEls = new Map();
+  /** @type {Map<string, any>} */
+  let cardsById = new Map();
   /** @type {Set<string>} */
   let painted = new Set();
+  /** @type {Set<HTMLElement>} */
+  let selectedNodes = new Set();
   /** @type {HTMLElement | null} */
   let todayEl = null;
 
@@ -188,10 +282,6 @@ export function createTimelineView({
     if (pinned) date.setAttribute('aria-disabled', 'true');
 
     const title = node('h3');
-    const openButton = actionButton('open', '', 'timeline-open');
-    const openText = `${t('openDetail')}: ${card.title}`;
-    openButton.title = openText;
-    openButton.setAttribute('aria-label', openText);
     const colorButton = actionButton('color', '', 'timeline-color');
     const colorText = t(pinned ? 'quickColorPinnedHint' : 'quickColor');
     colorButton.title = colorText;
@@ -201,26 +291,16 @@ export function createTimelineView({
     title.append(
       editButton('title', card.title, 'timeline-title', pinned),
       colorButton,
-      openButton,
+      openDetailButton(card),
     );
 
-    const chip = actionButton('status', '', 'timeline-status-chip');
-    const label = statusLabel(status);
-    chip.append(node('span', 'card-status-text', label));
-    chip.setAttribute('aria-label', t('statusChangeFor', { status: label }));
-    if (pinned) chip.setAttribute('aria-disabled', 'true');
+    const chip = statusChipButton(status, pinned);
 
     const footer = node('footer', 'timeline-card-footer');
     footer.append(chip, boardButton(card.title, counts.get(card.id) || 0));
 
     const article = node('article', 'timeline-card');
-    // Same appearance variables as the canvas card, so the note keeps its own colours.
-    const { backgroundColor, textColor, borderColor } = card.style || {};
-    // The default yellow note paper reads as a softer cream on the Timeline; other colours stay.
-    const paper = /^#fff2b0$/i.test(backgroundColor || '') ? TIMELINE_CREAM : backgroundColor;
-    if (paper) article.style.setProperty('--card-background', paper);
-    if (textColor) article.style.setProperty('--card-ink', textColor);
-    if (borderColor) article.style.setProperty('--card-border', borderColor);
+    applyCardColors(article, card);
     // An empty summary keeps a clickable (placeholder) target so it can still be written here.
     const summary = node('p', 'timeline-summary');
     summary.append(
@@ -275,7 +355,7 @@ export function createTimelineView({
   function groupChip(kind, label, aria, count, id, description) {
     const chip = actionButton('group', '', 'timeline-group-chip');
     chip.dataset.timelineGroupKind = kind;
-    if (id) chip.dataset.timelineGroup = id;
+    if (id) chip.dataset.timelineChip = id;
     const name = node('span', 'timeline-group-name', label);
     if (id) chip.title = description ? `${label}\n${description}` : label;
     chip.append(name);
@@ -284,85 +364,108 @@ export function createTimelineView({
     return chip;
   }
 
+  // Chips are the notes that link into node groups, plus "Other"; with no link there is nothing to filter.
   function renderGroups() {
     if (!groupsEl || !chipsEl) return;
-    const { groups, ungrouped } = groupData;
-    groupsEl.hidden = !groups.length;
+    const { chips: noteChips, otherIds, looseIds } = groupData;
+    const otherCount = otherIds.length + looseIds.length;
+    groupsEl.hidden = !noteChips.length;
     const chips = [];
-    if (groups.length) {
+    if (noteChips.length) {
       chips.push(groupChip('all', t('timelineGroupAll'), t('timelineGroupAll')));
-      for (const group of groups) {
-        const count = group.memberIds.length;
-        const aria = t(count === 1 ? 'timelineGroupChipAriaOne' : 'timelineGroupChipAria', {
-          name: group.title,
+      for (const chip of noteChips) {
+        const count = chip.groupIds.length;
+        const aria = t(count === 1 ? 'timelineGroupNoteChipAriaOne' : 'timelineGroupNoteChipAria', {
+          name: chip.title,
           count,
         });
-        chips.push(groupChip('group', group.title, aria, count, group.id, group.description));
-      }
-      if (ungrouped.length) {
-        const count = ungrouped.length;
-        const aria = t(
-          count === 1 ? 'timelineGroupUngroupedAriaOne' : 'timelineGroupUngroupedAria',
-          { count },
+        chips.push(
+          groupChip('note', chip.title, aria, count, chip.id, cardsById.get(chip.id)?.summary),
         );
-        chips.push(groupChip('ungrouped', t('timelineGroupUngrouped'), aria, count));
+      }
+      if (otherCount) {
+        const aria = t(otherCount === 1 ? 'timelineGroupOtherAriaOne' : 'timelineGroupOtherAria', {
+          count: otherCount,
+        });
+        chips.push(groupChip('other', t('timelineGroupOther'), aria, otherCount));
       }
     }
     chipsEl.replaceChildren(...chips);
     chipsEl.classList.toggle('is-overflowing', chipsEl.scrollWidth > chipsEl.clientWidth + 1);
   }
 
-  /** @returns {Set<string> | null} ids to keep lit, null when nothing is highlighted */
+  /** @returns {Set<string> | null} group ids to keep lit, null when nothing is highlighted */
   function highlightedIds() {
-    if (!highlight) return null;
-    if (highlight.kind === 'ungrouped') return new Set(groupData.ungrouped);
-    const id = highlight.id;
-    const group = groupData.groups.find((candidate) => candidate.id === id);
-    return new Set(group ? group.memberIds : []);
+    const active = highlight;
+    if (!active) return null;
+    if (active.kind === 'other') return new Set(groupData.otherIds);
+    const chip = groupData.chips.find((candidate) => candidate.id === active.id);
+    return new Set(chip ? chip.groupIds : []);
   }
 
   // Class toggles only, so changing the highlight never rebuilds the strip (CC-31).
   function applyHighlight() {
+    const active = highlight;
     const lit = highlightedIds();
-    const description =
-      highlight?.kind === 'group'
-        ? groupData.groups.find((group) => group.id === highlight.id)?.description || ''
-        : '';
+    const description = active?.kind === 'note' ? cardsById.get(active.id)?.summary || '' : '';
     for (const chip of chipsEl?.querySelectorAll('.timeline-group-chip') || []) {
-      const { timelineGroupKind: kind, timelineGroup: id } = /** @type {HTMLElement} */ (chip)
+      const { timelineGroupKind: kind, timelineChip: id } = /** @type {HTMLElement} */ (chip)
         .dataset;
-      const pressed = highlight
-        ? kind === highlight.kind && (kind !== 'group' || id === /** @type {any} */ (highlight).id)
+      const pressed = active
+        ? kind === active.kind && (kind !== 'note' || id === active.id)
         : kind === 'all';
       chip.setAttribute('aria-pressed', String(pressed));
-      if (pressed && kind === 'group' && description)
+      // A long chip row scrolls sideways; keep the chosen chip reachable without animation.
+      if (pressed && kind !== 'all')
+        /** @type {HTMLElement} */ (chip).scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      if (pressed && kind === 'note' && description)
         chip.setAttribute('aria-describedby', DESCRIPTION_ID);
       else chip.removeAttribute('aria-describedby');
     }
     descriptionEl.textContent = description;
     descriptionEl.hidden = !description;
     let visible = 0;
-    const dim = (/** @type {HTMLElement} */ el, /** @type {string} */ id) => {
+    for (const [id, el] of groupEls) {
       el.classList.toggle('is-dimmed', !!lit && !lit.has(id));
-    };
-    for (const [id, el] of entryEls) {
-      dim(el, id);
       if (lit?.has(id)) visible += 1;
     }
-    for (const li of unscheduledList.children)
-      dim(/** @type {HTMLElement} */ (li), /** @type {HTMLElement} */ (li).dataset.cardId || '');
-    countEl.textContent = lit
-      ? t('timelineGroupHighlightCount', { count: visible, total: shownCount })
-      : t('timelineCount', { count: shownCount });
+    // Loose notes belong to "Other": lit there, dimmed under any note chip.
+    const looseLit = !active || active.kind === 'other';
+    for (const el of looseEls.values()) el.classList.toggle('is-dimmed', !looseLit);
+    if (lit && looseLit) visible += looseEls.size;
+    setCount(countText(visible, !!lit));
   }
 
-  // A highlight whose group (or the ungrouped chip) no longer exists falls back to All.
+  // The count is ellipsised in a narrow toolbar, so the full text is also its tooltip.
+  function setCount(text) {
+    countEl.textContent = text;
+    countEl.title = text;
+  }
+
+  /** @param {number} visible lit items @param {boolean} highlighted */
+  function countText(visible, highlighted) {
+    if (!groupData.groups.length) return t('timelineCount', { count: shownCount });
+    const notes = looseEls.size;
+    if (highlighted)
+      return t(notes ? 'timelineGroupHighlightCountItems' : 'timelineGroupHighlightCountGroups', {
+        count: visible,
+        total: shownCount,
+      });
+    if (notes) return t('timelineCountMixed', { groups: shownGroups, notes });
+    return t(shownGroups === 1 ? 'timelineCountGroupsOne' : 'timelineCountGroups', {
+      count: shownGroups,
+    });
+  }
+
+  // A highlight whose chip note (or "Other") no longer exists falls back to All.
   function dropStaleHighlight() {
-    if (!highlight) return;
+    const active = highlight;
+    if (!active) return;
+    const { chips, otherIds, looseIds } = groupData;
     const stale =
-      highlight.kind === 'ungrouped'
-        ? !groupData.groups.length || !groupData.ungrouped.length
-        : !groupData.groups.some((group) => group.id === /** @type {any} */ (highlight).id);
+      active.kind === 'other'
+        ? !chips.length || !(otherIds.length || looseIds.length)
+        : !chips.some((chip) => chip.id === active.id);
     if (stale) highlight = null;
   }
 
@@ -377,50 +480,210 @@ export function createTimelineView({
     applyHighlight();
   }
 
+  /** Title button and the member count that opens the group's notes on Note Board. */
+  function buildGroupParts(group, members) {
+    const title = actionButton('group-edit', group.title, 'timeline-title timeline-group-title');
+    title.setAttribute('aria-label', t('timelineGroupEdit', { name: group.title }));
+    const count = members.length;
+    // Styled like the note's board button; the member count is its text.
+    const toggle = actionButton('group-open', '', 'timeline-board timeline-group-toggle');
+    toggle.dataset.count = String(count);
+    toggle.append(
+      node(
+        'span',
+        'timeline-board-count',
+        t(count === 1 ? 'timelineGroupMembersOne' : 'timelineGroupMembers', { count }),
+      ),
+    );
+    const label = t(count === 1 ? 'timelineGroupOpenOne' : 'timelineGroupOpen', {
+      name: group.title,
+      count,
+    });
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    return { title, toggle };
+  }
+
+  /** Dated group node on the strip; its range is derived from the notes, never stored. */
+  function buildGroupNode(group, members, side) {
+    const { title, toggle } = buildGroupParts(group, members);
+    const li = node('li', 'timeline-entry timeline-group-node');
+    li.dataset.groupId = group.id;
+    li.dataset.side = side;
+    // Status and colours are derived from the members (nothing stored): the first note sets the paper.
+    const status = groupStatus(group.memberIds.map((id) => effectiveStatus(cardsById.get(id))));
+    li.dataset.cardStatus = status;
+    const heading = node('h3');
+    heading.append(
+      title,
+      groupIcon('color', group.title),
+      groupIcon('open', group.title),
+      groupIcon('remove', group.title),
+    );
+    const date = node('span', 'timeline-date is-derived', dateRange(group.start, group.end));
+    date.append(node('span', 'timeline-date-source', t('timelineGroupDateDerived')));
+    date.title = t('timelineGroupDateDerivedHint');
+    const summary = node('p', 'timeline-summary timeline-group-summary', group.description);
+    summary.hidden = !group.description;
+    const footer = node('footer', 'timeline-card-footer');
+    footer.append(derivedStatusChip(status), toggle);
+    const article = node('article', 'timeline-card');
+    applyCardColors(article, cardsById.get(group.memberIds[0]));
+    article.append(heading, date, summary, footer);
+    li.append(node('span', 'timeline-marker'), article);
+    return li;
+  }
+
+  /** Group without any dated note: a row under "Unscheduled". */
+  function buildGroupRow(group, members) {
+    const { title, toggle } = buildGroupParts(group, members);
+    const li = node('li', 'timeline-group-row');
+    li.dataset.groupId = group.id;
+    li.append(title, groupIcon('open', group.title), groupIcon('remove', group.title), toggle);
+    return li;
+  }
+
   function rebuild() {
     const { project } = current;
     renderInfo(project);
     groupData = timelineGroups(project);
+    const groupMode = groupData.groups.length > 0;
+    cardsById = new Map((project.cards || []).map((card) => [card.id, card]));
     dropStaleHighlight();
     renderGroups();
+    if (addNoteButton) addNoteButton.hidden = groupMode;
+    if (addGroupButton) addGroupButton.hidden = !groupMode;
     const keepScroll = scrollEl.scrollLeft;
     entryEls = new Map();
+    groupEls = new Map();
+    memberEls = new Map();
+    looseEls = new Map();
     painted = new Set();
+    selectedNodes = new Set();
     todayEl = null;
     filterSelect.value = filter;
     const model = timelineEntries(project);
     const counts = ownedCounts(project);
-    const entries = filterEntries(project, model.entries, filter || null);
-    const cards = new Map((project.cards || []).map((card) => [card.id, card]));
-    const unscheduled = filter
-      ? model.unscheduled.filter((id) => effectiveStatus(cards.get(id)) === filter)
-      : model.unscheduled;
+    const cards = cardsById;
+    const view = groupMode
+      ? buildGroupStrip(model, counts)
+      : buildNoteStrip(project, model, counts);
 
-    const items = entries.map((entry, index) => {
-      const li = buildEntry(cards.get(entry.id), entry, index % 2 ? 'below' : 'above', counts);
-      entryEls.set(entry.id, li);
-      return li;
-    });
-    if (items.length) {
+    if (view.items.length) {
       todayEl = node('li', 'timeline-today');
       todayEl.setAttribute('aria-label', `${t('timelineToday')}: ${calendarDate(todayKey())}`);
       todayEl.dataset.label = t('timelineToday');
-      items.splice(todayIndex(entries, todayKey()), 0, todayEl);
+      view.items.splice(todayIndex(view.dated, todayKey()), 0, todayEl);
     }
-    trackEl.replaceChildren(...items);
+    trackEl.replaceChildren(...view.items);
 
-    unscheduledList.replaceChildren(
-      ...unscheduled.map((id) => buildUnscheduled(cards.get(id), counts)),
-    );
-    unscheduledEl.hidden = !unscheduled.length;
-    unscheduledSummary.textContent = t('timelineUnscheduled', { count: unscheduled.length });
-    if (!model.entries.length && unscheduled.length) unscheduledEl.open = true;
+    unscheduledList.replaceChildren(...view.unscheduledItems);
+    unscheduledEl.hidden = !view.unscheduledItems.length;
+    unscheduledSummary.textContent = t('timelineUnscheduled', {
+      count: view.unscheduledItems.length,
+    });
+    if (!view.total && view.unscheduledItems.length) unscheduledEl.open = true;
 
-    shownCount = entries.length;
-    renderEmpty(model.entries.length, entries.length, unscheduled.length, cards.size);
+    shownCount = view.dated.length + (groupMode ? view.unscheduledItems.length : 0);
+    shownGroups = groupMode ? groupEls.size : 0;
+    renderEmpty(view.total, view.dated.length, view.unscheduledItems.length, cards.size);
     scrollEl.scrollLeft = keepScroll;
     if (overviewButton) overviewButton.hidden = !cards.size;
     applyHighlight();
+  }
+
+  /** Legacy strip: one entry per dated note, one row per unscheduled note. */
+  function buildNoteStrip(project, model, counts) {
+    const dated = filterEntries(project, model.entries, filter || null);
+    const unscheduled = filter
+      ? model.unscheduled.filter((id) => effectiveStatus(cardsById.get(id)) === filter)
+      : model.unscheduled;
+    const items = dated.map((entry, index) => {
+      const li = buildEntry(cardsById.get(entry.id), entry, index % 2 ? 'below' : 'above', counts);
+      entryEls.set(entry.id, [li]);
+      return li;
+    });
+    return {
+      dated,
+      items,
+      unscheduledItems: unscheduled.map((id) => buildUnscheduled(cardsById.get(id), counts)),
+      total: model.entries.length,
+    };
+  }
+
+  /** Sort key of a dated strip item: start, then end (or start). @param {{ start: string, end?: string | null }} range */
+  const rangeKey = (range) => [range.start, range.end ?? range.start];
+  /** @param {{ start: string, end?: string | null }} a @param {{ start: string, end?: string | null }} b */
+  function compareRange(a, b) {
+    const [x, y] = [rangeKey(a), rangeKey(b)];
+    return (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0);
+  }
+
+  // Group mode: nodes and loose notes share the strip. A group shows when at least one member
+  // matches the status filter (with those members only); a loose note shows when it matches itself.
+  function buildGroupStrip(model, counts) {
+    const dated = [];
+    const undated = [];
+    for (const group of groupData.groups) {
+      const members = group.memberIds
+        .map((id) => cardsById.get(id))
+        .filter((card) => card && (!filter || effectiveStatus(card) === filter));
+      if (members.length)
+        (group.start === null ? undated : dated).push({
+          kind: 'group',
+          range: group,
+          group,
+          members,
+        });
+    }
+    const loose = new Set(groupData.looseIds);
+    const matches = (id) => !filter || effectiveStatus(cardsById.get(id)) === filter;
+    const looseEntries = model.entries.filter((entry) => loose.has(entry.id));
+    const looseDated = looseEntries.filter((entry) => matches(entry.id));
+    // Both lists are already in range order; groups win ties so a node never trails its own day.
+    const merged = [];
+    for (let g = 0, n = 0; g < dated.length || n < looseDated.length;) {
+      const takeGroup =
+        n >= looseDated.length ||
+        (g < dated.length && compareRange(dated[g].range, looseDated[n]) <= 0);
+      merged.push(
+        takeGroup ? dated[g++] : { kind: 'note', range: looseDated[n], entry: looseDated[n++] },
+      );
+    }
+    const track = (group, members, li) => {
+      groupEls.set(group.id, li);
+      for (const card of members) {
+        const holders = memberEls.get(card.id);
+        if (holders) holders.push(li);
+        else memberEls.set(card.id, [li]);
+      }
+      return li;
+    };
+    const items = merged.map((item, at) => {
+      const side = at % 2 ? 'below' : 'above';
+      if (item.kind === 'group')
+        return track(item.group, item.members, buildGroupNode(item.group, item.members, side));
+      const li = buildEntry(cardsById.get(item.entry.id), item.entry, side, counts);
+      entryEls.set(item.entry.id, [li]);
+      looseEls.set(item.entry.id, li);
+      return li;
+    });
+    const unscheduledItems = [
+      ...undated.map(({ group, members }) => track(group, members, buildGroupRow(group, members))),
+      ...model.unscheduled
+        .filter((id) => loose.has(id) && matches(id))
+        .map((id) => {
+          const li = buildUnscheduled(cardsById.get(id), counts);
+          looseEls.set(id, li);
+          return li;
+        }),
+    ];
+    return {
+      dated: merged.map((item) => item.range),
+      items,
+      unscheduledItems,
+      total: groupData.groups.filter((group) => group.start !== null).length + looseEntries.length,
+    };
   }
 
   function renderEmpty(total, shown, unscheduledShown, cardCount) {
@@ -455,11 +718,16 @@ export function createTimelineView({
 
   function paintSelection() {
     const next = selectedIds(current.selection);
-    for (const id of painted) if (!next.has(id)) entryEls.get(id)?.classList.remove('selected');
-    for (const id of next) {
-      const el = entryEls.get(id);
-      if (el) el.classList.add('selected');
-    }
+    for (const id of painted)
+      if (!next.has(id)) for (const el of entryEls.get(id) || []) el.classList.remove('selected');
+    for (const el of selectedNodes) el.classList.remove('has-selected');
+    selectedNodes.clear();
+    for (const id of next) for (const el of entryEls.get(id) || []) el.classList.add('selected');
+    for (const id of next)
+      for (const el of memberEls.get(id) || []) {
+        el.classList.add('has-selected');
+        selectedNodes.add(el);
+      }
     painted = new Set([...next].filter((id) => entryEls.has(id)));
   }
 
@@ -487,10 +755,25 @@ export function createTimelineView({
     const owner = [...host.querySelectorAll('[data-card-id]')].find(
       (el) => el.dataset.cardId === id,
     );
-    const button = selector ? owner?.querySelector(selector) || null : null;
-    // A button inside the closed list cannot take focus.
+    // In group mode a member note's Timeline target is its group node (title button).
+    const holder = owner ? null : memberEls.get(id)?.[0];
+    const button = owner
+      ? (selector && owner.querySelector(selector)) || null
+      : (part === 'title' && holder?.querySelector('[data-timeline-action="group-edit"]')) || null;
+    // A button inside the closed "Unscheduled" list cannot take focus.
     if (button && unscheduledEl.contains(button)) unscheduledEl.open = true;
     return button;
+  }
+
+  // True when the card has a row on the Timeline (entry, unscheduled row or member row).
+  /** @param {string} id */
+  function shows(id) {
+    const { project } = current;
+    if (!project) return false;
+    const grouped = timelineGroups(project);
+    if (grouped.groups.length) return grouped.groupsOf.has(id) || grouped.looseIds.includes(id);
+    const model = timelineEntries(project);
+    return model.unscheduled.includes(id) || model.entries.some((entry) => entry.id === id);
   }
 
   /** @param {string} field */
@@ -498,11 +781,13 @@ export function createTimelineView({
 
   function reveal(id) {
     if (!current.project) return;
-    if (filter && !entryEls.has(id) && !timelineEntries(current.project).unscheduled.includes(id))
-      setFilter('');
-    const el = entryEls.get(id);
-    centerInStrip(el);
-    /** @type {HTMLElement | null} */ (element(id, 'title'))?.focus({ preventScroll: true });
+    const filteredOut = groupData.groups.length
+      ? !memberEls.has(id) && !looseEls.has(id) && shows(id)
+      : !entryEls.has(id) && !timelineEntries(current.project).unscheduled.includes(id);
+    if (filter && filteredOut) setFilter('');
+    const title = /** @type {HTMLElement | null} */ (element(id, 'title'));
+    centerInStrip(/** @type {HTMLElement | null} */ (title?.closest('.timeline-entry') || null));
+    title?.focus({ preventScroll: true });
   }
 
   function reset() {
@@ -530,11 +815,22 @@ export function createTimelineView({
     else if (action === 'board') onBoard();
     else if (action === 'overview') onOverview();
     else if (action === 'add-note') onAddNote();
+    else if (action === 'add-group') onAddGroup();
     else if (action === 'group') {
-      const { timelineGroupKind: kind, timelineGroup: groupId } = button.dataset;
+      const { timelineGroupKind: kind, timelineChip: chipId } = button.dataset;
       if (kind === 'all') setHighlight(null);
-      else if (kind === 'ungrouped') setHighlight({ kind: 'ungrouped' });
-      else if (groupId) setHighlight({ kind: 'group', id: groupId });
+      else if (kind === 'other') setHighlight({ kind: 'other' });
+      else if (chipId) setHighlight({ kind: 'note', id: chipId });
+    } else if (
+      ['group-edit', 'group-detail', 'group-remove', 'group-open'].includes(action || '')
+    ) {
+      const groupId = /** @type {HTMLElement | null} */ (button.closest(GROUP_SELECTOR))?.dataset
+        .groupId;
+      if (!groupId) return;
+      if (action === 'group-edit') onGroupEdit(groupId, button);
+      else if (action === 'group-detail') onGroupDetail(groupId, button);
+      else if (action === 'group-remove') onGroupRemove(groupId, button);
+      else onGroupOpen(groupId);
     } else if (action === 'clear-filter') setFilter('');
     else if (id && action === 'open') onOpen(id);
     else if (id && action === 'edit') onEdit(id, button, button.dataset.timelineField || 'title');
@@ -550,8 +846,8 @@ export function createTimelineView({
 
   host.addEventListener('keydown', (event) => {
     const target = /** @type {HTMLElement} */ (event.target);
-    if (!target.matches?.(TITLE_SELECTOR) || !trackEl.contains(target)) return;
-    const titles = [...trackEl.querySelectorAll(TITLE_SELECTOR)];
+    if (!target.matches?.(STRIP_TITLE_SELECTOR) || !trackEl.contains(target)) return;
+    const titles = [...trackEl.querySelectorAll(STRIP_TITLE_SELECTOR)];
     const at = titles.indexOf(target);
     const next = {
       ArrowLeft: at - 1,
@@ -640,5 +936,18 @@ export function createTimelineView({
     scrollEl.scrollLeft = scrollLeft;
   };
 
-  return { render, reveal, element, infoElement, reset, context, restore };
+  /**
+   * A button of a group node or row, to return focus after its Detail closes.
+   * @param {string} groupId @param {'edit' | 'detail' | 'remove'} part
+   */
+  function groupElement(groupId, part) {
+    const owner = [...host.querySelectorAll(GROUP_SELECTOR)].find(
+      (el) => /** @type {HTMLElement} */ (el).dataset.groupId === groupId,
+    );
+    const button = owner?.querySelector(`[data-timeline-action="group-${part}"]`) || null;
+    if (button && unscheduledEl.contains(button)) unscheduledEl.open = true;
+    return /** @type {HTMLElement | null} */ (button);
+  }
+
+  return { render, reveal, shows, element, groupElement, infoElement, reset, context, restore };
 }

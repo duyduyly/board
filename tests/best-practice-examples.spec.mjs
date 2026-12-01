@@ -23,20 +23,26 @@ const MIND_ROOTS = {
   'learn-topic': ['lt-root', 'Học Git cơ bản'],
   'learn-topic-blank': ['ltb-root', '[Chủ đề bạn đang học]'],
 };
-const PLAN_CHIPS = ['Giai đoạn 1 · Khảo sát', 'Giai đoạn 2 · Xây dựng', 'Giai đoạn 3 · Ra mắt'];
-const BLANK_CHIPS = ['[Giai đoạn 1]', '[Giai đoạn 2]', '[Giai đoạn 3]'];
+// Outermost groups are the Timeline nodes; only a note linking into a group is a chip.
+const PLAN_NODES = [
+  ['pp-g-discover', 'Giai đoạn 1 · Khảo sát'],
+  ['pp-g-build', 'Giai đoạn 2 · Xây dựng'],
+  ['pp-g-launch', 'Giai đoạn 3 · Ra mắt'],
+];
+const BLANK_NODES = [
+  ['ppb-g-1', '[Giai đoạn 1]'],
+  ['ppb-g-2', '[Giai đoạn 2]'],
+  ['ppb-g-3', '[Giai đoạn 3]'],
+];
 
 const tile = (page, id) => page.locator(`[data-template="${id}"]`);
 const frames = (page) => page.locator('.group-frame[data-group-id]');
 const groupArrows = (page) => page.locator('.group-links path[data-link-id]');
-const groupChips = (page) => page.locator('button.timeline-group-chip[data-timeline-group]');
+const noteChips = (page) =>
+  page.locator('button.timeline-group-chip[data-timeline-group-kind="note"]');
 const allChips = (page) => page.locator('.timeline-groups button.timeline-group-chip');
 const scope = (page) => page.locator('#board-scope');
-const row = (page, id) =>
-  page.locator(
-    `#timeline-view li.timeline-entry[data-card-id="${id}"], #timeline-view details.timeline-unscheduled li[data-card-id="${id}"]`,
-  );
-const entry = (page, id) => page.locator(`#timeline-view li.timeline-entry[data-card-id="${id}"]`);
+const groupNode = (page, id) => page.locator(`#timeline-view li[data-group-id="${id}"]`);
 
 let errors;
 let foreignRequests;
@@ -63,11 +69,17 @@ async function openTimelineTile(page, id) {
   await openTile(page, id);
   await expect(page.locator('#timeline-view')).toBeVisible();
 }
-async function openBoardOf(page, id) {
+async function openBoardOf(page, groupId, cardId) {
   const unscheduled = page.locator('details.timeline-unscheduled');
-  if ((await unscheduled.count()) && !(await unscheduled.evaluate((el) => el.open)))
+  if (
+    (await unscheduled.locator('summary').isVisible()) &&
+    !(await unscheduled.evaluate((el) => el.open))
+  )
     await unscheduled.locator('summary').click();
-  await row(page, id).locator('[data-timeline-action="board-open"]').first().click();
+  // The member count opens the group's notes on Note Board; the node board opens from the note there.
+  await groupNode(page, groupId).locator('[data-timeline-action="group-open"]').click();
+  await expect(page.locator('#timeline-view')).not.toBeVisible();
+  await page.locator(`.graph-card[data-id="${cardId}"] .card-board-badge`).click();
   await expect(scope(page)).toBeVisible();
 }
 
@@ -87,31 +99,32 @@ for (const [id, [rootId, title]] of Object.entries(MIND_ROOTS)) {
   });
 }
 
-test('project-plan opens on the Timeline, chips light members and the design board opens', async ({
+test('project-plan opens on the Timeline, the risks chip lights its group and the design board opens', async ({
   page,
 }) => {
   await openTimelineTile(page, 'project-plan');
   await expect(page.locator('.timeline-intro')).toContainText('Ra mắt website cửa hàng');
-  await expect(allChips(page)).toHaveCount(5); // All + 3 groups + Ungrouped
-  await expect(groupChips(page)).toHaveCount(3);
-  for (const [i, name] of PLAN_CHIPS.entries())
-    await expect(groupChips(page).nth(i)).toContainText(name);
+  await expect(allChips(page)).toHaveCount(3); // All + the "Rủi ro ra mắt" note chip + Other
+  await expect(noteChips(page)).toHaveCount(1);
+  await expect(noteChips(page).first()).toContainText('Rủi ro ra mắt');
+  for (const [id, name] of PLAN_NODES)
+    await expect(groupNode(page, id).locator('.timeline-group-title')).toContainText(name);
   await expect(
     page.locator('button.timeline-group-chip[data-timeline-group-kind="all"]'),
   ).toHaveAttribute('aria-pressed', 'true');
   await expect(
-    page.locator('button.timeline-group-chip[data-timeline-group-kind="ungrouped"]'),
+    page.locator('button.timeline-group-chip[data-timeline-group-kind="other"]'),
   ).toBeVisible();
 
-  await groupChips(page).nth(1).click();
-  await expect(groupChips(page).nth(1)).toHaveAttribute('aria-pressed', 'true');
-  await expect(entry(page, 'pp-kickoff')).toHaveClass(/is-dimmed/);
-  await expect(entry(page, 'pp-build')).not.toHaveClass(/is-dimmed/);
-  await expect(entry(page, 'pp-payment')).not.toHaveClass(/is-dimmed/);
-  await groupChips(page).nth(1).click();
+  await noteChips(page).first().click();
+  await expect(noteChips(page).first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(groupNode(page, 'pp-g-discover')).toHaveClass(/is-dimmed/);
+  await expect(groupNode(page, 'pp-g-build')).toHaveClass(/is-dimmed/);
+  await expect(groupNode(page, 'pp-g-launch')).not.toHaveClass(/is-dimmed/);
+  await noteChips(page).first().click();
   await expect(page.locator('#timeline-view .is-dimmed')).toHaveCount(0);
 
-  await openBoardOf(page, 'pp-design');
+  await openBoardOf(page, 'pp-g-build', 'pp-design');
   await expect(scope(page).locator('.board-scope-title')).toHaveText('Thiết kế giao diện');
   await expect(page.locator('.graph-card')).toHaveCount(3);
   await scope(page).locator('[data-scope-action=timeline]').click();
@@ -123,10 +136,11 @@ test('project-plan-blank opens on the Timeline with placeholders and a 2-note bo
 }) => {
   await openTimelineTile(page, 'project-plan-blank');
   await expect(page.locator('.timeline-intro')).toContainText('[Tên dự án]');
-  await expect(groupChips(page)).toHaveCount(3);
-  for (const [i, name] of BLANK_CHIPS.entries())
-    await expect(groupChips(page).nth(i)).toContainText(name);
-  await openBoardOf(page, 'ppb-2-1');
+  // No note links into a group, so there are no chips to filter by.
+  await expect(allChips(page)).toHaveCount(0);
+  for (const [id, name] of BLANK_NODES)
+    await expect(groupNode(page, id).locator('.timeline-group-title')).toContainText(name);
+  await openBoardOf(page, 'ppb-g-2', 'ppb-2-1');
   await expect(page.locator('.graph-card')).toHaveCount(2);
   await scope(page).locator('[data-scope-action=timeline]').click();
   await expect(page.locator('#timeline-view')).toBeVisible();

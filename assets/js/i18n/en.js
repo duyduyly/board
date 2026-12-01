@@ -280,7 +280,7 @@ export default {
   cornerGuide:
     'Orthogonal: drag squares1/2 in two dimensions to edit bends independently; the circle moves the whole route. card-atlas:edge may include corners:{card:{axis:"horizontal",source:{x:120,y:-180},target:{x:-120,y:-100}}}; mind works similarly. source/target are world-pixel control offsets from endpoint-card centers, not relation endpoint IDs; each coordinate is bounded to ±10000. corners takes precedence over adjustments in the same view. Reset removes both for the active view. Manual control does not automatically avoid obstacles.',
   groupsGuide:
-    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). An outermost group (no parentId) on the project board is also a Timeline group when it has Timeline notes.',
+    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). Optional "document" (same shape as a note’s card-atlas:document) and "images" (same shape as card-atlas:images) hold the group’s Detail; on the Timeline the arrow icon of a group node opens it. An outermost group (no parentId) on the project board is also one Timeline node; a note outside it with a "links" arrow into the group is a chip.',
   routingGuide:
     'Connectors: open a relation and choose its route. Example: "card-atlas:edge":{"route":"orthogonal","adjustments":{"card":-200,"mind":100}}. Routes: curved, straight, orthogonal, zigzag. Optional per-view adjustments are world-pixel offsets from -2000 to 2000, for curved/orthogonal only. Use Adjust connector on Canvas, drag the handle or use arrow keys (Shift:10px), Reset or Done. Reset removes only the active view adjustment. Manual controls do not auto-route; use Automatic mode for obstacle avoidance. Pinned incident relations stay locked. Omit to retain legacy routing.',
   groupCreate: 'Create group',
@@ -349,18 +349,18 @@ export default {
     'Wrap the {count} selected groups (and notes at the same level) in a new parent group',
   groupWrapHintOne: 'Wrap the selected group (and notes at the same level) in a new parent group',
   groupWrapTimelineHint:
-    'Wrap the {count} selected groups (and notes at the same level) in a new parent group. On the Timeline the parent becomes one chip in place of these groups.',
+    'Wrap the {count} selected groups (and notes at the same level) in a new parent group. On the Timeline the parent becomes one node in place of these groups.',
   groupWrapTimelineHintOne:
-    'Wrap the selected group (and notes at the same level) in a new parent group. On the Timeline the parent becomes one chip in place of this group.',
+    'Wrap the selected group (and notes at the same level) in a new parent group. On the Timeline the parent becomes one node in place of this group.',
   groupWrapPartial: 'To wrap a group, select all of its notes, including those in its subgroups.',
   groupWrapLevel:
     'The selected groups and notes must be at the same level: inside the same group, or outside every group.',
   groupWrapTooDeep: 'Cannot wrap: groups would nest deeper than 3 levels.',
   groupWrapCreatedUndo: 'Parent group created. Press Undo to separate the groups again.',
   groupWrapTimelineDone:
-    'On the Timeline, “{title}” is now one chip in place of {count} groups; the groups inside are annotations.',
+    'On the Timeline, “{title}” is now one node in place of {count} groups; the groups inside are annotations.',
   groupWrapTimelineDoneOne:
-    'On the Timeline, “{title}” is now one chip in place of {count} group; the group inside is an annotation.',
+    'On the Timeline, “{title}” is now one node in place of {count} group; the group inside is an annotation.',
   edgeRoute: 'Connector route',
   routecurved: 'Curved',
   routestraight: 'Straight',
@@ -409,7 +409,7 @@ export default {
     'Drag a note connector and drop it on a group frame (its title or an empty area) to draw an arrow to the group. With the keyboard: Enter on the connector, then Enter on the frame title. Uncheck an arrow in the edit dialog to remove it.',
   quickHelpGroupTimeline: 'Groups on the Timeline',
   quickHelpGroupTimelineBody:
-    'Each outermost group on the project board shows as a chip on the Timeline; the chip title and description come from the group. Members are notes inside the group frame (including subgroups) or with an arrow into the group. Subgroups are only annotations. The "Timeline group" library item creates a note in a new group. To add more members, go to Note Board and drag notes into the group frame or draw an arrow into the group.',
+    'Each outermost group on the project board is one node on the Timeline; the node title and description come from the group, and its dates are derived from its member notes. Members are the notes inside the group frame (including subgroups); open a node to see its notes. A note outside the group with an arrow into it is a chip: click the chip to highlight the groups it links to. Notes outside every group appear as ordinary note cards under the chip Other; notes that only outline the project (a chip, or a note that reaches a chip through relations such as At Home → 01. Bedroom) stay hidden. Subgroups are only annotations. The "Timeline group" library item creates a new node. To add members, go to Note Board and drag notes into the group frame or draw an arrow into the group.',
   quickHelpWrite: 'Write a document',
   quickHelpWriteBody:
     'In the editor tab, Paragraph, Heading, List, Table and Image insert a block right after the selected one. Double-click text to edit it; Enter starts a new paragraph and Shift + Enter breaks the line. Choose Apply to save it to the note.',
@@ -653,7 +653,7 @@ export default {
   kindImageText: 'Image and text',
   kindTimelineGroup: 'Timeline group',
   kindTimelineGroupHint:
-    'Creates a note in a new group. Each outermost group on the project board is a group on the Timeline. Add members on Note Board: drag notes into the group frame or draw an arrow into the group.',
+    'Creates a new node with its first note. Each outermost group on the project board is a node on the Timeline. Add members on Note Board: drag notes into the group frame or draw an arrow into the group.',
   timelineGroupCreatedUndo: 'Group and note created. Press Undo to remove them.',
   timelineGroupBoardOnly:
     'Timeline groups are created on the project board; groups inside a node board do not show on the Timeline.',
@@ -918,7 +918,7 @@ export default {
   relation: 'Relation',
   removeConfirm: 'Delete selected item',
   aiGuide:
-    'Generate a JSON project with version "1.0", cards and relations arrays. Each card requires a stable unique id and non-empty title. Each relation requires a unique id, source and target referencing existing cards. No self-loops. Types are arbitrary strings. Position may be omitted for a default grid. Use only fields in the schema; place producer data in namespaced extensions. Maximum canonical JSON export size 10 MiB. Maximum 500 cards, 2000 relations and 100000 content characters/card. Store HTML in extensions["card-atlas:document"] with version 1, format "html-bs5", and components as an array of strings or {tag, attributes, children} nodes; content contains the corresponding plain text. Use supported tags and attributes; do not include scripts; images may use HTTP(S) URLs or attachments. Return valid JSON only, without prose or code fences. Appearance extension card-atlas:appearance supports shape rectangle|rounded|square|circle|ellipse|diamond|triangle|hexagon|star|heart|octagon|arrow|isosceles-triangle|right-triangle, sizeMode manual|fit, titleFontSize12–72, radius0–100, borderWidth0–8, align left|center|right, shadow none|soft and transparent boolean flags. Shape does not change kind/type. Geometry is per view; ratio outlines inscribed in legacy bounds. Never provide CSS/SVG paths. card-atlas:metadata supports pinned boolean and createdAt canonical UTC ISO yyyy-MM-ddTHH:mm:ss.SSSZ and optional createdDate calendar YYYY-MM-DD; omit unknown dates. card-atlas:typography accepts optional title/summary/type objects with fontSize8–72, color #RRGGBB and fontFamily system|serif|mono. Omit overrides to keep existing defaults. Put Mermaid diagrams in pre > code with class language-mermaid; they are drawn in the reading view. Do not use %%{init}, frontmatter, style, classDef, click or URLs. Embed a YouTube video with an a element with class board-video and a YouTube URL as href. Images in JSON are HTTP(S) URLs or attachments only; data URLs are accepted only when pasted through Import HTML. Note schedules live in extensions["card-atlas:schedule"] {start "YYYY-MM-DD", optional end, end not before start}; Timeline is enabled by project.extensions["card-atlas:timeline"] {version: 1, title?, description?} (title up to 200 characters, description up to 500, non-whitespace); Timeline group chips come from outermost groups (no parentId) on the project board that contain at least one Timeline note (members are notes in the "cardIds" of that group and its subgroups, or notes with "links" into them; subgroups are only annotations and a note may belong to several groups; the highlight is session-only); do not invent schedules the user has not set. A note inside another note’s board carries extensions["card-atlas:owner"] {nodeId} pointing to a root note (no nesting, only when a Timeline exists); relations and groups only connect notes in the same board. A node board’s Mind root lives in project.extensions["card-atlas:mind-map"].boardRoots {nodeId: rootId}, and the root must be a note of that board.',
+    'Generate a JSON project with version "1.0", cards and relations arrays. Each card requires a stable unique id and non-empty title. Each relation requires a unique id, source and target referencing existing cards. No self-loops. Types are arbitrary strings. Position may be omitted for a default grid. Use only fields in the schema; place producer data in namespaced extensions. Maximum canonical JSON export size 10 MiB. Maximum 500 cards, 2000 relations and 100000 content characters/card. Store HTML in extensions["card-atlas:document"] with version 1, format "html-bs5", and components as an array of strings or {tag, attributes, children} nodes; content contains the corresponding plain text. Use supported tags and attributes; do not include scripts; images may use HTTP(S) URLs or attachments. Return valid JSON only, without prose or code fences. Appearance extension card-atlas:appearance supports shape rectangle|rounded|square|circle|ellipse|diamond|triangle|hexagon|star|heart|octagon|arrow|isosceles-triangle|right-triangle, sizeMode manual|fit, titleFontSize12–72, radius0–100, borderWidth0–8, align left|center|right, shadow none|soft and transparent boolean flags. Shape does not change kind/type. Geometry is per view; ratio outlines inscribed in legacy bounds. Never provide CSS/SVG paths. card-atlas:metadata supports pinned boolean and createdAt canonical UTC ISO yyyy-MM-ddTHH:mm:ss.SSSZ and optional createdDate calendar YYYY-MM-DD; omit unknown dates. card-atlas:typography accepts optional title/summary/type objects with fontSize8–72, color #RRGGBB and fontFamily system|serif|mono. Omit overrides to keep existing defaults. Put Mermaid diagrams in pre > code with class language-mermaid; they are drawn in the reading view. Do not use %%{init}, frontmatter, style, classDef, click or URLs. Embed a YouTube video with an a element with class board-video and a YouTube URL as href. Images in JSON are HTTP(S) URLs or attachments only; data URLs are accepted only when pasted through Import HTML. Note schedules live in extensions["card-atlas:schedule"] {start "YYYY-MM-DD", optional end, end not before start}; Timeline is enabled by project.extensions["card-atlas:timeline"] {version: 1, title?, description?} (title up to 200 characters, description up to 500, non-whitespace); Timeline nodes come from outermost groups (no parentId) on the project board (members are notes in the "cardIds" of that group and its subgroups; subgroups are only annotations; a group with no dated member goes to Unscheduled and the dates of a group derive from its members); a note outside the groups with "links" into groups becomes a chip that highlights those groups (session-only), and a note outside every group shows as an ordinary note under Other unless it only outlines the project (a chip, or a note that reaches a chip through relations), which stays hidden; do not invent schedules the user has not set. A note inside another note’s board carries extensions["card-atlas:owner"] {nodeId} pointing to a root note (no nesting, only when a Timeline exists); relations and groups only connect notes in the same board. A node board’s Mind root lives in project.extensions["card-atlas:mind-map"].boardRoots {nodeId: rootId}, and the root must be a note of that board.',
   galleryTitle: 'Templates',
   galleryIntro: 'Choose a template to start. Open a note to edit visually or with HTML code.',
   templateCategories: 'Template categories',
@@ -1137,15 +1137,39 @@ export default {
   scheduleBlocked: 'The schedule cannot be edited right now.',
   errorScheduleOrder: 'The end date cannot be before the start date.',
   timelineGuide:
-    'Timeline is enabled by project.extensions["card-atlas:timeline"] shaped as {version: 1, title?, description?}; title is at most 200 characters and description at most 500, both non-whitespace. Timeline group chips come from outermost groups (no parentId) on the project board that contain at least one Timeline note: members are notes inside the group frame (including subgroups) or with a "links" arrow into the group; subgroups are only annotations, and a note may belong to several groups (the highlight is session-only). A note schedule lives in extensions["card-atlas:schedule"] shaped as {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end must not be before start. Dates are local calendar dates with no time. A note without a schedule falls back to its note date or appears under Unscheduled. The Timeline orders events, not to time scale; schedules are set only by the user and the app never adds one.',
-  timelineGroupsLabel: 'Groups',
+    'Timeline is enabled by project.extensions["card-atlas:timeline"] shaped as {version: 1, title?, description?}; title is at most 200 characters and description at most 500, both non-whitespace. Timeline nodes come from outermost groups (no parentId) on the project board: members are notes inside the group frame (including subgroups); a group with no dated member appears under Unscheduled, and its dates derive from its members. A note outside the groups with a "links" arrow into one or more groups is a chip that highlights those groups (session-only); a note outside every group appears as an ordinary note card under the chip Other, except notes that only outline the project (a chip, or a note that reaches a chip through relations), which stay hidden. A note schedule lives in extensions["card-atlas:schedule"] shaped as {start: "YYYY-MM-DD", end?: "YYYY-MM-DD"}; end must not be before start. Dates are local calendar dates with no time. A note without a schedule falls back to its note date or appears under Unscheduled. The Timeline orders events, not to time scale; schedules are set only by the user and the app never adds one.',
+  timelineGroupsLabel: 'By note',
   timelineGroupsHint:
-    'Groups come from outermost group frames on the project board: notes inside a frame or with an arrow into the group are members.',
+    'Each outermost group on the project board is a Timeline node. A note with an arrow into a group is a chip: click it to highlight the groups it links to.',
   timelineGroupAll: 'All',
-  timelineGroupUngrouped: 'Ungrouped',
-  timelineGroupChipAria: 'Highlight group {name}, {count} notes',
-  timelineGroupChipAriaOne: 'Highlight group {name}, {count} note',
-  timelineGroupUngroupedAria: 'Highlight ungrouped notes, {count} notes',
-  timelineGroupUngroupedAriaOne: 'Highlight ungrouped notes, {count} note',
-  timelineGroupHighlightCount: 'Highlighting {count} of {total} notes',
+  timelineAddGroup: 'Add group',
+  timelineAddGroupHint: 'Create a new group (a Timeline node) with its first note',
+  timelineCountGroups: '{count} groups on the Timeline',
+  timelineCountGroupsOne: '{count} group on the Timeline',
+  timelineGroupHighlightCountGroups: 'Highlighting {count} of {total} groups',
+  timelineGroupHighlightCountItems: 'Highlighting {count} of {total} items',
+  timelineCountMixed: 'Groups: {groups} · notes: {notes} on the Timeline',
+  timelineGroupOther: 'Other',
+  timelineGroupOtherAria:
+    'Highlight groups with no linked note and notes outside every group, {count} items',
+  timelineGroupOtherAriaOne:
+    'Highlight groups with no linked note and notes outside every group, {count} item',
+  timelineGroupNoteChipAria: 'Highlight the groups linked from note {name}, {count} groups',
+  timelineGroupNoteChipAriaOne: 'Highlight the group linked from note {name}, {count} group',
+  timelineGroupMembers: '{count} notes',
+  timelineGroupMembersOne: '{count} note',
+  timelineGroupOpen: 'Open the {count} notes of group {name} on Note Board',
+  timelineGroupOpenOne: 'Open the note of group {name} on Note Board',
+  timelineGroupEdit: 'Edit group {name}',
+  timelineGroupDetail: 'Open Detail of group {name}',
+  timelineGroupRemove: 'Ungroup {name}',
+  timelineGroupRemoved: 'Group ungrouped. Its notes stay; press Undo to restore it.',
+  groupRemoveTitle: 'Ungroup this group?',
+  groupRemoveBody:
+    'Group “{name}” and its Detail are removed from the Timeline and Note Board. Its notes stay as loose notes.',
+  confirmYes: 'Yes',
+  confirmNo: 'No',
+  timelineGroupStatusDerived: 'Status derived from the notes: {status}',
+  timelineGroupDateDerived: 'from notes',
+  timelineGroupDateDerivedHint: 'Dates are derived from the notes in this group',
 };

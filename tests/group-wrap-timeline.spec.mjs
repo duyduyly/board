@@ -5,24 +5,27 @@ import { projectAction, view } from './ui-driver.mjs';
 const FIXTURE = new URL('./fixtures/timeline-groups.json', import.meta.url);
 const DEV = 'grp-dev';
 const QA = 'grp-qa';
-// Every note of grp-dev (with nested grp-dev-test) and grp-qa; u2 joins grp-dev through a group link.
+const OTHER_NODES = ['grp-bedroom', 'grp-kitchen', 'grp-solo', 'grp-undated'];
+// Every frame note of grp-dev (with nested grp-dev-test) and grp-qa: the members of the wrapped node.
 const DEV_NOTES = ['G1', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6'];
 const QA_NOTES = ['G2', 't1', 't2', 't3'];
-const LIT = [...DEV_NOTES, 'u2', ...QA_NOTES];
-const ALL_IDS = [...LIT, 'R', 'u1'];
-const TIMELINE_SENTENCE = 'Trên Timeline, nhóm cha sẽ là một chip';
+const TIMELINE_SENTENCE = 'Trên Timeline, nhóm cha sẽ là một node';
 
-const chips = (page) => page.locator('.timeline-groups button.timeline-group-chip');
-const groupChip = (page, id) =>
-  page.locator(`button.timeline-group-chip[data-timeline-group="${id}"]`);
-const chipNames = (page) => page.locator('.timeline-group-chip .timeline-group-name');
+const nodes = (page) =>
+  page.locator('#timeline-view .timeline-group-node, #timeline-view .timeline-group-row');
+const node = (page, id) => page.locator(`#timeline-view [data-group-id="${id}"]`);
+const noteChips = (page) =>
+  page.locator('button.timeline-group-chip[data-timeline-group-kind="note"]');
+const noteChip = (page, title) =>
+  page.locator('button.timeline-group-chip[data-timeline-group-kind="note"]', { hasText: title });
 const frame = (page, id) => page.locator(`.group-frame[data-group-id="${id}"]`);
 const card = (page, id) => page.locator(`.graph-card[data-id="${id}"]`);
 const wrapButton = (page) => page.locator('[data-action=group-create]');
-const row = (page, id) =>
-  page.locator(
-    `#timeline-view li.timeline-entry[data-card-id="${id}"], #timeline-view details.timeline-unscheduled li[data-card-id="${id}"]`,
-  );
+const groupIdByTitle = (page, title) =>
+  page.evaluate(async (name) => {
+    const { store } = await import('/assets/js/app.js');
+    return store.project.extensions['card-atlas:groups'].groups.find((g) => g.title === name).id;
+  }, title);
 
 // The fixture stacks every note at 0,0; spread them so each can be clicked: Development and its
 // nested group on the left, QA on the right, the loose notes below.
@@ -71,17 +74,19 @@ async function selectNotes(page, ids) {
   for (const id of ids) await expect(card(page, id), id).toHaveClass(/selected/);
 }
 
-async function expectDimmed(page, litIds) {
-  for (const id of ALL_IDS) {
-    if (litIds.includes(id)) await expect(row(page, id), id).not.toHaveClass(/is-dimmed/);
-    else await expect(row(page, id), id).toHaveClass(/is-dimmed/);
+async function expectLit(page, litIds, allIds) {
+  for (const id of allIds) {
+    if (litIds.includes(id)) await expect(node(page, id), id).not.toHaveClass(/is-dimmed/);
+    else await expect(node(page, id), id).toHaveClass(/is-dimmed/);
   }
 }
 
-test('wrapping both top-level groups makes one Timeline chip and Undo restores the two', async ({
+test('wrapping both top-level groups makes one Timeline node and Undo restores the two', async ({
   page,
 }) => {
   await openFixture(page);
+  // Before the wrap the two groups are separate nodes next to the four unrelated ones.
+  await expect(nodes(page)).toHaveCount(6);
   await showNoteBoard(page);
   await selectNotes(page, [...DEV_NOTES, ...QA_NOTES]);
 
@@ -89,6 +94,7 @@ test('wrapping both top-level groups makes one Timeline chip and Undo restores t
   await expect(wrapButton(page)).toBeEnabled();
   await expect(wrapButton(page)).toContainText('Gộp thành nhóm cha');
   await expect(wrapButton(page)).toHaveAttribute('title', new RegExp(TIMELINE_SENTENCE));
+  await expect(wrapButton(page)).not.toHaveAttribute('title', /chip/);
 
   await wrapButton(page).click();
   await page.locator('[name=group-name]').fill('Release');
@@ -96,34 +102,44 @@ test('wrapping both top-level groups makes one Timeline chip and Undo restores t
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('#toast')).toContainText('“Release”');
   await expect(page.locator('#toast')).toContainText('Trên Timeline');
+  await expect(page.locator('#toast')).toContainText('một node');
 
   await page.locator('[data-map-view=timeline]').click();
   await expect(page.locator('section#timeline-view')).toBeVisible();
-  await expect(chips(page)).toHaveCount(3);
-  await expect(groupChip(page, DEV)).toHaveCount(0);
-  await expect(groupChip(page, QA)).toHaveCount(0);
-  const release = chips(page).filter({ hasText: 'Release' });
+  const releaseId = await groupIdByTitle(page, 'Release');
+  // The wrapped parent is the single node; the two inner groups are annotations, not nodes.
+  await expect(nodes(page)).toHaveCount(5);
+  await expect(node(page, DEV)).toHaveCount(0);
+  await expect(node(page, QA)).toHaveCount(0);
+  const release = node(page, releaseId);
   await expect(release).toHaveCount(1);
-  await expect(release.locator('.timeline-group-name')).toHaveText('Release');
+  await expect(release.locator('.timeline-group-title')).toHaveText('Release');
+  await expect(release.locator('.timeline-group-toggle')).toHaveText(
+    `${DEV_NOTES.length + QA_NOTES.length} note`,
+  );
 
-  await release.click();
-  await expect(release).toHaveAttribute('aria-pressed', 'true');
-  await expectDimmed(page, LIT);
+  // Notes that linked into the inner groups now highlight the wrapped node.
+  await expect(noteChips(page)).toHaveCount(4);
+  await noteChip(page, 'Weekly review').click();
+  await expect(noteChip(page, 'Weekly review')).toHaveAttribute('aria-pressed', 'true');
+  await expectLit(page, [releaseId], [releaseId, ...OTHER_NODES]);
 
-  // Undo the group edit (name) and the wrap: the two original chips come back.
+  // Undo the group edit (name) and the wrap: the two original nodes come back.
   await projectAction(page, 'undo');
   await projectAction(page, 'undo');
-  await expect(groupChip(page, DEV).locator('.timeline-group-name')).toHaveText('Development');
-  await expect(groupChip(page, QA).locator('.timeline-group-name')).toHaveText('QA');
-  await expect(chipNames(page)).not.toContainText(['Release']);
+  await expect(nodes(page)).toHaveCount(6);
+  await expect(node(page, DEV).locator('.timeline-group-title')).toHaveText('Development');
+  await expect(node(page, QA).locator('.timeline-group-title')).toHaveText('QA');
+  await expect(node(page, releaseId)).toHaveCount(0);
+  for (const id of OTHER_NODES) await expect(node(page, id)).toHaveCount(1);
 });
 
-test('wrapping groups that stay off the Timeline chips shows no Timeline sentence', async ({
+test('wrapping groups that stay off the Timeline nodes shows no Timeline sentence', async ({
   page,
 }) => {
   await openFixture(page);
   await showNoteBoard(page);
-  // Two plain notes are a normal new group, not a wrap: no Timeline chip is replaced.
+  // Two plain notes are a normal new group, not a wrap: no Timeline node is replaced.
   await selectNotes(page, ['R', 'u1']);
   await expect(wrapButton(page)).toBeVisible();
   await expect(wrapButton(page)).not.toHaveAttribute('title', new RegExp(TIMELINE_SENTENCE));
@@ -133,7 +149,7 @@ test('wrapping groups that stay off the Timeline chips shows no Timeline sentenc
 test('wrapping only the nested group is not a Timeline change', async ({ page }) => {
   await openFixture(page);
   await showNoteBoard(page);
-  // grp-dev-test sits inside grp-dev, so its parent is not top level and no chip is replaced.
+  // grp-dev-test sits inside grp-dev, so its parent is not top level and no node is replaced.
   await selectNotes(page, ['m4', 'm5', 'm6']);
   await expect(wrapButton(page)).toBeVisible();
   await expect(wrapButton(page)).not.toHaveAttribute('title', new RegExp(TIMELINE_SENTENCE));

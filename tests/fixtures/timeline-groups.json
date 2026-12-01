@@ -389,6 +389,199 @@
           "nodeId": "u2"
         }
       }
+    },
+    {
+      "id": "H",
+      "title": "At Home",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "At Home",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "b1",
+      "title": "01. Bedroom",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "01. Bedroom",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-10"
+        }
+      }
+    },
+    {
+      "id": "c1",
+      "title": "02. Kitchen",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "02. Kitchen",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "v1",
+      "title": "bed",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "bed",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-12"
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "title": "pillow",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "pillow",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-14"
+        }
+      }
+    },
+    {
+      "id": "k1",
+      "title": "pan",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "pan",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-20"
+        }
+      }
+    },
+    {
+      "id": "s1",
+      "title": "solo note",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "solo note",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-25"
+        }
+      }
+    },
+    {
+      "id": "d1",
+      "title": "undated note",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "undated note",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
     }
   ],
   "relations": [
@@ -602,6 +795,19 @@
         "line": "solid",
         "arrow": "end"
       }
+    },
+    {
+      "id": "r-home",
+      "source": "H",
+      "target": "b1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
     }
   ],
   "extensions": {
@@ -629,7 +835,13 @@
           "id": "grp-dev-test",
           "title": "Dev testing",
           "parentId": "grp-dev",
-          "cardIds": ["m4", "m5", "m6"]
+          "cardIds": ["m4", "m5", "m6"],
+          "links": [
+            {
+              "id": "lk-u1",
+              "source": "u1"
+            }
+          ]
         },
         {
           "id": "grp-qa",
@@ -640,6 +852,43 @@
           "id": "grp-board",
           "title": "Node board group",
           "cardIds": ["o1"]
+        },
+        {
+          "id": "grp-bedroom",
+          "title": "Bedroom Vocabulary",
+          "description": "Words for the bedroom.",
+          "cardIds": ["v1", "v2"],
+          "links": [
+            {
+              "id": "lk-b1",
+              "source": "b1"
+            },
+            {
+              "id": "lk-c1-bed",
+              "source": "c1"
+            }
+          ]
+        },
+        {
+          "id": "grp-kitchen",
+          "title": "Kitchen Vocabulary",
+          "cardIds": ["k1"],
+          "links": [
+            {
+              "id": "lk-c1-kit",
+              "source": "c1"
+            }
+          ]
+        },
+        {
+          "id": "grp-solo",
+          "title": "Solo",
+          "cardIds": ["s1"]
+        },
+        {
+          "id": "grp-undated",
+          "title": "Undated",
+          "cardIds": ["d1"]
         }
       ]
     }

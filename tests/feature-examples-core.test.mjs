@@ -40,11 +40,11 @@ for (const path of [TIMELINE_ATLAS, GROUP_ATLAS]) {
   });
 }
 
-test('timeline-atlas derives the phase chips from outermost group frames', () => {
+test('timeline-atlas shows the outermost group frames as nodes and link sources as chips', () => {
   const project = load(TIMELINE_ATLAS);
-  const { groups, ungrouped } = timelineGroups(project);
+  const { groups, chips, otherIds, ungrouped } = timelineGroups(project);
   const members = Object.fromEntries(groups.map((group) => [group.id, group.memberIds]));
-  // The nested review group and the docs-board groups get no chip.
+  // The nested review group and the docs-board groups are not nodes.
   assert.deepEqual(sorted(Object.keys(members)), ['ta-g-phase-1', 'ta-g-phase-2', 'ta-g-phase-3']);
   assert.deepEqual(sorted(members['ta-g-phase-1']), [
     'ta-p1-codebase',
@@ -61,13 +61,22 @@ test('timeline-atlas derives the phase chips from outermost group frames', () =>
     'ta-phase-2',
   ]);
   assert.deepEqual(sorted(members['ta-g-phase-3']), [
-    'ta-later',
     'ta-p3-demo',
     'ta-p3-docs',
     'ta-p3-mobile',
     'ta-phase-3',
   ]);
-  assert.deepEqual(sorted(ungrouped), ['ta-guide', 'ta-root', 'ta-root-detail-components']);
+  // Only a link source outside any group is a chip; it points at the group it links to.
+  assert.deepEqual(chips, [
+    { id: 'ta-later', title: 'Ý tưởng mở rộng', groupIds: ['ta-g-phase-3'] },
+  ]);
+  assert.deepEqual(sorted(otherIds), ['ta-g-phase-1', 'ta-g-phase-2']);
+  assert.deepEqual(sorted(ungrouped), [
+    'ta-guide',
+    'ta-later',
+    'ta-root',
+    'ta-root-detail-components',
+  ]);
   const review = cardGroups(project).find((group) => group.id === 'ta-g-review');
   assert.equal(review.parentId, 'ta-g-phase-2');
   assert.deepEqual(groupIssues(project), []);

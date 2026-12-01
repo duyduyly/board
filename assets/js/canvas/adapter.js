@@ -749,6 +749,19 @@ export class GraphAdapter {
     }
     this.view();
   }
+  // Brings the given cards into view without zooming in past a readable size.
+  fitCards(ids) {
+    let nodes = this.cy.collection();
+    for (const id of ids) nodes = nodes.union(this.cy.getElementById(cid(id)));
+    if (nodes.empty()) return;
+    this.cy.resize();
+    this.cy.fit(nodes, FIT_PADDING + this.fitToolsReserve());
+    if (this.cy.zoom() > 1.1) {
+      this.cy.zoom(1.1);
+      this.cy.center(nodes);
+    }
+    this.view();
+  }
   setTheme(theme) {
     const dark = theme === 'dark';
     const surface = window.getComputedStyle(this.region);

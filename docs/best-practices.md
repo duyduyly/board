@@ -30,7 +30,7 @@ Example: `notes-journal`.
 ### BP-04 Groups by phase or component
 
 Why: groups give structure without extra links.
-Do: name groups with nouns, add a one-sentence description, nest at most three levels. The outermost project-board group becomes a Timeline chip; subgroups are annotations. Use a group arrow when a note concerns the whole group. To add a phase around existing groups, select them whole and press "Wrap in parent group" ("Gộp thành nhóm cha").
+Do: name groups with nouns, add a one-sentence description, nest at most three levels. Each outermost project-board group becomes one Timeline node whose dates come from its member notes; subgroups are annotations. Use a group arrow when a note concerns the whole group: that note stays outside the group and becomes a filter chip on the Timeline (groups no note links to fall under Other). To add a phase around existing groups, select them whole and press "Wrap in parent group" ("Gộp thành nhóm cha").
 Avoid: deep nesting, verbs as names, one group per note.
 Examples: `system-architecture`, `project-plan`.
 

@@ -71,6 +71,12 @@
                   "parentId": {
                     "$ref": "#/$defs/id"
                   },
+                  "document": {
+                    "type": "object"
+                  },
+                  "images": {
+                    "type": "object"
+                  },
                   "links": {
                     "type": "array",
                     "maxItems": 500,

@@ -14,19 +14,24 @@ const TILE_LABELS = {
   },
 };
 const TIMELINE_TITLE = 'Lộ trình học Kiến trúc phần mềm';
-const PHASE_CHIPS = [
-  'Giai đoạn 1 · Nền tảng',
-  'Giai đoạn 2 · Thực hành',
-  'Giai đoạn 3 · Dự án cuối',
-]; // outermost groups only; the Review subgroup has no chip
+// Outermost groups are the nodes; the Review subgroup is not one. Chips are the notes that link into groups.
+const PHASE_NODES = {
+  'ta-g-phase-1': 'Giai đoạn 1 · Nền tảng',
+  'ta-g-phase-2': 'Giai đoạn 2 · Thực hành',
+  'ta-g-phase-3': 'Giai đoạn 3 · Dự án cuối',
+};
+const LATER_CHIP = 'Ý tưởng mở rộng';
 
 const frames = (page) => page.locator('.group-frame[data-group-id]');
 const groupArrows = (page) => page.locator('.group-links path[data-link-id]');
 const chips = (page) => page.locator('.timeline-groups button.timeline-group-chip');
+const groupNode = (page, id) => page.locator(`#timeline-view li[data-group-id="${id}"]`);
 const scope = (page) => page.locator('#board-scope');
-const entry = (page, id) => page.locator(`#timeline-view li.timeline-entry[data-card-id="${id}"]`);
-const openNodeBoard = async (page, id) => {
-  await entry(page, id).locator('[data-timeline-action="board-open"]').first().click();
+const openNodeBoard = async (page, groupId, cardId) => {
+  // The member count opens the group's notes on Note Board; the node board opens from the note there.
+  await groupNode(page, groupId).locator('[data-timeline-action="group-open"]').click();
+  await expect(page.locator('#timeline-view')).not.toBeVisible();
+  await page.locator(`.graph-card[data-id="${cardId}"] .card-board-badge`).click();
   await expect(scope(page)).toBeVisible();
 };
 
@@ -62,26 +67,35 @@ test('both new gallery tiles show vi then en labels', async ({ page }) => {
   await expect(page.locator(GROUP_TILE)).toContainText(TILE_LABELS.en.group);
 });
 
-test('timeline atlas opens on Timeline with group chips that dim and clear', async ({ page }) => {
+test('timeline atlas opens on Timeline with group nodes and note chips that dim and clear', async ({
+  page,
+}) => {
   await openTimelineAtlas(page);
   await expect(page.locator('.timeline-intro')).toContainText(TIMELINE_TITLE);
   await expect(page.locator('.timeline-groups')).toBeVisible();
-  await expect(chips(page)).toHaveCount(PHASE_CHIPS.length + 2); // All + groups + Ungrouped
-  const phaseChips = page.locator('button.timeline-group-chip[data-timeline-group]');
-  await expect(phaseChips).toHaveCount(PHASE_CHIPS.length);
-  for (const [i, title] of PHASE_CHIPS.entries())
-    await expect(phaseChips.nth(i)).toContainText(title);
+  for (const [id, title] of Object.entries(PHASE_NODES))
+    await expect(groupNode(page, id).locator('.timeline-group-title')).toContainText(title);
+  await expect(page.locator('#timeline-view li[data-group-id]')).toHaveCount(3);
+  await expect(groupNode(page, 'ta-g-review')).toHaveCount(0);
+  await expect(chips(page)).toHaveCount(3); // All + the "Ý tưởng mở rộng" note chip + Other
   const all = page.locator('button.timeline-group-chip[data-timeline-group-kind="all"]');
+  const later = page.locator('button.timeline-group-chip[data-timeline-group-kind="note"]');
+  const other = page.locator('button.timeline-group-chip[data-timeline-group-kind="other"]');
   await expect(all).toHaveAttribute('aria-pressed', 'true');
-  await expect(
-    page.locator('button.timeline-group-chip[data-timeline-group-kind="ungrouped"]'),
-  ).toBeVisible();
-  const phase = phaseChips.first();
-  await phase.click();
-  await expect(phase).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#timeline-view .is-dimmed').first()).toBeVisible();
-  await phase.click();
-  await expect(phase).toHaveAttribute('aria-pressed', 'false');
+  await expect(later).toContainText(LATER_CHIP);
+  await expect(other).toBeVisible();
+  await later.click();
+  await expect(later).toHaveAttribute('aria-pressed', 'true');
+  await expect(groupNode(page, 'ta-g-phase-1')).toHaveClass(/is-dimmed/);
+  await expect(groupNode(page, 'ta-g-phase-2')).toHaveClass(/is-dimmed/);
+  await expect(groupNode(page, 'ta-g-phase-3')).not.toHaveClass(/is-dimmed/);
+  await later.click();
+  await expect(later).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#timeline-view .is-dimmed')).toHaveCount(0);
+  await other.click();
+  await expect(groupNode(page, 'ta-g-phase-3')).toHaveClass(/is-dimmed/);
+  await expect(groupNode(page, 'ta-g-phase-1')).not.toHaveClass(/is-dimmed/);
+  await all.click();
   await expect(page.locator('#timeline-view .is-dimmed')).toHaveCount(0);
 });
 
@@ -89,7 +103,7 @@ test('node board of "Thiết kế API" shows in Mind Map without a Convert dialo
   page,
 }) => {
   await openTimelineAtlas(page);
-  await openNodeBoard(page, 'ta-p2-api');
+  await openNodeBoard(page, 'ta-g-phase-2', 'ta-p2-api');
   await expect(scope(page).locator('.board-scope-title')).toHaveText('Thiết kế API');
   await view(page, 'mind');
   await expect(page.locator('#mind-convert-root')).toHaveCount(0);
@@ -109,7 +123,7 @@ test('View all shows two board frames and the docs board has group frames and an
   await scope(page).locator('[data-scope-action=timeline]').click();
   await expect(page.locator('#timeline-view')).toBeVisible();
 
-  await openNodeBoard(page, 'ta-p3-docs');
+  await openNodeBoard(page, 'ta-g-phase-3', 'ta-p3-docs');
   await page.locator('[data-action=fit]').click();
   await expect(frames(page)).toHaveCount(2);
   await expect(groupArrows(page)).toHaveCount(1);
