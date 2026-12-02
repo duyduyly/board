@@ -18,6 +18,7 @@
     "assets/js/graph/diagram-policy.js",
     "assets/js/graph/card-comments.js",
     "assets/js/graph/card-status.js",
+    "assets/js/graph/card-speech.js",
     "assets/js/word-export/zip.js",
     "assets/js/word-export/media.js"
   ]

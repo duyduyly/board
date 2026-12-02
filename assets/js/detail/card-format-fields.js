@@ -5,6 +5,7 @@ import { labelField, cardColorField } from '../ui/forms.js';
 import { appearance } from './appearance.js';
 import { IMAGE_NAMESPACE } from './attachments.js';
 import { nodeStyle } from '../graph/mind-map.js';
+import { hasSpeech } from '../graph/card-speech.js';
 import { formatPropertyIcon } from '../ui/format-property-icons.js';
 const formatField = (key, name, value, options = {}) =>
   labelField(key, name, value, { ...options, icon: true });
@@ -112,9 +113,19 @@ export function cardFormatFields(card, view, mindSize) {
             '</button></div>',
         )
       : '';
+  const speech =
+    view === 'card'
+      ? group(
+          'speechSettings',
+          '<div class="format-buttons"><button type="button" id="speech-edit">' +
+            esc(t(hasSpeech(card) ? 'speechEdit' : 'speechAdd')) +
+            '</button></div>',
+        )
+      : '';
   return (
     '<div class="format-layout"><div class="format-controls">' +
     group('displaySettings', display) +
+    speech +
     group('imageSettings', images, 'data-image-fields') +
     group('sizeSettings', sizing) +
     group('surfaceSettings', surface) +

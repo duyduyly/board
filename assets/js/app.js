@@ -102,6 +102,9 @@ import { download } from './common/download.js';
 import { editorFields } from './detail/editor-fields.js';
 import { createFormatGuide } from './ui/format-guide.js';
 import { createFeedback } from './ui/feedback.js';
+import { createSpeechPlayer } from './ui/speech-player.js';
+import { createCardSpeechEditor } from './ui/card-speech-editor.js';
+import { cardSpeech, setSpeech } from './graph/card-speech.js';
 import { radialLayout, applyLayout, visibility, revealAncestors } from './graph/radial-layout.js';
 import {
   NODE,
@@ -1469,6 +1472,7 @@ export const adapter = new GraphAdapter($('#canvas-region'), $('#cards-layer'), 
       feedback.state ||
       layoutPreview ||
       dateEditor.open ||
+      speechEditor.open ||
       scheduleEditor.open ||
       timelineInfoEditor.open ||
       statusPopover.open ||
@@ -1480,6 +1484,72 @@ export const adapter = new GraphAdapter($('#canvas-region'), $('#cards-layer'), 
       adapter.edgeDragging,
     ),
 });
+const speechPlayer = createSpeechPlayer({
+  synth: window.speechSynthesis,
+  Utterance: window.SpeechSynthesisUtterance,
+  onChange: (id) => adapter.setSpeaking(id),
+  onIssue: (key) => toast(key),
+});
+// Listening never selects, edits or commits, so it is allowed on pinned cards.
+adapter.callbacks.speak = (id) => {
+  const speech = cardSpeech(projectIndex(store.project).cards.get(id));
+  if (speech) speechPlayer.toggle(id, speech);
+};
+window.addEventListener('pagehide', () => speechPlayer.stop());
+const modalDetailOpen = () =>
+  detailOpen && !$('#detail-panel').classList.contains('inspector-docked');
+const speechEditor = createCardSpeechEditor({
+  current: (id) => cardSpeech(projectIndex(store.project).cards.get(id)),
+  fallback: (id) =>
+    $('#speech-edit') || adapter.cards.get(id)?.querySelector('.card-speak, .card-speak-edit'),
+  onPreview: (speech) => {
+    if (speech.text.trim()) speechPlayer.speak('preview', speech);
+    else toast('speechEmpty');
+  },
+  onApply: (id, value) => {
+    // The docked Format inspector is nonmodal, so only a modal Detail blocks the quick editor.
+    if (modalDetailOpen() || feedback.state || layoutPreview) return false;
+    const card = projectIndex(store.project).cards.get(id);
+    if (!card || isPinned(card)) return false;
+    if (draftDirty()) return false;
+    if (!setSpeech(clone(card), value)) return announceApplied(true);
+    const applied = announceApplied(
+      change((p) =>
+        setSpeech(
+          p.cards.find((c) => c.id === id),
+          value,
+        ),
+      ),
+    );
+    // The docked Format panel is not re-rendered by this commit, so refresh its trigger label here.
+    const trigger = $('#speech-edit');
+    if (applied && trigger) trigger.textContent = t(value ? 'speechEdit' : 'speechAdd');
+    return applied;
+  },
+});
+function openSpeechEditor(id, anchor) {
+  const card = projectIndex(store.project).cards.get(id);
+  if (!card || speechEditor.open) return;
+  if (inspector.hasPending()) {
+    // The dock stays open: only a resolved draft lets the popover open, anchored to the trigger.
+    if (anchor?.id === 'speech-edit') {
+      void guardDraft().then((resolved) => {
+        const trigger = $('#speech-edit');
+        if (!resolved) return;
+        // Other pending inspector state (overview, global options) keeps the existing close guard.
+        if (inspector.hasPending()) void inspector.close();
+        else if (trigger) openSpeechEditor(id, trigger);
+      });
+    } else void inspector.close();
+    return;
+  }
+  if (isPinned(card)) toast('pinnedReadOnly');
+  else {
+    selectMany([id]);
+    speechEditor.show(id, anchor);
+  }
+}
+adapter.callbacks.editSpeech = openSpeechEditor;
 const selectionBlocked = () => adapter.callbacks.locked() || connectMode || home;
 const currentView = () => (timelineActive ? 'timeline' : store.activeView);
 function render() {
@@ -1573,6 +1643,15 @@ function render() {
     focusRoot: focusBranch ? selection.id : null,
     frames: boardOverview ? overviewLayout(store.project).frames : undefined,
   });
+  const speaking = speechPlayer.current();
+  if (
+    speaking &&
+    (home ||
+      store.activeView !== 'card' ||
+      timelineActive ||
+      (speaking !== 'preview' && !scopedIndex.cards.has(speaking)))
+  )
+    speechPlayer.stop();
   const groupedIds = [...selectedCards].filter((id) => groupOfCard(store.project, id));
   const addButton = $('[data-action=group-add]');
   const removeButton = $('[data-action=group-remove]');
@@ -1678,6 +1757,7 @@ function render() {
     toast(scopeClosed ? 'boardScopeClosed' : 'boardOverviewClosed');
   }
   dateEditor.syncLocale();
+  speechEditor.syncLocale();
   scheduleEditor.syncLocale();
   timelineInfoEditor.syncLocale();
   statusPopover.syncLocale();
@@ -2219,6 +2299,8 @@ function renderPanelContent() {
       hex.value = picker.value;
     });
   }
+  if ($('#speech-edit'))
+    $('#speech-edit').onclick = (event) => openSpeechEditor(selection.id, event.currentTarget);
   form.oninput = (event) => {
     for (const input of form.querySelectorAll('[name]')) {
       const name = input.name;
@@ -3904,6 +3986,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (
     dateEditor.open ||
+    speechEditor.open ||
     scheduleEditor.open ||
     timelineInfoEditor.open ||
     statusPopover.open ||
@@ -3912,6 +3995,12 @@ document.addEventListener('keydown', (e) => {
     overviewEditor.open
   )
     return;
+  // Popovers above keep the first Escape; a modal Detail lets it stop speech, then closes through its guard.
+  if (e.key === 'Escape' && speechPlayer.current()) {
+    e.preventDefault();
+    speechPlayer.stop();
+    return;
+  }
   if (e.key === 'Escape' && !feedback.state && $('#selection-json').open) {
     e.preventDefault();
     $('#selection-json').open = false;
@@ -4008,6 +4097,7 @@ window.addEventListener('beforeunload', (e) => {
     store.dirty ||
     draftDirty() ||
     dateEditor.dirty ||
+    speechEditor.dirty ||
     scheduleEditor.dirty ||
     timelineInfoEditor.dirty ||
     overviewEditor.dirty ||

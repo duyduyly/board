@@ -735,6 +735,124 @@
     transition: opacity 0.12s;
   }
 }
+/* Speaker button: listen to the note's pronunciation; the speaking state is a solid accent fill with a stop square, not colour alone. */
+.card-status-strip > .card-speak {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin-left: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.card-status-strip > .card-speak[hidden] {
+  display: none;
+}
+/* Invisible extra hit area: the 20px button is small at low zoom, yet its box stays the same. */
+.card-status-strip > .card-speak::after {
+  content: '';
+  position: absolute;
+  inset: -5px -3px;
+}
+.card-status-strip > .card-speak::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url('../images/icons/speaker.svg') center / contain no-repeat;
+  -webkit-mask: url('../images/icons/speaker.svg') center / contain no-repeat;
+}
+.card-status-strip > .card-speak:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.card-status-strip > .card-speak:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card-status-strip > .card-speak[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.card-status-strip > .card-speak[aria-pressed='true']::before {
+  mask-image: url('../images/icons/speaker-stop.svg');
+  -webkit-mask-image: url('../images/icons/speaker-stop.svg');
+}
+/* Empty speaker is an "add" placeholder: faint, and only on a selected card that can be edited. */
+.card-status-strip > .card-speak[data-state='empty'] {
+  display: none;
+  opacity: 0.55;
+  border-style: dashed;
+}
+.graph-card.selected:not(.pinned-card) .card-status-strip > .card-speak[data-state='empty'] {
+  display: grid;
+}
+.card-status-strip > .card-speak-edit {
+  position: relative;
+  flex: none;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin-left: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.graph-card.selected:not(.pinned-card) .card-status-strip > .card-speak-edit:not([hidden]) {
+  display: grid;
+}
+.card-status-strip > .card-speak-edit::after {
+  content: '';
+  position: absolute;
+  inset: -5px -3px;
+}
+.card-status-strip > .card-speak-edit::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url('../images/icons/speaker-edit.svg') center / contain no-repeat;
+  -webkit-mask: url('../images/icons/speaker-edit.svg') center / contain no-repeat;
+}
+.card-status-strip > .card-speak-edit:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.card-status-strip > .card-speak-edit:focus-visible,
+.card-status-strip > .card-speak[data-state='empty']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card-status-strip > .card-speak[data-state='empty']:hover,
+.card-status-strip > .card-speak[data-state='empty']:focus-visible {
+  opacity: 1;
+}
+/* The centred pin leaves ~100px on the right: narrow strips cannot fit the extra selected-only buttons without crowding the chip. */
+@container (max-width: 260px) {
+  .graph-card.selected:not(.pinned-card) .card-status-strip > .card-speak[data-state='empty'],
+  .graph-card.selected:not(.pinned-card) .card-status-strip > .card-speak-edit:not([hidden]) {
+    display: none;
+  }
+}
+/* On paper notes the free space belongs to the first auto-margin item; the speaker only takes it when it is alone. */
+.paper-note .card-status-strip > .card-speak {
+  margin-left: auto;
+}
+.paper-note .card-status-strip > .card-status-chip:not([hidden]) ~ .card-speak,
+.paper-note .card-status-strip > .card-comment-count:not([hidden]) ~ .card-speak {
+  margin-left: 6px;
+}
 /* Colour menu: one row per swatch; the marked one adds a check and a bold border, not only colour. */
 .card-color-popover {
   position: fixed;
@@ -913,6 +1031,16 @@
 .card-overview-editor .date-editor-heading select {
   width: auto;
   margin: 0;
+}
+/* Hint sits directly under its textarea; the action row keeps a clear gap above it. */
+.card-speech-editor textarea {
+  margin-bottom: 4px;
+}
+.card-speech-editor .date-editor-help {
+  margin: 0 0 10px;
+}
+.card-speech-editor .date-editor-actions {
+  margin-top: 12px;
 }
 /* One compact row (size, font, color, reset) shared by the dock and the popup; names stay accessible. */
 .overview-style-grid {

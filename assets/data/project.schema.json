@@ -481,6 +481,32 @@
               ],
               "additionalProperties": false
             },
+            "card-atlas:speech": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000,
+                  "pattern": "\\S"
+                },
+                "lang": {
+                  "enum": [
+                    "en-US",
+                    "en-GB"
+                  ]
+                },
+                "rate": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            },
             "card-atlas:node": {
               "$ref": "#/$defs/nodePresentation"
             },

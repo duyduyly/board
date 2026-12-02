@@ -1394,6 +1394,9 @@
         "card-atlas:node": {
           "kind": "text"
         },
+        "card-atlas:speech": {
+          "text": "-s and -es endings: cups, cats, books. Dogs and rooms. Buses, roses, watches."
+        },
         "card-atlas:document": {
           "version": 1,
           "format": "html-bs5",
@@ -2792,6 +2795,9 @@
       "extensions": {
         "card-atlas:node": {
           "kind": "text"
+        },
+        "card-atlas:speech": {
+          "text": "-ed endings: worked, played, wanted. The ending sounds like t, d or id."
         },
         "card-atlas:document": {
           "version": 1,

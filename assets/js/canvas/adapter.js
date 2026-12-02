@@ -1,4 +1,4 @@
-import { overviewElement, updateCardMetadata } from './overview.js';
+import { overviewElement, updateCardMetadata, paintSpeak } from './overview.js';
 import { isPinned } from '../graph/card-metadata.js';
 import { cardGroups } from '../graph/card-groups.js';
 import { edgeRoute } from '../graph/edge-routing.js';
@@ -135,6 +135,18 @@ export class GraphAdapter {
       if (board) this.callbacks.board(board.closest('.graph-card').dataset.id);
       const group = e.target.closest('.card-group-button');
       if (group) this.callbacks.group(group.closest('.graph-card').dataset.id, group);
+      const speak = e.target.closest('.card-speak');
+      if (speak) {
+        e.stopPropagation();
+        const id = speak.closest('.graph-card').dataset.id;
+        if (speak.dataset.state === 'empty') this.callbacks.editSpeech?.(id, speak);
+        else this.callbacks.speak?.(id, speak);
+      }
+      const speakEdit = e.target.closest('.card-speak-edit');
+      if (speakEdit) {
+        e.stopPropagation();
+        this.callbacks.editSpeech?.(speakEdit.closest('.graph-card').dataset.id, speakEdit);
+      }
     });
     installMultiSelection(this);
     this.groupFrames = createGroupFrames(this);
@@ -291,7 +303,7 @@ export class GraphAdapter {
           el.addEventListener('dblclick', (e) => {
             if (
               !e.target.closest(
-                '.card-status-chip, .card-color-button, .card-group-button, .card-board-badge',
+                '.card-status-chip, .card-color-button, .card-group-button, .card-board-badge, .card-speak, .card-speak-edit',
               )
             )
               this.callbacks.open({ kind: 'card', id: c.id });
@@ -300,7 +312,7 @@ export class GraphAdapter {
             if (
               e.key === 'Enter' &&
               !e.target.closest(
-                '.card-status-chip, .card-color-button, .card-group-button, .card-board-badge',
+                '.card-status-chip, .card-color-button, .card-group-button, .card-board-badge, .card-speak, .card-speak-edit',
               )
             ) {
               e.preventDefault();
@@ -373,6 +385,18 @@ export class GraphAdapter {
             openDate();
           }
         };
+        const speak = el.querySelector('.card-speak');
+        speak.tabIndex = speak.hidden ? -1 : 0;
+        if (c.id === this.speakingId) paintSpeak(speak, true);
+        const speakEdit = el.querySelector('.card-speak-edit');
+        speakEdit.tabIndex = 0;
+        for (const button of [speak, speakEdit]) {
+          for (const event of ['pointerdown', 'dblclick'])
+            button.addEventListener(event, (e) => e.stopPropagation());
+          button.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
+          });
+        }
         const pin = el.querySelector('.card-pin');
         pin.disabled = false;
         for (const event of ['pointerdown', 'dblclick'])
@@ -788,6 +812,15 @@ export class GraphAdapter {
       renderedPosition: { x: this.region.clientWidth / 2, y: this.region.clientHeight / 2 },
     });
   }
+  /** Repaints only the previous and the new speaker; `null` clears the speaking state. */
+  setSpeaking(id) {
+    const previous = this.speakingId;
+    this.speakingId = id ?? null;
+    for (const key of new Set([previous, this.speakingId])) {
+      const button = key && this.cards.get(key)?.querySelector('.card-speak');
+      if (button) paintSpeak(button, key === this.speakingId);
+    }
+  }
   resetZoom() {
     this.cy.zoom({
       level: 1,
@@ -797,7 +830,7 @@ export class GraphAdapter {
   cardStart(e, id) {
     if (
       e.target.closest(
-        '.connector, .card-open, .branch-toggle, .resize-handle, .card-pin, .card-created-date, .card-status-chip, .card-color-button, .card-group-button, .card-board-badge, [data-overview-field]',
+        '.connector, .card-open, .branch-toggle, .resize-handle, .card-pin, .card-speak, .card-speak-edit, .card-created-date, .card-status-chip, .card-color-button, .card-group-button, .card-board-badge, [data-overview-field]',
       ) ||
       this.space ||
       e.button !== 0

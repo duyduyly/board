@@ -2,6 +2,7 @@ import { textFields, textStyle, fontFamilies } from '../graph/card-typography.js
 import { cardMetadata } from '../graph/card-metadata.js';
 import { commentCount } from '../graph/card-comments.js';
 import { effectiveStatus } from '../graph/card-status.js';
+import { hasSpeech } from '../graph/card-speech.js';
 import { nodeStyle } from '../graph/mind-map.js';
 import { attachmentDataURL, IMAGE_NAMESPACE } from '../detail/attachments.js';
 import { applyAppearance, appearance } from '../detail/appearance.js';
@@ -135,7 +136,17 @@ export function overviewElement(card, view, size = card.size, renderShape = true
   board.type = 'button';
   board.className = 'card-board-badge';
   board.hidden = true;
-  strip.append(date, status, comments, board, color, group, pin);
+  const speak = document.createElement('button');
+  speak.type = 'button';
+  speak.className = 'card-speak';
+  speak.tabIndex = -1;
+  speak.hidden = true;
+  const speakEdit = document.createElement('button');
+  speakEdit.type = 'button';
+  speakEdit.className = 'card-speak-edit';
+  speakEdit.tabIndex = -1;
+  speakEdit.hidden = true;
+  strip.append(date, status, comments, board, color, group, speak, speakEdit, pin);
   el.append(strip);
   updateCardMetadata(el, card);
   applyAppearance(el, card);
@@ -152,6 +163,17 @@ export function overviewElement(card, view, size = card.size, renderShape = true
   return el;
 }
 
+/** Speaking state lives in the session; the label follows the locale and the state. */
+export function paintSpeak(button, speaking) {
+  const empty = !speaking && button.dataset.empty === 'true';
+  const label = t(speaking ? 'speechStop' : empty ? 'speechAdd' : 'speechListen');
+  if (empty) button.removeAttribute('aria-pressed');
+  else button.setAttribute('aria-pressed', String(speaking));
+  button.dataset.state = speaking ? 'speaking' : empty ? 'empty' : 'idle';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+}
+
 /** `boardCount`: notes on this card's own board (project board only); 0 hides the badge. */
 export function updateCardMetadata(el, card, boardCount = 0) {
   const meta = cardMetadata(card),
@@ -160,7 +182,9 @@ export function updateCardMetadata(el, card, boardCount = 0) {
     comments = el.querySelector('.card-comment-count'),
     color = el.querySelector('.card-color-button'),
     board = el.querySelector('.card-board-badge'),
-    pin = el.querySelector('.card-pin');
+    pin = el.querySelector('.card-pin'),
+    speak = el.querySelector('.card-speak'),
+    speakEdit = el.querySelector('.card-speak-edit');
   el.classList.toggle('pinned-card', Boolean(meta.pinned));
   if (meta.pinned) el.setAttribute('aria-description', t('pinnedReadOnly'));
   else el.removeAttribute('aria-description');
@@ -220,6 +244,19 @@ export function updateCardMetadata(el, card, boardCount = 0) {
       count: boardCount,
     });
     board.setAttribute('aria-label', board.title);
+  }
+  if (speak) {
+    // Mind Map nodes carry the mind-node class; the speaker is a Note Board feature.
+    // Without speech the speaker is an "add" placeholder that CSS shows on a selected, unpinned card only.
+    const noteBoard = !el.classList.contains('mind-node');
+    speak.hidden = !noteBoard;
+    speak.dataset.empty = String(!hasSpeech(card));
+    paintSpeak(speak, speak.getAttribute('aria-pressed') === 'true');
+    if (speakEdit) {
+      speakEdit.hidden = !noteBoard || !hasSpeech(card);
+      speakEdit.title = t('speechEdit');
+      speakEdit.setAttribute('aria-label', speakEdit.title);
+    }
   }
   if (pin) {
     pin.setAttribute('aria-pressed', String(Boolean(meta.pinned)));

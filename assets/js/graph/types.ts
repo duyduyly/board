@@ -126,6 +126,12 @@ export interface CardStatus {
   value: CardStatusValue;
 }
 
+export interface CardSpeech {
+  text: string;
+  lang?: 'en-US' | 'en-GB';
+  rate?: number;
+}
+
 export interface CardSchedule {
   start: string;
   end?: string;

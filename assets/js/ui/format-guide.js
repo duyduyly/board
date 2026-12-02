@@ -31,6 +31,8 @@ export function createFormatGuide({ dialog, toast }) {
         '</p><p>' +
         esc(t('timelineGuide')) +
         '</p><p>' +
+        esc(t('speechGuide')) +
+        '</p><p>' +
         esc(t('routingGuide') + '\n\n' + [t('cornerGuide'), t('autoGuide')].join('\n\n')) +
         '</p><p>' +
         esc(t('transferGuide')) +
@@ -73,6 +75,7 @@ export function createFormatGuide({ dialog, toast }) {
               t('commentsGuide'),
               t('statusGuide'),
               t('timelineGuide'),
+              t('speechGuide'),
               t('routingGuide') + '\n\n' + [t('cornerGuide'), t('autoGuide')].join('\n\n'),
             ].join('\n\n'),
           );
