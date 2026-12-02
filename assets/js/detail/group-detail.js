@@ -150,7 +150,7 @@ export function createGroupDetail({ dialog, group, onApply, confirmDraft, fallba
     bodyEl.innerHTML = '<div class="reading-layout"><div class="markdown"></div></div>';
     const host = /** @type {HTMLElement} */ (bodyEl.querySelector('.markdown'));
     if (!doc?.components?.length) {
-      host.innerHTML = '<p class="muted">' + esc(t('noContent')) + '</p>';
+      host.innerHTML = '<p class="muted">' + esc(t('groupNoContent')) + '</p>';
       return;
     }
     const stand = {

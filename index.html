@@ -24,6 +24,51 @@
         </button>
         <button id="project-name" class="project-name"></button>
         <div class="toolbar-actions">
+          <div id="note-search" class="header-search" role="search" data-i18n-aria="searchNodes">
+            <button
+              type="button"
+              class="header-search-trigger"
+              data-action="search"
+              aria-controls="search-results"
+              aria-expanded="false"
+              data-i18n-title="searchNodesShortcut"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="7" cy="7" r="4.5" />
+                <path d="M10.5 10.5 14 14" />
+              </svg>
+            </button>
+            <input
+              id="search"
+              type="search"
+              role="combobox"
+              autocomplete="off"
+              spellcheck="false"
+              aria-autocomplete="list"
+              aria-controls="card-list"
+              aria-expanded="false"
+              data-i18n-placeholder="search"
+            />
+            <kbd class="header-search-shortcut" aria-hidden="true" data-i18n="searchShortcut"></kbd>
+            <div id="search-results" class="header-search-panel" hidden>
+              <p id="search-count" class="header-search-count" role="status"></p>
+              <div
+                id="card-list"
+                class="card-list"
+                role="listbox"
+                data-i18n-aria="searchNodes"
+              ></div>
+              <p class="header-search-keys" aria-hidden="true" data-i18n="searchKeysHint"></p>
+            </div>
+          </div>
           <button data-action="new" data-i18n="newProject"></button>
           <div id="map-view" class="view-switch" role="group" data-i18n-title="mapView">
             <button
@@ -207,31 +252,6 @@
       <main class="workspace">
         <aside class="sidebar">
           <div id="shape-library"></div>
-          <button
-            type="button"
-            data-action="search"
-            data-i18n="searchNodes"
-            aria-controls="search-drawer"
-            aria-expanded="false"
-          ></button>
-        </aside>
-        <aside id="search-drawer" class="search-drawer" hidden>
-          <div class="drawer-header">
-            <h2 data-i18n="searchNodes"></h2>
-            <button type="button" data-action="search-close" data-i18n-title="closeSearch">
-              ×
-            </button>
-          </div>
-          <div class="search-wrap">
-            <span aria-hidden="true">⌕</span
-            ><input
-              id="search"
-              type="search"
-              data-i18n-placeholder="search"
-              data-i18n-title="search"
-            />
-          </div>
-          <div id="card-list" class="card-list"></div>
         </aside>
         <section id="canvas-region" class="canvas-region">
           <div id="chatgpt-launcher" class="chatgpt-launcher">
@@ -554,6 +574,7 @@
           aria-labelledby="group-detail-title"
         >
           <div class="panel-header">
+            <p class="panel-kind" data-i18n="groupDetailKind"></p>
             <h2 id="group-detail-title" data-group-detail="title" tabindex="-1"></h2>
             <div class="panel-actions">
               <button type="button" data-group-detail="close" data-i18n-title="close">×</button>

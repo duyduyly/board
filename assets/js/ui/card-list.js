@@ -3,11 +3,21 @@ import { search, searchExcerpt } from '../store/project-store.js';
 import { effectiveStatus } from '../graph/card-status.js';
 import { projectIndex } from '../graph/project-index.js';
 import { ownerOf } from '../graph/card-scope.js';
-export function createCardList({ host, onSelect }) {
+export function createCardList({ host, status, onSelect }) {
   let listProject = null,
     listQuery = null,
     listLocale = null,
     listSelection = null;
+  host.addEventListener('click', async (event) => {
+    const row = event.target.closest?.('.card-row');
+    if (row && host.contains(row)) await onSelect(row.dataset.cardId);
+  });
+  function setCount(count, query) {
+    const kind = query ? 'searchCountMatches' : 'searchCountAll';
+    status.textContent = t(count === 1 ? kind + 'One' : kind, { count: number(count) });
+    // The "no notes found" line already says it: a lone "0 results" above it is noise.
+    status.hidden = count === 0 && Boolean(query);
+  }
   function renderList({ project, query, selection }) {
     if (listProject === project && listQuery === query && listLocale === getLocale()) {
       if (listSelection)
@@ -28,6 +38,7 @@ export function createCardList({ host, onSelect }) {
     const { degrees } = projectIndex(project);
     host.replaceChildren();
     const cards = search(project.cards, query, (c) => statusLabel(effectiveStatus(c)));
+    setCount(cards.length, query);
     if (!cards.length && query) {
       const p = document.createElement('p');
       p.className = 'muted';
@@ -35,8 +46,11 @@ export function createCardList({ host, onSelect }) {
       host.append(p);
     }
     let titles = null;
-    for (const c of cards) {
-      const btn = document.createElement('button');
+    cards.forEach((c, i) => {
+      const btn = document.createElement('div');
+      btn.setAttribute('role', 'option');
+      btn.id = 'search-option-' + i;
+      btn.setAttribute('aria-selected', 'false');
       btn.className =
         'card-row' + (selection?.kind === 'card' && selection.id === c.id ? ' active' : '');
       btn.dataset.cardId = c.id;
@@ -50,16 +64,13 @@ export function createCardList({ host, onSelect }) {
       degree.className = 'degree';
       degree.textContent = number(degrees.get(c.id) || 0);
       btn.append(dot, name);
-      const status = effectiveStatus(c);
+      const cardStatus = effectiveStatus(c);
       const badge = document.createElement('span');
       badge.className = 'card-row-status';
-      badge.dataset.cardStatus = status;
-      badge.textContent = statusLabel(status);
+      badge.dataset.cardStatus = cardStatus;
+      badge.textContent = statusLabel(cardStatus);
       btn.append(badge);
       btn.append(degree);
-      btn.onclick = async () => {
-        await onSelect(c.id);
-      };
       const ownerId = ownerOf(c);
       if (ownerId) {
         titles ||= new Map(project.cards.map((card) => [card.id, card.title]));
@@ -83,7 +94,7 @@ export function createCardList({ host, onSelect }) {
         btn.classList.add('has-excerpt');
       }
       host.append(btn);
-    }
+    });
   }
   return renderList;
 }

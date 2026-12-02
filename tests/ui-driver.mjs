@@ -134,7 +134,7 @@ export async function openRow(page, row) {
 }
 
 export async function openSearch(page) {
-  if (!(await page.locator('#search-drawer').isVisible()))
+  if (!(await page.locator('#search-results').isVisible()))
     await page.locator('[data-action=search]').click();
 }
 

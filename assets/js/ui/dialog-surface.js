@@ -51,7 +51,10 @@ export function dialogSurface(element, { onRequestClose, fallback }) {
     close() {
       if (!element.open) return;
       element.close();
-      const target = trigger?.isConnected && !trigger.closest('[hidden]') ? trigger : fallback?.();
+      // A trigger of body means focus was parked (e.g. a search choice): body cannot take focus back.
+      const usable =
+        trigger?.isConnected && trigger !== document.body && !trigger.closest('[hidden]');
+      const target = usable ? trigger : fallback?.();
       target?.focus({ preventScroll: true });
     },
     requestClose,

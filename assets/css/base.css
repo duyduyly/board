@@ -170,45 +170,35 @@ select:focus-visible,
   display: flex;
   flex-direction: column;
 }
-.search-wrap {
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  padding: 8px 9px;
-  gap: 8px;
-}
-.search-wrap span {
-  font-size: 21px;
-  line-height: 1;
-  color: var(--muted);
-}
-.search-wrap input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  padding: 0;
-  font-size: 13px;
-}
 .card-list {
-  flex: 1;
   overflow: auto;
-  margin: 18px -3px;
 }
 .card-row {
   width: 100%;
-  border: 0;
   display: flex;
   gap: 10px;
   align-items: center;
   text-align: left;
-  padding: 13px 10px;
-  margin: 2px 0;
+  padding: 9px 10px;
+  margin: 1px 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.card-row:hover {
+  background: var(--hover);
 }
 .card-row.active {
   background: var(--active-background);
   color: var(--active-ink);
+}
+/* Keyboard highlight: a left bar so it is not colour-only (CA-UI-04). */
+.card-row[aria-selected='true'] {
+  background: var(--hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.card-row.active[aria-selected='true'] {
+  background: var(--active-background);
 }
 .card-row .dot {
   width: 10px;

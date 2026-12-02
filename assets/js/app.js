@@ -93,6 +93,7 @@ import { createTemplateGallery } from './ui/template-gallery.js';
 import { createDocumentTransfer } from './ui/document-transfer.js';
 import { addNodeProject } from './json/node-transfer.js';
 import { createCardList } from './ui/card-list.js';
+import { createNoteSearch } from './ui/note-search.js';
 import { projectIndex } from './graph/project-index.js';
 import { query as $ } from './common/dom.js';
 import { escapeHTML as esc } from './common/html.js';
@@ -1713,8 +1714,21 @@ function renderScopeChrome(scoped) {
     $('#welcome p').textContent = t('boardScopeEmptyBody');
   }
 }
+const noteSearch = createNoteSearch({
+  root: $('#note-search'),
+  input: $('#search'),
+  trigger: $('[data-action=search]'),
+  panel: $('#search-results'),
+  list: $('#card-list'),
+  canOpen: () => !home && !detailOpen,
+  onQuery: (value) => {
+    query = value;
+    renderList();
+  },
+});
 const renderCardList = createCardList({
   host: $('#card-list'),
+  status: $('#search-count'),
   onSelect: async (id) => {
     const owner = ownerOf(projectIndex(store.project).cards.get(id) ?? { extensions: {} });
     // "View all" shows every note: search only selects and focuses, the scope never changes.
@@ -1723,17 +1737,24 @@ const renderCardList = createCardList({
         if (owner !== boardScope && !(await enterBoard(owner, id))) return;
       } else if (boardScope !== null && !(await leaveBoard())) return;
     }
-    if (await select({ kind: 'card', id }, false, true)) {
-      closeSearch();
-      // Loose notes have no row on a grouped Timeline: show them where they live, the Note Board.
-      if (timelineActive && !timeline.shows(id)) await switchMapView('card');
-      if (timelineActive) timeline.reveal(id);
-      else adapter.focus(id);
+    // Park focus off the field before Detail opens so closing it returns focus to the chosen note.
+    const field = $('#search');
+    const parked = document.activeElement === field;
+    if (parked) field.blur();
+    if (!(await select({ kind: 'card', id }, false, true))) {
+      if (parked && document.activeElement === document.body) noteSearch.open(null);
+      return;
     }
+    noteSearch.close();
+    // Loose notes have no row on a grouped Timeline: show them where they live, the Note Board.
+    if (timelineActive && !timeline.shows(id)) await switchMapView('card');
+    if (timelineActive) timeline.reveal(id);
+    else adapter.focus(id);
   },
 });
 function renderList() {
   renderCardList({ project: store.project, query, selection });
+  noteSearch.sync();
 }
 function beginDraft() {
   draft = clone(entity());
@@ -2570,18 +2591,6 @@ async function connection(source, target, position) {
   render();
 }
 
-function openSearch() {
-  if (detailOpen || home) return;
-  $('#search-drawer').hidden = false;
-  $('[data-action=search]').setAttribute('aria-expanded', 'true');
-  $('#search').focus();
-}
-function closeSearch() {
-  const wasOpen = !$('#search-drawer').hidden;
-  $('#search-drawer').hidden = true;
-  $('[data-action=search]').setAttribute('aria-expanded', 'false');
-  if (wasOpen && !detailOpen) $('[data-action=search]').focus();
-}
 async function createPaletteNode(option, point, file) {
   if (overviewBlocked()) return;
   if (detailOpen || home || layoutPreview || feedback.state || !(await guardDraft())) return;
@@ -3275,8 +3284,7 @@ async function replaceProject(p, adjusted = false) {
   draftOriginal = null;
   connectMode = false;
   connectSource = null;
-  query = '';
-  $('#search').value = '';
+  noteSearch.clear();
   lastExport = false;
   comments.clear();
   timelineActive = hasTimeline(p);
@@ -3378,10 +3386,6 @@ $('#file-input').onchange = () => {
   const file = $('#file-input').files[0];
   $('#file-input').value = '';
   importFile(file);
-};
-$('#search').oninput = (e) => {
-  query = e.target.value;
-  renderList();
 };
 $('#project-name').onclick = () => select({ kind: 'project', id: 'metadata' }, true);
 async function switchMapView(targetView) {
@@ -3550,6 +3554,16 @@ function acceptLayout() {
     render();
   }
 }
+// A history button that just emptied its stack turns disabled; hand focus to its enabled sibling so
+// it does not fall back to body.
+function keepHistoryFocus(focused, siblingKey) {
+  if (focused?.tagName !== 'BUTTON' || !focused.disabled) return;
+  const attr = focused.hasAttribute('data-panel-action') ? 'data-panel-action' : 'data-action';
+  if (!focused.hasAttribute(attr)) return;
+  const sibling = focused.parentElement?.querySelector('[' + attr + '=' + siblingKey + ']');
+  if (sibling && !sibling.disabled) sibling.focus();
+}
+
 const actions = {
   inspector: () => inspector.activate('global'),
   'timeline-remove': async () => {
@@ -3703,6 +3717,7 @@ const actions = {
     if (feedback.state || !(await guardDraft())) return;
     detailOpen = false;
     home = true;
+    noteSearch.close();
     render();
   },
   continue: () => {
@@ -3763,8 +3778,7 @@ const actions = {
     await dialog('quickHelpTitle', quickHelpBody, [['close', 'cancel', true]]);
     $('#quick-help').focus();
   },
-  search: openSearch,
-  'search-close': closeSearch,
+  search: () => noteSearch.toggle(),
   new: createProject,
   add: addCard,
   connect: async () => {
@@ -3783,14 +3797,18 @@ const actions = {
     if (!(await guardDraft())) return;
     draft = null;
     draftOriginal = null;
+    const focused = document.activeElement;
     store.undo();
     dismissToast('timelineGroupRemoved');
+    keepHistoryFocus(focused, 'redo');
   },
   redo: async () => {
     if (!(await guardDraft())) return;
     draft = null;
     draftOriginal = null;
+    const focused = document.activeElement;
     store.redo();
+    keepHistoryFocus(focused, 'undo');
   },
   import: () => $('#file-input').click(),
   export: () => {
@@ -3900,11 +3918,6 @@ document.addEventListener('keydown', (e) => {
     $('#selection-json > summary').focus();
     return;
   }
-  if (e.key === 'Escape' && !detailOpen && !feedback.state && !$('#search-drawer').hidden) {
-    e.preventDefault();
-    closeSearch();
-    return;
-  }
   if (e.key === 'Escape' && !detailOpen && !feedback.state && $('#project-menu').open) {
     e.preventDefault();
     $('#project-menu').open = false;
@@ -3966,7 +3979,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (!detailOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
     e.preventDefault();
-    openSearch();
+    noteSearch.open(document.activeElement);
   }
   if (!detailOpen && !timelineActive && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) {
     const key = e.key.toLowerCase();

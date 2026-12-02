@@ -36,10 +36,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .workspace .library-hint { display: none; }
-  .workspace .search-drawer {
-    left: 92px;
-    width: min(300px, calc(100vw - 92px));
-  }
   #format-inspector {
     inset: 0 0 0 auto;
     width: min(380px, 100vw);
@@ -61,6 +57,57 @@
 @media (max-width: 500px) {
   .zoom-controls .view-button > span:last-child { display: none; }
 }
+/* Header search: icon only until opened; the same #search input then tops the panel. */
+@media (max-width: 1150px) {
+  .header-search {
+    display: block;
+    flex: none;
+    min-width: 0;
+    max-width: none;
+  }
+  .toolbar-actions .header-search-trigger {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: inherit;
+  }
+  .toolbar-actions .header-search-trigger:hover {
+    background: var(--hover);
+    color: inherit;
+  }
+  .header-search.is-open .header-search-trigger {
+    border-color: var(--accent);
+    background: var(--active-background);
+    color: var(--active-ink);
+  }
+  .header-search-shortcut,
+  .header-search:not(.is-open) #search {
+    display: none;
+  }
+  .header-search.is-open #search {
+    position: absolute;
+    z-index: 71;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(360px, calc(100vw - 24px));
+    height: 36px;
+    padding: 0 10px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .header-search-panel {
+    top: calc(100% + 42px);
+    width: min(360px, calc(100vw - 24px));
+    max-height: min(524px, calc(100dvh - 132px));
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
 @media (min-width: 801px) and (max-width: 880px) {
   /* Reclaim space from gaps and padding so the project name keeps 52px instead of shrinking. */
   .toolbar {
@@ -68,9 +115,10 @@
     padding: 0 10px;
   }
   .toolbar-actions {
-    gap: 3px;
+    gap: 1px;
   }
-  .toolbar-actions button {
+  .toolbar-actions button,
+  .toolbar-actions .header-search-trigger {
     padding: 7px 5px;
   }
   .project-name {

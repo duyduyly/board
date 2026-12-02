@@ -61,7 +61,7 @@ select,
 .editor input,
 .editor textarea,
 .format-grid,
-.search-wrap,
+.header-search #search,
 .new-project-label input,
 #template-search,
 .image-tools,
@@ -162,7 +162,8 @@ button.primary:hover {
   border-radius: var(--radius-pill);
 }
 .project-menu-body,
-.export-menu-body {
+.export-menu-body,
+.header-search-panel {
   border-color: var(--pencil-stroke);
   border-radius: var(--radius-lg);
   box-shadow: var(--surface-shadow);

@@ -13,6 +13,114 @@
   z-index: 60;
   background: var(--surface);
 }
+/* Header search (E078): the field takes the free toolbar width; up to 1150px only the icon shows (responsive.css). */
+.toolbar-actions {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 120px;
+  min-width: 120px;
+  max-width: 260px;
+}
+.header-search #search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 50px 8px 30px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.header-search #search:focus {
+  border-color: var(--accent);
+}
+/* Toolbar buttons lose 1px of vertical padding up to 1350px (see notebook.css history buttons). */
+@media (max-width: 1350px) {
+  .header-search #search {
+    padding-block: 7px;
+  }
+}
+.toolbar-actions .header-search-trigger {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.toolbar-actions .header-search-trigger:hover {
+  background: none;
+  color: var(--accent);
+}
+.header-search-trigger svg {
+  width: 14px;
+  height: 14px;
+}
+.header-search-shortcut {
+  position: absolute;
+  right: 8px;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--soft);
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  pointer-events: none;
+}
+.header-search:focus-within .header-search-shortcut,
+.header-search.is-open .header-search-shortcut,
+.header-search #search:not(:placeholder-shown) ~ .header-search-shortcut {
+  display: none;
+}
+.header-search-panel {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 6px);
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: min(560px, calc(100dvh - 96px));
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: normal;
+}
+.header-search-panel[hidden] {
+  display: none;
+}
+.header-search-panel .card-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.header-search-count {
+  margin: 0 4px 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.header-search-keys {
+  margin: 6px 4px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+.header-search-panel:not(:has([role='option'])) .header-search-keys {
+  display: none;
+}
 .quick-help-content > p {
   margin-bottom: 18px;
 }

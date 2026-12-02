@@ -427,6 +427,10 @@
   padding: 0 calc(var(--timeline-card-width) / 2 + 24px);
   list-style: none;
 }
+/* Keep the last card scrollable clear of the floating ChatGPT tab (38px button + 8px edge + gap). */
+.canvas-region:has(#chatgpt-launcher:not([hidden])) .timeline-track {
+  padding-right: calc(var(--timeline-card-width) / 2 + 24px + 56px);
+}
 .timeline-track::before {
   content: '';
   position: absolute;
@@ -636,6 +640,16 @@
   mask: url('../images/icons/palette.svg') center / 14px no-repeat;
   -webkit-mask: url('../images/icons/palette.svg') center / 14px no-repeat;
 }
+.timeline-edit {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background-color: var(--timeline-card-soft);
+  mask: url('../images/icons/tab-edit.svg') center / 14px no-repeat;
+  -webkit-mask: url('../images/icons/tab-edit.svg') center / 14px no-repeat;
+}
 .timeline-color[aria-disabled='true'] {
   cursor: not-allowed;
   opacity: 0.45;
@@ -652,6 +666,7 @@
 }
 .timeline-open:hover,
 .timeline-remove:hover,
+.timeline-edit:hover,
 .timeline-color:not([aria-disabled='true']):hover {
   background-color: var(--timeline-card-ink);
 }
@@ -718,6 +733,8 @@
 }
 .timeline-status-chip.is-derived {
   cursor: default;
+  outline: 1px dashed var(--timeline-card-soft);
+  outline-offset: -1px;
 }
 .timeline-status-chip.is-derived:hover,
 .timeline-status-chip[aria-disabled='true']:hover {

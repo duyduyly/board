@@ -133,7 +133,7 @@ function derivedStatusChip(status) {
 }
 
 /**
- * Top-right icons of a group node: the palette edits title and description (group editor), the arrow
+ * Top-right icons of a group node: the pencil edits title and description (group editor), the arrow
  * opens the group's Detail like a note's, and the minus ungroups it after a confirmation.
  * @param {'color' | 'open' | 'remove'} kind @param {string} name
  */
@@ -144,7 +144,9 @@ function groupIcon(kind, name) {
     open: 'timelineGroupDetail',
     remove: 'timelineGroupRemove',
   }[kind];
-  const button = actionButton(action, '', `timeline-${kind}`);
+  // The group editor gets a pencil (the palette means quick colour on notes) and is reached from the keyboard via the title.
+  const button = actionButton(action, '', kind === 'color' ? 'timeline-edit' : `timeline-${kind}`);
+  if (kind === 'color') button.tabIndex = -1;
   const text = t(key, { name });
   button.title = text;
   button.setAttribute('aria-label', text);

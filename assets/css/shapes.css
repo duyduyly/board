@@ -125,8 +125,7 @@
   overflow: auto;
   gap: 16px;
 }
-#shape-library h2,
-.drawer-header h2 {
+#shape-library h2 {
   font-size: 15px;
   margin: 0;
 }
@@ -184,33 +183,6 @@
   stroke: var(--accent);
   fill: var(--active-background);
 }
-.search-drawer {
-  position: absolute;
-  z-index: 8;
-  left: 220px;
-  top: 0;
-  bottom: 0;
-  width: 300px;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  box-shadow: 6px 0 20px #0001;
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-}
-.search-drawer[hidden] {
-  display: none;
-}
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.drawer-header button {
-  padding: 3px 9px;
-  font-size: 20px;
-}
 .project-menu {
   position: relative;
   font-size: 12px;
@@ -248,9 +220,6 @@
     width: 190px;
     flex-basis: 190px;
     padding: 18px 12px;
-  }
-  .search-drawer {
-    left: 190px;
   }
   .toolbar-actions {
     gap: 4px;

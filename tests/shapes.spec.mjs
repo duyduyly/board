@@ -146,7 +146,7 @@ test('image palette, compact shapes, transparent theme and responsive navigation
   await page.locator('[data-action=search]').click();
   await page.locator('#search').focus();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#search-drawer')).not.toBeVisible();
+  await expect(page.locator('#search-results')).not.toBeVisible();
   await expect(page.locator('[data-action=search]')).toBeFocused();
   const state = await page.evaluate(async () => {
     const { store } = await import('/assets/js/app.js');
@@ -185,7 +185,7 @@ test('palette keyboard and drag create at viewport coordinates; search and proje
   await expect(page.locator('.card-row')).toHaveCount(2);
   await page.locator('.card-row[data-card-id=card-user-service]').click();
   await expect(page.locator('#detail-panel')).toBeVisible();
-  await expect(page.locator('#search-drawer')).not.toBeVisible();
+  await expect(page.locator('#search-results')).not.toBeVisible();
   await page.locator('[data-action=close]').click();
   await page.locator('#project-menu > summary').click();
   await expect(page.locator('#counts')).toContainText('6');
