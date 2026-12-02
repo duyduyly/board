@@ -1,6 +1,7 @@
 import { t } from '../i18n/index.js';
 import { textFields, fontFamilies } from '../graph/card-typography.js';
 import { formatPropertyIcon } from './format-property-icons.js';
+import { createBulkFormat } from './bulk-format.js';
 
 const tabIcons = {
   global: 'M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M10 17v4',
@@ -19,10 +20,13 @@ export function createFormatInspector({
   dirty,
   canDismiss,
   onOutsideClose,
+  bulk,
 }) {
   const host = document.querySelector('#format-inspector');
   const tabs = document.querySelector('#inspector-tabs');
   const global = document.querySelector('#inspector-global');
+  const bulkForm = createBulkFormat({ host: document.querySelector('#inspector-bulk'), ...bulk });
+  let bulkShown = false;
   let active = 'global';
   let closing = false;
   let suppressClick = false;
@@ -70,6 +74,11 @@ export function createFormatInspector({
       button.setAttribute('aria-pressed', String(key === active));
       button.disabled =
         ['text', 'card'].includes(key) && (selected.locked || selected.kind !== 'card');
+      if (selected.bulk && key === 'card') button.disabled = false;
+      if (selected.bulk && key === 'text') {
+        button.disabled = true;
+        button.title = label + ': ' + t('bulkFormatTextTabHint');
+      }
       if (key === 'edge' && (selected.kind !== 'relation' || selected.locked))
         button.title =
           label +
@@ -250,6 +259,13 @@ export function createFormatInspector({
       }
     };
     global.append(form);
+    if (bulkShown && !selected.bulk && !selected.selectedCount) {
+      // The selection emptied while bulk was shown: leave the empty Note tab for Global.
+      show('global');
+      onTab('global');
+      return;
+    }
+    if (bulkShown) bulkForm.sync();
   }
   function show(key) {
     active = key;
@@ -266,12 +282,16 @@ export function createFormatInspector({
         ? 'inspectorLockedRelationHint'
         : 'inspectorSelectRelationHint',
     );
+    bulkShown = Boolean(selected.bulk) && key === 'card';
+    document.querySelector('#inspector-bulk').hidden = !bulkShown;
     document.querySelector('#inspector-fields').hidden =
-      !['card', 'edge'].includes(key) || edgeUnavailable;
+      !['card', 'edge'].includes(key) || edgeUnavailable || bulkShown;
     sync();
   }
   function hide() {
     resetGlobal();
+    bulkForm.reset();
+    bulkShown = false;
     onTab('closed');
     host.hidden = true;
     document.documentElement.classList.remove('inspector-open');
@@ -280,7 +300,7 @@ export function createFormatInspector({
     if (closing) return false;
     closing = true;
     try {
-      if (globalDirty() && !(await guardGlobal())) return false;
+      if ((globalDirty() || bulkForm.dirty()) && !(await guardGlobal())) return false;
       if (!(await guard())) return false;
       hide();
       return true;
@@ -297,7 +317,11 @@ export function createFormatInspector({
       !canDismiss()
     )
       return;
-    if (dirty() || globalDirty()) {
+    const draftPending = dirty() || globalDirty() || bulkForm.dirty();
+    // Shift-click on the canvas extends the bulk selection; the form re-syncs, so keep the dock.
+    if (!draftPending && bulkShown && event.shiftKey && event.target.closest?.('#canvas-region'))
+      return;
+    if (draftPending) {
       // One click asks about the draft; it must not also run an outside command.
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -369,15 +393,18 @@ export function createFormatInspector({
     sync,
     close,
     hasPending() {
-      return !host.hidden && (globalDirty() || dirty());
+      return !host.hidden && (globalDirty() || bulkForm.dirty() || dirty());
     },
     async beforeSelectionChange() {
-      if (host.hidden || (!globalDirty() && !dirty())) return true;
+      if (host.hidden || (!globalDirty() && !bulkForm.dirty() && !dirty())) return true;
       await close();
       return host.hidden;
     },
     get active() {
       return active;
+    },
+    get bulkActive() {
+      return !host.hidden && bulkShown;
     },
   };
 }

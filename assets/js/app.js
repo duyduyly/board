@@ -95,6 +95,7 @@ import { addNodeProject } from './json/node-transfer.js';
 import { createCardList } from './ui/card-list.js';
 import { createNoteSearch } from './ui/note-search.js';
 import { projectIndex } from './graph/project-index.js';
+import { applyBulkFormat, bulkFormatValues, bulkPatchIssues } from './graph/bulk-format.js';
 import { query as $ } from './common/dom.js';
 import { escapeHTML as esc } from './common/html.js';
 import { clone } from './common/data.js';
@@ -284,6 +285,8 @@ const inspector = createFormatInspector({
     kind: selection?.kind,
     view: store.activeView,
     locked: selectionLocked(store.project, selection),
+    bulk: bulkSelection(),
+    selectedCount: selectedCards.size,
     eligibleCards: canvasProject().cards.filter((card) => !isPinned(card)).length,
     eligibleEdges: canvasProject().relations.filter(
       (relation) => !selectionLocked(store.project, { kind: 'relation', id: relation.id }),
@@ -337,6 +340,12 @@ const inspector = createFormatInspector({
         overviewEditor.show(selection.id, $('#inspector-tabs'));
       if (overviewEditor.open) overviewEditor.syncLocale();
     } else if (key === 'card' || key === 'edge') {
+      // Bulk mode has no docked Detail draft: the bulk form owns its own pending changes.
+      if (key === 'card' && bulkSelection()) {
+        draft = null;
+        draftOriginal = null;
+        return;
+      }
       if (selection?.kind !== (key === 'card' ? 'card' : 'relation')) return;
       if (selectionLocked(store.project, selection)) return;
       detailOpen = true;
@@ -345,6 +354,7 @@ const inspector = createFormatInspector({
       renderPanel();
     }
   },
+  bulk: { current: bulkCurrent, onApply: applyBulk },
   onGlobal: async (options, typographyProfile) => {
     if (overviewBlocked()) return false;
     if (overviewEditor.dirty) {
@@ -619,6 +629,80 @@ function change(mutator) {
     showMessage('invalid', () => errorLines(e.issues || [{ path: '$root', code: 'unknown' }]));
     return false;
   }
+}
+function bulkSelection() {
+  return selectedCards.size > 1 && !home && !timelineActive;
+}
+const projectKeys = new WeakMap();
+let projectKeyCount = 0;
+function projectKey(project) {
+  if (!projectKeys.has(project)) projectKeys.set(project, ++projectKeyCount);
+  return projectKeys.get(project);
+}
+// The locale stays out of the key: relabelling must not drop the bulk form's pending changes.
+function bulkCurrent() {
+  if (!bulkSelection()) return null;
+  const { cards } = projectIndex(canvasProject());
+  const picked = [...selectedCards].map((id) => cards.get(id)).filter(Boolean);
+  const eligible = picked.filter((card) => !isPinned(card)).length;
+  return {
+    key: [[...selectedCards].join(','), projectKey(store.project), store.activeView].join('|'),
+    count: picked.length,
+    eligible,
+    pinned: picked.length - eligible,
+    values: bulkFormatValues(picked),
+  };
+}
+// Applies one patch to the selected notes as a single command (one Undo step). Fit notes that no
+// longer fit cancel the whole apply, so a dry run on a clone comes before the commit.
+async function applyBulk(patch) {
+  if (
+    home ||
+    timelineActive ||
+    overviewBlocked() ||
+    statusBlocked() ||
+    adapter.resizing ||
+    adapter.gesturing ||
+    adapter.edgeDragging
+  )
+    return { ok: false };
+  if (bulkPatchIssues(patch).length) return { ok: false, error: { key: 'bulkFormatInvalid' } };
+  const ids = [...selectedCards];
+  const view = store.activeView;
+  const run = (project) =>
+    applyBulkFormat(project, ids, patch, {
+      view,
+      measure: (card) =>
+        measureOverview({ ...card, size: geometry(project, card, view).size }, null, view),
+    });
+  const scratch = clone(store.project);
+  let preview;
+  try {
+    preview = run(scratch);
+  } catch (e) {
+    if (e.message !== 'fitOverflow') throw e;
+    const title = scratch.cards.find((card) => card.id === e.cardId)?.title ?? '';
+    return { ok: false, error: { key: 'bulkFormatFitOverflow', params: { title } } };
+  }
+  if (!preview.changed) {
+    toast('bulkFormatNoChange');
+    return { ok: true };
+  }
+  // Commit the already computed clone instead of running (and re-measuring) the patch twice.
+  const commitScratch = (p) => {
+    for (const key of Object.keys(p)) delete p[key];
+    Object.assign(p, scratch);
+  };
+  if (!change(commitScratch)) return { ok: false };
+  render();
+  const one = preview.changed === 1 ? 'One' : '';
+  const key = (preview.pinned ? 'bulkFormatAppliedSkipped' : 'bulkFormatApplied') + one;
+  toast(key, {
+    position: 'top',
+    detail: store.notice ? 'historyLimit' : null,
+    params: { count: preview.changed, pinned: preview.pinned },
+  });
+  return { ok: true };
 }
 function announceApplied(success, key = 'formatUpdated') {
   if (success) toast(key, { position: 'top', detail: store.notice ? 'historyLimit' : null });
@@ -1682,6 +1766,12 @@ function render() {
   );
   if ($('#selection-tools').hidden) $('#selection-json').open = false;
   $('#selection-count').textContent = t('selectedCardsCount', { count: selectedCards.size });
+  const formatButton = $('[data-action=selection-format]');
+  if (formatButton) {
+    formatButton.hidden = !bulkSelection();
+    formatButton.setAttribute('aria-disabled', String(boardOverview));
+    formatButton.title = t(boardOverview ? 'boardOverviewLocked' : 'selectionFormatHint');
+  }
   const createGroupButton = $('[data-action=group-create]');
   createGroupButton.hidden = selectedCards.size < 2;
   // Whole groups in the selection get a new parent; notes that all sit directly in one group form a subgroup of it.
@@ -1906,6 +1996,7 @@ function selectMany(ids, { marquee = false } = {}) {
     void inspector.close();
     return false;
   }
+  const wasBulk = Boolean(inspector.bulkActive);
   selectedCards = new Set(
     ids.filter((id) => adapter.cards.has(id) && !adapter.cards.get(id).hidden),
   );
@@ -1915,7 +2006,16 @@ function selectMany(ids, { marquee = false } = {}) {
   tab = 'overview';
   draft = null;
   draftOriginal = null;
+  // A clean docked Note draft would make render() collapse the selection to one note.
+  if (bulkSelection() && detailOpen && inspector.active === 'card') {
+    blockEditor?.destroy();
+    blockEditor = null;
+    blockEditorDraft = null;
+    detailSurface.close();
+    detailOpen = false;
+  }
   render();
+  if (wasBulk && selectedCards.size === 1) void inspector.activate('card');
   return true;
 }
 function renderPanel() {
@@ -3837,6 +3937,10 @@ const actions = {
 
   'clear-selection': () => selectMany([]),
   'selection-duplicate': duplicateSelection,
+  'selection-format': () => {
+    if (boardOverview) toast('boardOverviewLocked');
+    else void inspector.activate('card');
+  },
   'selection-copy-json': () => exportSelectionJSON('copy'),
   'selection-download-json': () => exportSelectionJSON('download'),
   'group-create': () => {
@@ -4058,6 +4162,12 @@ document.addEventListener('keydown', (e) => {
     if (layoutPreview) {
       e.preventDefault();
       cancelLayout();
+      return;
+    }
+    if (inspector.hasPending()) {
+      // Clearing the selection would drop the dock draft silently; let the draft guard decide.
+      e.preventDefault();
+      void inspector.close();
       return;
     }
     connectMode = false;

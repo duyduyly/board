@@ -51,6 +51,7 @@
 #format-inspector .format-icon-choices svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #format-inspector .colors input[type='color'] { height: 36px; padding: 3px; }
 #inspector-global,
+#inspector-bulk,
 #inspector-text,
 #inspector-fields {
   flex: 1 1 auto;
@@ -335,4 +336,105 @@
 #format-inspector .overview-style-grid .format-property-icon {
   margin-inline-end: 0;
   vertical-align: baseline;
+}
+/* E080: bulk Format form for two or more selected notes. Scoped to #inspector-bulk so nothing leaks into cards or the single-note form. */
+/* Keeps a focused control clear of the sticky footer (status line + buttons). */
+#inspector-bulk { scroll-padding-bottom: 96px; }
+#inspector-bulk .bulk-format { padding: 16px; }
+#inspector-bulk .bulk-format-scope { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+#inspector-bulk .inspector-config-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 75%, var(--soft));
+}
+#inspector-bulk .inspector-config-group > legend { padding: 0 6px; font-size: 16px; }
+#inspector-bulk .bulk-format-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-md);
+}
+/* Changed rows get a left bar plus the visible reset button, so the state never relies on colour alone. */
+#inspector-bulk .bulk-format-row[data-changed] {
+  border-inline-start-color: var(--accent);
+  background: var(--active-background);
+}
+#inspector-bulk .bulk-format-row > label {
+  display: flex;
+  flex: 1 1 140px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+#inspector-bulk .bulk-format-row > label > input:not([type='color']),
+#inspector-bulk .bulk-format-row > label > select {
+  flex: 1 1 80px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 7px;
+}
+#inspector-bulk .bulk-format-row input[type='color'] { flex: none; width: 34px; height: 32px; padding: 3px; }
+#inspector-bulk .bulk-format-row input[type='number'] { max-width: 96px; }
+#inspector-bulk .bulk-format-mixed {
+  padding: 1px 8px;
+  border: 1px dashed var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+#inspector-bulk .bulk-format-row[data-changed] .bulk-format-mixed { display: none; }
+#inspector-bulk .bulk-format-reset {
+  flex: none;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  line-height: 1;
+}
+#inspector-bulk .bulk-format-hint { margin: 0; color: var(--muted); font-size: 12px; }
+#inspector-bulk .bulk-format-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#inspector-bulk .bulk-format-sizes .bulk-format-row { padding-inline: 4px; }
+#inspector-bulk .bulk-format-sizes .bulk-format-row > label { flex-basis: 100%; flex-wrap: wrap; }
+#inspector-bulk .bulk-format-sizes .bulk-format-row input[type='number'] { flex-basis: 100%; max-width: none; }
+#inspector-bulk .bulk-format-error {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--status-blocked-bg);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-size: 13px;
+}
+#inspector-bulk .bulk-format > .inspector-global-actions {
+  position: sticky;
+  bottom: -16px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 -16px -16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+#inspector-bulk .inspector-global-actions .format-draft-status { margin-inline-end: auto; }
+@container (max-width: 320px) {
+  #inspector-bulk .bulk-format-sizes { grid-template-columns: minmax(0, 1fr); }
 }
