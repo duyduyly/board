@@ -163,15 +163,15 @@ export function overviewElement(card, view, size = card.size, renderShape = true
   return el;
 }
 
-/** Speaking state lives in the session; the label follows the locale and the state. */
+/** Speaking state lives in the session. A toggle keeps a stable accessible name and signals the state with aria-pressed; only the tooltip says Stop. */
 export function paintSpeak(button, speaking) {
   const empty = !speaking && button.dataset.empty === 'true';
-  const label = t(speaking ? 'speechStop' : empty ? 'speechAdd' : 'speechListen');
+  const name = t(empty ? 'speechAdd' : 'speechListen');
   if (empty) button.removeAttribute('aria-pressed');
   else button.setAttribute('aria-pressed', String(speaking));
   button.dataset.state = speaking ? 'speaking' : empty ? 'empty' : 'idle';
-  button.title = label;
-  button.setAttribute('aria-label', label);
+  button.title = speaking ? t('speechStop') : name;
+  button.setAttribute('aria-label', name);
 }
 
 /** `boardCount`: notes on this card's own board (project board only); 0 hides the badge. */

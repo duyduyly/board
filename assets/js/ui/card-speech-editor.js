@@ -7,9 +7,10 @@ const LANG_LABEL_KEYS = { 'en-US': 'speechLangUS', 'en-GB': 'speechLangGB' };
 /**
  * Popover editor for a note's pronunciation (text, accent, speed). Ports only: `current(id)` returns
  * the stored speech view or null, `onApply(id, value | null)` returns true when committed (null means
- * remove), `onPreview({ text, lang, rate })` plays without committing, `fallback(id)` returns focus.
+ * remove), `onPreview({ text, lang, rate })` plays without committing, `onStopPreview()` stops it (the host
+ * reports the playing state back through `setPreviewing`), `fallback(id)` returns focus.
  */
-export function createCardSpeechEditor({ current, onApply, onPreview, fallback }) {
+export function createCardSpeechEditor({ current, onApply, onPreview, onStopPreview, fallback }) {
   const element = document.createElement('dialog');
   element.className = 'card-date-editor card-overview-editor card-speech-editor';
   element.id = 'card-speech-editor';
@@ -34,6 +35,7 @@ export function createCardSpeechEditor({ current, onApply, onPreview, fallback }
   let id = null,
     initial = null,
     renderedLocale = null,
+    previewing = false,
     explicitClose = false;
   const surface = dialogSurface(element, {
     // An outside click must not discard typed work; Escape and Cancel are the explicit discards.
@@ -60,7 +62,13 @@ export function createCardSpeechEditor({ current, onApply, onPreview, fallback }
   element.addEventListener('keydown', markExplicit, true);
   element.addEventListener('cancel', markExplicit, true);
   const read = () => ({ text: text.value, lang: lang.value, rate: Number(rate.value) });
+  const preview = element.querySelector('[data-speech-preview]');
+  // The visible text is the accessible name, so it alone carries the state (no aria-pressed).
+  function paintPreview() {
+    preview.textContent = t(previewing ? 'speechStop' : 'speechPreview');
+  }
   function close() {
+    if (previewing) onStopPreview();
     surface.close();
     id = null;
     error.hidden = true;
@@ -74,13 +82,14 @@ export function createCardSpeechEditor({ current, onApply, onPreview, fallback }
     element.querySelector('[data-speech-label="rate"]').textContent = t('speechRateRange');
     element.querySelector('.date-editor-help').textContent = t('speechTextHint');
     for (const option of lang.options) option.textContent = t(LANG_LABEL_KEYS[option.value]);
-    element.querySelector('[data-speech-preview]').textContent = t('speechPreview');
+    paintPreview();
     element.querySelector('[data-speech-cancel]').textContent = t('cancel');
     element.querySelector('[data-speech-apply]').textContent = t('apply');
     error.textContent = t('speechApplyFailed');
   }
   element.querySelector('[data-speech-cancel]').onclick = close;
-  element.querySelector('[data-speech-preview]').onclick = () => {
+  preview.onclick = () => {
+    if (previewing) return onStopPreview();
     if (!rate.reportValidity()) return;
     onPreview(read());
   };
@@ -100,6 +109,11 @@ export function createCardSpeechEditor({ current, onApply, onPreview, fallback }
       return element.open && isDirty();
     },
     syncLocale,
+    setPreviewing(on) {
+      if (previewing === on) return;
+      previewing = on;
+      paintPreview();
+    },
     show(cardId, anchor) {
       if (element.open) return;
       const stored = current(cardId);

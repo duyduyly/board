@@ -233,14 +233,18 @@ const cards = [
   ),
   guideNote({
     id: 'ht-guide',
-    summary: 'Bốn thao tác đầu tiên.',
+    summary: 'Năm thao tác đầu tiên.',
     ...slot(1),
     steps: [
       'Bấm "Note Board" trên thanh công cụ để xem các note xếp thành lưới.',
       'Bấm "Mind Map" để quay lại bản đồ tỏa từ note gốc.',
       'Mở một nhánh bằng nút ↗ (mở Detail) và đọc năm phần của nó.',
       'Bấm logo Card Atlas ở góc trên bên trái để quay lại "Thư viện mẫu" và thử mẫu được gợi ý ở phần "Xem mẫu".',
+      'Chọn note này rồi bấm biểu tượng loa để nghe phát âm tiếng Anh; bấm ✎ cạnh loa hoặc nút "Sửa phát âm" trong sidebar Định dạng để đổi lời đọc, giọng Mỹ/Anh và tốc độ.',
     ],
+    speech: {
+      text: 'Welcome to Card Atlas. Select a note, then press the speaker button to hear it read aloud.',
+    },
   }),
 ];
 

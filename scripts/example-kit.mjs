@@ -98,6 +98,7 @@ export const mermaid = (source) => code('mermaid', source);
  * @property {string} [owner]
  * @property {boolean} [pinned]
  * @property {string} [createdDate]
+ * @property {{ text: string, lang?: string, rate?: number }} [speech]
  */
 
 /** @param {NoteSpec} spec */
@@ -117,6 +118,7 @@ export function note(spec) {
     owner,
     pinned = false,
     createdDate,
+    speech,
   } = spec;
   const components = [h(1, title), ...body];
   /** @type {Record<string, unknown>} */
@@ -139,6 +141,7 @@ export function note(spec) {
     if (createdDate) metadata.createdDate = createdDate;
     extensions['card-atlas:metadata'] = metadata;
   }
+  if (speech) extensions['card-atlas:speech'] = speech;
   return {
     id,
     title,
@@ -186,9 +189,18 @@ export function group({ id, title, description, parentId, cardIds = [], links })
 
 /**
  * A "Thử nhanh" style guide note: a hint heading plus numbered steps.
- * @param {{ id: string, title?: string, summary: string, steps: Component[], x: number, y: number, color?: string }} spec
+ * @param {{ id: string, title?: string, summary: string, steps: Component[], x: number, y: number, color?: string, speech?: { text: string } }} spec
  */
-export function guideNote({ id, title = 'Thử nhanh', summary, steps, x, y, color = PAPER.blue }) {
+export function guideNote({
+  id,
+  title = 'Thử nhanh',
+  summary,
+  steps,
+  x,
+  y,
+  color = PAPER.blue,
+  speech,
+}) {
   return note({
     id,
     title,
@@ -198,6 +210,7 @@ export function guideNote({ id, title = 'Thử nhanh', summary, steps, x, y, col
     y,
     color,
     body: [h(2, 'Gợi ý'), ol(steps)],
+    speech,
   });
 }
 

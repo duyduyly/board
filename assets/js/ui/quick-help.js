@@ -3,7 +3,7 @@ import { t } from '../i18n/index.js';
 
 // Grouped by where the action happens, so a long list stays easy to scan.
 const SECTIONS = [
-  ['Canvas', ['Select', 'Marquee', 'Copy', 'Pin', 'Navigate', 'MindLinks']],
+  ['Canvas', ['Select', 'Marquee', 'Copy', 'Pin', 'Speech', 'Navigate', 'MindLinks']],
   ['Groups', ['Groups', 'GroupNest', 'GroupLinks', 'GroupTimeline']],
   ['Documents', ['Edit', 'Write', 'Library', 'Code', 'Reading']],
   ['Save', ['Save', 'WordExport']],

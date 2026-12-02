@@ -78,6 +78,10 @@ const exampleCards = [
     ...at(2, 0),
     color: PAPER.green,
     status: 'done',
+    speech: {
+      text: 'A repository stores the whole history. A commit is a save point.',
+      lang: 'en-GB',
+    },
     body: [
       h(2, 'Cần nhớ'),
       ul([
@@ -95,6 +99,10 @@ const exampleCards = [
     ...at(2, 1),
     color: PAPER.green,
     status: 'done',
+    speech: {
+      text: 'A branch lets you try new work without touching the main branch.',
+      rate: 0.8,
+    },
     body: [
       h(2, 'Cần nhớ'),
       ul([
@@ -112,6 +120,9 @@ const exampleCards = [
     ...at(1, 2),
     color: PAPER.blue,
     status: 'in-progress',
+    speech: {
+      text: 'Git status, git add, git commit with a clear message, git log, and git diff.',
+    },
     body: [
       h(2, 'Vòng lặp một lần lưu'),
       code(

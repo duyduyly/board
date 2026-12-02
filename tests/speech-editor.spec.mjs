@@ -97,6 +97,33 @@ const undoRedo = async (page, id) => {
   await page.locator('[data-action=redo]').first().click();
 };
 
+test('Preview toggles to Stop while playing and closing the popover stops it', async ({ page }) => {
+  await select(page, 'text');
+  await placeholder(page, 'text').click();
+  const preview = popover(page).locator('[data-speech-preview]');
+  await text(page).fill('Hello there');
+  await expect(preview).toHaveText('Nghe thử');
+  await expect(preview).not.toHaveAttribute('aria-pressed');
+  await preview.click();
+  await expect(preview).toHaveText('Dừng đọc');
+  await expect(preview).not.toHaveAttribute('aria-pressed');
+  expect(await spoken(page)).toHaveLength(1);
+  // A second click stops instead of restarting.
+  await preview.click();
+  await expect(preview).toHaveText('Nghe thử');
+  await expect(preview).not.toHaveAttribute('aria-pressed');
+  expect(await spoken(page)).toHaveLength(1);
+  expect(await page.evaluate(() => window.__speech.active)).toBe(null);
+  // Closing the popover while the preview plays stops it too.
+  await preview.click();
+  await expect(preview).toHaveText('Dừng đọc');
+  await popover(page).locator('[data-speech-cancel]').click();
+  await expect(popover(page)).toBeHidden();
+  expect(await page.evaluate(() => window.__speech.active)).toBe(null);
+  await placeholder(page, 'text').click();
+  await expect(popover(page).locator('[data-speech-preview]')).toHaveText('Nghe thử');
+});
+
 for (const id of ['text', 'image']) {
   test(`the popover previews, applies and undoes on the ${id} note`, async ({ page }) => {
     const errors = [];

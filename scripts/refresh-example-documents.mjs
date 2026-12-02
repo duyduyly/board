@@ -12,6 +12,10 @@ const BLANK_SUFFIX = '-blank';
 // with an extra wide sample; the sample stays in learn-topic and project-plan.
 const NO_SAMPLE = new Set(['howto', 'notes-journal', 'system-architecture']);
 const IMAGE_ID = 'board-logo';
+// English read-aloud text of the sample, only for the examples that demonstrate speech.
+const SAMPLE_SPEECH = {
+  'learn-topic': 'This is the Card Atlas logo. An attached image is saved inside the project file.',
+};
 const GAP = 80;
 // Group frames pad their members (28px per nesting level, up to 3 levels), so a new sample
 // must clear that padding as well as the cards themselves.
@@ -392,6 +396,7 @@ for (const entry of catalog) {
       'card-atlas:images': {
         [IMAGE_ID]: { name: 'card-atlas-logo.png', mimeType: 'image/png', data: logo },
       },
+      ...(SAMPLE_SPEECH[entry.id] && { 'card-atlas:speech': { text: SAMPLE_SPEECH[entry.id] } }),
     },
   };
   // A rerun keeps the card order too, so the file does not churn.

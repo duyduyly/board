@@ -1394,7 +1394,7 @@
     {
       "id": "ht-guide",
       "title": "Thử nhanh",
-      "summary": "Bốn thao tác đầu tiên.",
+      "summary": "Năm thao tác đầu tiên.",
       "type": "note",
       "tags": [
         "hướng-dẫn"
@@ -1412,7 +1412,7 @@
         "textColor": "#23332D",
         "borderColor": "#B8B488"
       },
-      "content": "Thử nhanh\nGợi ý\nBấm \"Note Board\" trên thanh công cụ để xem các note xếp thành lưới.\nBấm \"Mind Map\" để quay lại bản đồ tỏa từ note gốc.\nMở một nhánh bằng nút ↗ (mở Detail) và đọc năm phần của nó.\nBấm logo Card Atlas ở góc trên bên trái để quay lại \"Thư viện mẫu\" và thử mẫu được gợi ý ở phần \"Xem mẫu\".",
+      "content": "Thử nhanh\nGợi ý\nBấm \"Note Board\" trên thanh công cụ để xem các note xếp thành lưới.\nBấm \"Mind Map\" để quay lại bản đồ tỏa từ note gốc.\nMở một nhánh bằng nút ↗ (mở Detail) và đọc năm phần của nó.\nBấm logo Card Atlas ở góc trên bên trái để quay lại \"Thư viện mẫu\" và thử mẫu được gợi ý ở phần \"Xem mẫu\".\nChọn note này rồi bấm biểu tượng loa để nghe phát âm tiếng Anh; bấm ✎ cạnh loa hoặc nút \"Sửa phát âm\" trong sidebar Định dạng để đổi lời đọc, giọng Mỹ/Anh và tốc độ.",
       "extensions": {
         "card-atlas:typography": {
           "title": {
@@ -1471,10 +1471,20 @@
                   "children": [
                     "Bấm logo Card Atlas ở góc trên bên trái để quay lại \"Thư viện mẫu\" và thử mẫu được gợi ý ở phần \"Xem mẫu\"."
                   ]
+                },
+                {
+                  "tag": "li",
+                  "attributes": {},
+                  "children": [
+                    "Chọn note này rồi bấm biểu tượng loa để nghe phát âm tiếng Anh; bấm ✎ cạnh loa hoặc nút \"Sửa phát âm\" trong sidebar Định dạng để đổi lời đọc, giọng Mỹ/Anh và tốc độ."
+                  ]
                 }
               ]
             }
           ]
+        },
+        "card-atlas:speech": {
+          "text": "Welcome to Card Atlas. Select a note, then press the speaker button to hear it read aloud."
         }
       }
     }

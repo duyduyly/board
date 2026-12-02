@@ -1487,7 +1487,10 @@ export const adapter = new GraphAdapter($('#canvas-region'), $('#cards-layer'), 
 const speechPlayer = createSpeechPlayer({
   synth: window.speechSynthesis,
   Utterance: window.SpeechSynthesisUtterance,
-  onChange: (id) => adapter.setSpeaking(id),
+  onChange: (id) => {
+    adapter.setSpeaking(id);
+    speechEditor.setPreviewing(id === 'preview');
+  },
   onIssue: (key) => toast(key),
 });
 // Listening never selects, edits or commits, so it is allowed on pinned cards.
@@ -1506,6 +1509,7 @@ const speechEditor = createCardSpeechEditor({
     if (speech.text.trim()) speechPlayer.speak('preview', speech);
     else toast('speechEmpty');
   },
+  onStopPreview: () => speechPlayer.stop(),
   onApply: (id, value) => {
     // The docked Format inspector is nonmodal, so only a modal Detail blocks the quick editor.
     if (modalDetailOpen() || feedback.state || layoutPreview) return false;

@@ -378,6 +378,9 @@ export default {
   quickHelpPin: 'Pins & clearing selection',
   quickHelpPinBody:
     'Pinned notes are read-only and stay fixed. Click the pin to unlock. Use Clear selection or click blank space to clear the group; select one note to edit or delete it.',
+  quickHelpSpeech: 'Pronunciation (read aloud)',
+  quickHelpSpeechBody:
+    'On Note Board, click a note speaker button to listen; click again or press Escape to stop. To add or edit, select the note and use ✎ next to the speaker (wide notes) or the faint speaker (notes without speech), or Format → Note tab → Add/Edit pronunciation. Pick a US/UK accent, speed 0.5–2 and Preview; Apply is one Undo step. Pinned notes can only listen. Offline voices are preferred; the app warns if the device only has online voices.',
   quickHelpEdit: 'Read & edit',
   quickHelpEditBody:
     'Add notes from the left library; drag a note connector to create an arrow. Double-click or use ↗ to open content. Text/tags/frames/colors use the Format sidebar, opened from ? or the note format shortcut.',

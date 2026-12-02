@@ -437,6 +437,12 @@
     display: none;
   }
 }
+/* A visible speaker would leave the date chip one truncated character, so on narrow strips the read-only date yields; it stays in Detail. */
+@container (max-width: 190px) {
+  .card-status-strip:has(> .card-speak:not([hidden], [data-state='empty'])) > .card-created-date {
+    display: none;
+  }
+}
 #canvas-region:not(.hide-card-status)
   .graph-card[data-card-status='cancelled']
   > :not(.card-status-strip) {

@@ -373,6 +373,9 @@ export default {
   quickHelpPin: 'Ghim & bỏ chọn',
   quickHelpPinBody:
     'Note đã ghim chỉ xem và luôn đứng yên. Bấm ghim để mở khóa. Bấm Bỏ chọn hoặc vùng trống để bỏ chọn; chọn một note khi cần sửa hoặc xóa.',
+  quickHelpSpeech: 'Phát âm (đọc to)',
+  quickHelpSpeechBody:
+    'Trên Note Board, bấm nút loa của note để nghe; bấm lại hoặc Escape để dừng. Thêm/sửa: chọn note rồi bấm ✎ cạnh loa (note đủ rộng) hoặc loa mờ (note chưa có), hay Định dạng → tab Note → Thêm/Sửa phát âm. Chọn giọng Mỹ/Anh, tốc độ 0,5–2, Nghe thử; Áp dụng là một bước Hoàn tác. Note đã ghim chỉ nghe được. Giọng offline được ưu tiên; nếu máy chỉ có giọng online, app sẽ báo.',
   quickHelpEdit: 'Đọc & chỉnh sửa',
   quickHelpEditBody:
     'Thêm note từ thư viện bên trái; kéo chấm nối trên note để tạo mũi tên. Nhấp đúp hoặc bấm ↗ để mở nội dung. Chữ/tags/khung/màu chỉnh ở sidebar Định dạng, mở từ ? hoặc phần định dạng của note.',

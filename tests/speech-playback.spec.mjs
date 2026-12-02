@@ -76,7 +76,8 @@ test('click on a text note speaks its value, a second click stops, labels follow
 
   await button.click();
   await expectSpeaking(page, 'word', true);
-  await expect(button).toHaveAttribute('aria-label', 'Dừng đọc');
+  await expect(button).toHaveAttribute('aria-label', 'Nghe phát âm');
+  await expect(button).toHaveAttribute('title', 'Dừng đọc');
   expect(await spoken(page)).toEqual([
     { text: 'Hello there', lang: 'en-GB', rate: 0.8, voiceName: 'Stub US' },
   ]);
@@ -87,6 +88,7 @@ test('click on a text note speaks its value, a second click stops, labels follow
   await button.click();
   await expectSpeaking(page, 'word', false);
   await expect(button).toHaveAttribute('aria-label', 'Nghe phát âm');
+  await expect(button).toHaveAttribute('title', 'Nghe phát âm');
 });
 
 test('image note speaks with default accent and rate; another note switches the speaker', async ({
@@ -256,9 +258,10 @@ test('locale switch while speaking keeps the state and relabels the button', asy
   await speaker(page, 'word').click();
   await locale(page, 'en');
   await expectSpeaking(page, 'word', true);
-  await expect(speaker(page, 'word')).toHaveAttribute('aria-label', 'Stop speaking');
-  await speaker(page, 'word').click();
   await expect(speaker(page, 'word')).toHaveAttribute('aria-label', 'Listen');
+  await expect(speaker(page, 'word')).toHaveAttribute('title', 'Stop speaking');
+  await speaker(page, 'word').click();
+  await expect(speaker(page, 'word')).toHaveAttribute('title', 'Listen');
 });
 
 test('an online-only voice is announced once, speech still plays', async ({ page }) => {

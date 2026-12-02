@@ -28,7 +28,7 @@ test('small help button beside locale explains gestures, switches language and p
   await button.click();
   await page.locator('[data-action=help]').click();
   await expect(page.locator('#modal')).toBeVisible();
-  await expect(page.locator('.quick-help-content dt')).toHaveCount(17);
+  await expect(page.locator('.quick-help-content dt')).toHaveCount(18);
   await expect(page.locator('.quick-help-content h3')).toHaveText([
     'Trên Canvas',
     'Nhóm',
@@ -44,6 +44,7 @@ test('small help button beside locale explains gestures, switches language and p
     'Code HTML & AI',
     'Đọc, sơ đồ & video',
     'Xuất Word',
+    'Phát âm (đọc to)',
   ])
     await expect(page.locator('.quick-help-content dt', { hasText: topic })).toHaveCount(1);
   await expect(page.locator('#modal [data-choice]').first()).toBeInViewport();

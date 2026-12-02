@@ -13,6 +13,7 @@ const NOT_AN_IMAGE = Buffer.concat([
   Buffer.from('not really png data'),
 ]).toString('base64');
 const LISTEN = { vi: /nghe|đọc/i, en: /^listen$/i };
+const MIN_DATE_CHIP_WIDTH = 30;
 const SPEECH = (text) => ({ 'card-atlas:speech': { text } });
 
 const card = (id, x, y, width, height, node, extra = {}) => ({
@@ -237,6 +238,23 @@ test.describe('card speaker (Note Board)', () => {
       }
     });
 
+  test('a date chip is never squeezed to a truncated stub beside the speaker', async ({ page }) => {
+    await load(page);
+    for (const id of SPEAKING) {
+      const date = page.locator(`.graph-card[data-id=${id}] .card-created-date`);
+      if (!(await date.isVisible())) continue;
+      // A chip narrower than a few characters renders as a lone "3" with an ellipsis.
+      const width = await date.evaluate((el) => el.clientWidth);
+      expect(width, `${id} date chip width`).toBeGreaterThanOrEqual(MIN_DATE_CHIP_WIDTH);
+      const box = await rect(date);
+      const button = await rect(speaker(page, id));
+      expect(intersects(box, button), `${id} date vs speaker`).toBe(false);
+    }
+    // The narrow notes yield their read-only date instead of showing one character.
+    await expect(page.locator('.graph-card[data-id=smalltext] .card-created-date')).toBeHidden();
+    await expect(speaker(page, 'smalltext')).toBeVisible();
+  });
+
   test('speech does not change card boxes or model sizes (Fit included)', async ({
     page,
     browser,
@@ -272,7 +290,10 @@ test.describe('card speaker (Note Board)', () => {
     await speaker(page, 'text').click();
     await expect(speaker(page, 'text')).toHaveAttribute('title', 'Stop speaking');
     await page.locator('#locale').selectOption('vi');
-    await expect(speaker(page, 'text')).toHaveAttribute('aria-label', /dừng/i);
+    // The accessible name stays stable while speaking; aria-pressed and the tooltip carry the state.
+    await expect(speaker(page, 'text')).toHaveAttribute('aria-label', LISTEN.vi);
+    await expect(speaker(page, 'text')).toHaveAttribute('aria-pressed', 'true');
+    await expect(speaker(page, 'text')).toHaveAttribute('title', /dừng/i);
   });
 
   for (const theme of ['light', 'dark'])
