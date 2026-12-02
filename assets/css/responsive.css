@@ -63,9 +63,9 @@
     display: block;
     flex: none;
     min-width: 0;
-    max-width: none;
+    margin-left: 0;
   }
-  .toolbar-actions .header-search-trigger {
+  .header-search .header-search-trigger {
     position: static;
     display: inline-flex;
     align-items: center;
@@ -75,7 +75,7 @@
     background: var(--surface);
     color: inherit;
   }
-  .toolbar-actions .header-search-trigger:hover {
+  .header-search .header-search-trigger:hover {
     background: var(--hover);
     color: inherit;
   }
@@ -111,14 +111,14 @@
 @media (min-width: 801px) and (max-width: 880px) {
   /* Reclaim space from gaps and padding so the project name keeps 52px instead of shrinking. */
   .toolbar {
-    gap: 10px;
-    padding: 0 10px;
+    gap: 8px;
+    padding: 0 8px;
   }
   .toolbar-actions {
     gap: 1px;
   }
   .toolbar-actions button,
-  .toolbar-actions .header-search-trigger {
+  .header-search .header-search-trigger {
     padding: 7px 5px;
   }
   .project-name {

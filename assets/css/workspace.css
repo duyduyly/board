@@ -13,7 +13,7 @@
   z-index: 60;
   background: var(--surface);
 }
-/* Header search (E078): the field takes the free toolbar width; up to 1150px only the icon shows (responsive.css). */
+/* Header search (E078): sits in the left group after the project name; .toolbar-actions is the flexible spacer. Up to 1150px only the icon shows (responsive.css). */
 .toolbar-actions {
   flex: 1 1 auto;
   justify-content: flex-end;
@@ -22,9 +22,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1 1 120px;
+  flex: 0 1 260px;
   min-width: 120px;
-  max-width: 260px;
+}
+/* Keep 16px between the project name and the field once the toolbar gap tightens to 10px. */
+@media (max-width: 1350px) {
+  .header-search {
+    margin-left: 6px;
+  }
 }
 .header-search #search {
   width: 100%;
@@ -44,7 +49,7 @@
     padding-block: 7px;
   }
 }
-.toolbar-actions .header-search-trigger {
+.header-search .header-search-trigger {
   position: absolute;
   left: 1px;
   top: 1px;
@@ -57,7 +62,7 @@
   background: none;
   color: var(--muted);
 }
-.toolbar-actions .header-search-trigger:hover {
+.header-search .header-search-trigger:hover {
   background: none;
   color: var(--accent);
 }
