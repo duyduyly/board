@@ -221,19 +221,23 @@ const planGroups = [
     title: 'Giai đoạn 1 · Khảo sát',
     description: 'Hiểu khách hàng và chốt phạm vi trước khi làm.',
     cardIds: discover.map((card) => card.id),
+    style: { backgroundColor: '#E3EFE8' },
   }),
   group({
     id: 'pp-g-build',
     title: 'Giai đoạn 2 · Xây dựng',
     description: 'Thiết kế, lập trình và nối thanh toán.',
     cardIds: build.map((card) => card.id),
+    style: { backgroundColor: '#E8F0FB' },
   }),
   group({
     id: 'pp-g-launch',
     title: 'Giai đoạn 3 · Ra mắt',
     description: 'Kiểm thử, mở cửa và đo kết quả tuần đầu.',
     cardIds: launch.map((card) => card.id),
+    style: { backgroundColor: '#FFF1DF' },
     links: [{ id: 'pp-g-launch-link', source: 'pp-risks' }],
+    status: 'new',
   }),
 ];
 

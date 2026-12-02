@@ -1,0 +1,900 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Timeline groups fixture",
+    "description": "Project-board groups on the Timeline."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "R",
+      "title": "Software Engineering Learning",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Software Engineering Learning",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "G1",
+      "title": "Software Modeling — UML · BPMN · C4",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Software Modeling — UML · BPMN · C4",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "G2",
+      "title": "Software Testing",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Software Testing",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "m1",
+      "title": "1. Business Analysis & UX",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "1. Business Analysis & UX",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-01"
+        }
+      }
+    },
+    {
+      "id": "t1",
+      "title": "Unit testing",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Unit testing",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-03"
+        }
+      }
+    },
+    {
+      "id": "m2",
+      "title": "2. Architecture & Design",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "2. Architecture & Design",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-06"
+        }
+      }
+    },
+    {
+      "id": "u1",
+      "title": "Reading list",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Reading list",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-08"
+        }
+      }
+    },
+    {
+      "id": "m3",
+      "title": "3. Data Modeling",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "3. Data Modeling",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-10"
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "title": "Integration testing",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Integration testing",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-14"
+        }
+      }
+    },
+    {
+      "id": "m4",
+      "title": "4. Interfaces & APIs",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "4. Interfaces & APIs",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-16"
+        }
+      }
+    },
+    {
+      "id": "u2",
+      "title": "Weekly review",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Weekly review",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-20"
+        }
+      }
+    },
+    {
+      "id": "m5",
+      "title": "5. Implementation Patterns",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "5. Implementation Patterns",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-22"
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "title": "End-to-end testing",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "End-to-end testing",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-27"
+        }
+      }
+    },
+    {
+      "id": "m6",
+      "title": "6. DevOps, Security & Operations",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "6. DevOps, Security & Operations",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-04"
+        }
+      }
+    },
+    {
+      "id": "o1",
+      "title": "Review checklist",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "Review checklist",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-04-21"
+        },
+        "card-atlas:owner": {
+          "nodeId": "u2"
+        }
+      }
+    },
+    {
+      "id": "H",
+      "title": "At Home",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "At Home",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "b1",
+      "title": "01. Bedroom",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "01. Bedroom",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-10"
+        }
+      }
+    },
+    {
+      "id": "c1",
+      "title": "02. Kitchen",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "02. Kitchen",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    },
+    {
+      "id": "v1",
+      "title": "bed",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "bed",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-12"
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "title": "pillow",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "pillow",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-14"
+        }
+      }
+    },
+    {
+      "id": "k1",
+      "title": "pan",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "pan",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-20"
+        }
+      }
+    },
+    {
+      "id": "s1",
+      "title": "solo note",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "solo note",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-05-25"
+        }
+      }
+    },
+    {
+      "id": "d1",
+      "title": "undated note",
+      "summary": "",
+      "type": "task",
+      "tags": [],
+      "content": "undated note",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 190
+      },
+      "style": {
+        "backgroundColor": "#FFF2B0",
+        "textColor": "#23332D",
+        "borderColor": "#C8B76B"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "r-g1",
+      "source": "R",
+      "target": "G1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-g2",
+      "source": "R",
+      "target": "G2",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m1",
+      "source": "G1",
+      "target": "m1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m2",
+      "source": "G1",
+      "target": "m2",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m3",
+      "source": "G1",
+      "target": "m3",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m4",
+      "source": "G1",
+      "target": "m4",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m5",
+      "source": "G1",
+      "target": "m5",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-m6",
+      "source": "G1",
+      "target": "m6",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-t1",
+      "source": "G2",
+      "target": "t1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-t2",
+      "source": "G2",
+      "target": "t2",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-t3",
+      "source": "G2",
+      "target": "t3",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      },
+      "extensions": {
+        "card-atlas:mind-map": {
+          "kind": "branch"
+        }
+      }
+    },
+    {
+      "id": "r-ref",
+      "source": "G2",
+      "target": "u1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    },
+    {
+      "id": "r-home",
+      "source": "H",
+      "target": "b1",
+      "label": "",
+      "description": "",
+      "type": "default",
+      "style": {
+        "color": "#64748b",
+        "line": "solid",
+        "arrow": "end"
+      }
+    }
+  ],
+  "extensions": {
+    "card-atlas:timeline": {
+      "version": 1
+    },
+    "card-atlas:mind-map": {
+      "rootId": "R"
+    },
+    "card-atlas:groups": {
+      "groups": [
+        {
+          "id": "grp-dev",
+          "title": "Development",
+          "description": "Build and ship the core features.",
+          "cardIds": ["G1", "m1", "m2", "m3"],
+          "links": [
+            {
+              "id": "lk-u2",
+              "source": "u2"
+            }
+          ]
+        },
+        {
+          "id": "grp-dev-test",
+          "title": "Dev testing",
+          "parentId": "grp-dev",
+          "cardIds": ["m4", "m5", "m6"],
+          "links": [
+            {
+              "id": "lk-u1",
+              "source": "u1"
+            }
+          ]
+        },
+        {
+          "id": "grp-qa",
+          "title": "QA",
+          "cardIds": ["G2", "t1", "t2", "t3"],
+          "status": "blocked",
+          "style": {
+            "backgroundColor": "#BFDBFE"
+          }
+        },
+        {
+          "id": "grp-board",
+          "title": "Node board group",
+          "cardIds": ["o1"]
+        },
+        {
+          "id": "grp-bedroom",
+          "title": "Bedroom Vocabulary",
+          "description": "Words for the bedroom.",
+          "cardIds": ["v1", "v2"],
+          "links": [
+            {
+              "id": "lk-b1",
+              "source": "b1"
+            },
+            {
+              "id": "lk-c1-bed",
+              "source": "c1"
+            }
+          ]
+        },
+        {
+          "id": "grp-kitchen",
+          "title": "Kitchen Vocabulary",
+          "cardIds": ["k1"],
+          "links": [
+            {
+              "id": "lk-c1-kit",
+              "source": "c1"
+            }
+          ]
+        },
+        {
+          "id": "grp-solo",
+          "title": "Solo",
+          "cardIds": ["s1"]
+        },
+        {
+          "id": "grp-undated",
+          "title": "Undated",
+          "cardIds": ["d1"]
+        }
+      ]
+    }
+  }
+}

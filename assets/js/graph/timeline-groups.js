@@ -1,11 +1,12 @@
 import { ownerOf } from './card-scope.js';
-import { cardGroups } from './card-groups.js';
+import { cardGroups, groupBackground, groupManualStatus } from './card-groups.js';
 import { timelineEntries } from './timeline.js';
 
 /**
  * @typedef {{
  *   id: string, title: string, description: string, memberIds: string[],
  *   start: string | null, end: string | null,
+ *   status: string | null, background: string | null,
  * }} TimelineGroup
  * @typedef {{ id: string, title: string, groupIds: string[] }} TimelineChip
  * @typedef {{
@@ -141,6 +142,8 @@ export function timelineGroups(project) {
         memberIds,
         start,
         end: last !== null && last !== start ? last : null,
+        status: groupManualStatus(group),
+        background: groupBackground(group),
       },
       linkSources: tree.flatMap((item) =>
         (item.links || []).map((/** @type {any} */ link) => link.source),

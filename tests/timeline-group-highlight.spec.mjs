@@ -129,10 +129,13 @@ test('groups are nodes: nested groups and node-board groups are not, undated gro
   // The notes of the nested group belong to the outermost node; links add no member. The count
   // opens exactly those notes on Note Board instead of expanding a list.
   await expect(toggle(page, DEV)).not.toHaveAttribute('aria-expanded', /.*/);
-  // Status is derived and read-only: a chip that is not a button, named as derived from the notes.
-  const chip = node(page, DEV).locator('.timeline-status-chip.is-derived');
-  await expect(chip).toHaveAttribute('aria-label', /Trạng thái suy ra từ các note/);
-  expect(await chip.evaluate((el) => el.tagName)).toBe('SPAN');
+  // Status is Auto by default: a menu button named as following the notes.
+  const chip = node(page, DEV).locator(
+    'button.timeline-status-chip[data-timeline-action="group-status"]',
+  );
+  await expect(chip).toHaveClass(/is-derived/);
+  await expect(chip).toHaveAttribute('aria-label', /Đổi trạng thái nhóm: .+ \(theo các note\)/);
+  await expect(chip).toHaveAttribute('aria-haspopup', 'menu');
   await expect(node(page, DEV).locator('button.timeline-open')).toBeVisible();
   await toggle(page, DEV).click();
   await expect(timelineView(page)).not.toBeVisible();

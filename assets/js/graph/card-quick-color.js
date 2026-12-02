@@ -48,3 +48,23 @@ export function setQuickBackground(card, id) {
   card.style.backgroundColor = value;
   return true;
 }
+
+/**
+ * Group swatch id or #RRGGBB to a stored colour; the Default swatch is null (no stored colour).
+ * @param {string} id @returns {string | null}
+ */
+export function groupQuickBackgroundValue(id) {
+  if (HEX_COLOR.test(id)) return id.toUpperCase();
+  return QUICK_BACKGROUNDS.find((c) => c.id === id)?.value ?? null;
+}
+
+/**
+ * Swatch id matching the group's stored colour: Default when none, null for a custom colour.
+ * @param {any} group @returns {string | null}
+ */
+export function currentGroupQuickBackground(group) {
+  const stored = group.style?.backgroundColor;
+  if (!stored) return DEFAULT_BACKGROUND_ID;
+  const value = String(stored).toUpperCase();
+  return QUICK_BACKGROUNDS.find((c) => c.value.toUpperCase() === value)?.id ?? null;
+}

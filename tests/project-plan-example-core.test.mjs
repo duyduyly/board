@@ -64,6 +64,14 @@ test('project-plan carries the timeline info, dates and one blocked note with a 
   assert.equal(byId(project, 'pp-payment').extensions['card-atlas:comments'].items.length, 1);
 });
 
+test('project-plan phase groups carry quick background colours and a manual status', () => {
+  const groups = new Map(cardGroups(load(PLAN)).map((group) => [group.id, group]));
+  assert.equal(groups.get('pp-g-discover').style.backgroundColor, '#E3EFE8');
+  assert.equal(groups.get('pp-g-build').style.backgroundColor, '#E8F0FB');
+  assert.equal(groups.get('pp-g-launch').style.backgroundColor, '#FFF1DF');
+  assert.equal(groups.get('pp-g-launch').status, 'new');
+});
+
 test('project-plan design board owns its three screens', () => {
   const project = load(PLAN);
   for (const key of ['home', 'product', 'checkout'])

@@ -71,6 +71,27 @@
                   "parentId": {
                     "$ref": "#/$defs/id"
                   },
+                  "status": {
+                    "enum": [
+                      "new",
+                      "in-progress",
+                      "done",
+                      "blocked",
+                      "cancelled"
+                    ]
+                  },
+                  "style": {
+                    "type": "object",
+                    "properties": {
+                      "backgroundColor": {
+                        "$ref": "#/$defs/color"
+                      }
+                    },
+                    "required": [
+                      "backgroundColor"
+                    ],
+                    "additionalProperties": false
+                  },
                   "document": {
                     "type": "object"
                   },

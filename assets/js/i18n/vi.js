@@ -280,7 +280,7 @@ export default {
   cornerGuide:
     'Đường vuông: kéo ô vuông 1/2 theo hai chiều để chỉnh góc riêng; chấm tròn dịch cả đường. card-atlas:edge có thể thêm corners:{card:{axis:"horizontal",source:{x:120,y:-180},target:{x:-120,y:-100}}}; mind tương tự. source/target là độ lệch world-pixel của điểm điều khiển so với tâm card ở hai đầu, không đổi ID đầu nối; mỗi tọa độ trong ±10000. corners ưu tiên hơn adjustments của cùng view. Đặt lại xóa cả hai cấu hình ở view đang mở. Đây là chỉnh thủ công, không tự né vật cản.',
   groupsGuide:
-    'Khung nhóm: chọn từ hai card chưa có nhóm rồi bấm Tạo nhóm. Kéo tên khung để di chuyển; card ghim đứng yên. Sửa nhóm để đổi tên/bỏ thành viên; Rã nhóm giữ card. Ví dụ extension của project: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Nhóm 1","cardIds":["card-1","card-2"]}]}. ID thành viên phải tồn tại; mỗi card tối đa một nhóm (nhóm trong cùng). Nhóm lồng tối đa 3 cấp bằng "parentId" (id nhóm cha); nhóm cha có thể có "cardIds":[] nếu đã có nhóm con. Tùy chọn: "description" (tối đa 500 ký tự) hiện dưới tên khung; "links":[{"id":"group-link-1","source":"card-3"}] vẽ mũi tên từ card-3 vào khung nhóm (kéo nút nối của note thả vào khung để tạo). "document" tùy chọn (cùng dạng card-atlas:document của note) và "images" (cùng dạng card-atlas:images) là Detail của nhóm; trên Timeline, biểu tượng mũi tên của node nhóm mở Detail đó. Nhóm ngoài cùng (không có parentId) trên board project cũng là một node Timeline; note nằm ngoài nhóm có mũi tên "links" vào nhóm là chip.',
+    'Khung nhóm: chọn từ hai card chưa có nhóm rồi bấm Tạo nhóm. Kéo tên khung để di chuyển; card ghim đứng yên. Sửa nhóm để đổi tên/bỏ thành viên; Rã nhóm giữ card. Ví dụ extension của project: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Nhóm 1","cardIds":["card-1","card-2"]}]}. ID thành viên phải tồn tại; mỗi card tối đa một nhóm (nhóm trong cùng). Nhóm lồng tối đa 3 cấp bằng "parentId" (id nhóm cha); nhóm cha có thể có "cardIds":[] nếu đã có nhóm con. Tùy chọn: "description" (tối đa 500 ký tự) hiện dưới tên khung; "links":[{"id":"group-link-1","source":"card-3"}] vẽ mũi tên từ card-3 vào khung nhóm (kéo nút nối của note thả vào khung để tạo). "document" tùy chọn (cùng dạng card-atlas:document của note) và "images" (cùng dạng card-atlas:images) là Detail của nhóm; trên Timeline, biểu tượng mũi tên của node nhóm mở Detail đó. "status" tùy chọn của nhóm là một trong năm trạng thái (không có = suy ra từ các note) và "style":{"backgroundColor":"#E3EFE8"} chỉ đổi màu node Timeline (không có = màu note đầu tiên). Nhóm ngoài cùng (không có parentId) trên board project cũng là một node Timeline; note nằm ngoài nhóm có mũi tên "links" vào nhóm là chip.',
   routingGuide:
     'Đường nối: mở quan hệ và chọn kiểu. Ví dụ: "card-atlas:edge":{"route":"orthogonal","adjustments":{"card":-200,"mind":100}}. route: curved, straight, orthogonal, zigzag. adjustments tùy chọn theo view, độ lệch world-pixel từ -2000 đến 2000, dùng cho curved/orthogonal. Chọn Chỉnh đường nối trên Canvas, kéo điểm hoặc dùng phím mũi tên (Shift:10px), Đặt lại hoặc Xong. Đặt lại chỉ xóa phần chỉnh của view đang mở. Điểm kéo thuộc chế độ thủ công; chọn Tự động để né card. Quan hệ với card ghim vẫn khóa. Bỏ cấu hình giữ đường cũ.',
   groupCreate: 'Tạo nhóm',
@@ -1191,7 +1191,11 @@ export default {
     'Nhóm “{name}” và Detail của nhóm sẽ bị gỡ khỏi Timeline và Note Board. Các note của nhóm vẫn còn, thành note rời.',
   confirmYes: 'Có',
   confirmNo: 'Không',
-  timelineGroupStatusDerived: 'Trạng thái suy ra từ các note: {status}',
+  statusAutoOption: 'Tự động (theo note): {status}',
+  timelineGroupStatusAutoFor: 'Đổi trạng thái nhóm: {status} (theo các note)',
+  timelineGroupStatusFor: 'Đổi trạng thái nhóm: {status} (đặt tay)',
+  timelineGroupColor: 'Đổi màu nền nhóm {name}',
+  quickColorAuto: 'Theo note đầu tiên',
   timelineGroupDateDerived: 'từ các note',
   timelineGroupDateDerivedHint: 'Ngày được suy ra từ các note trong nhóm này',
   speechListen: 'Nghe phát âm',

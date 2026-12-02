@@ -2,10 +2,14 @@ import { dialogSurface, anchorDialog } from './dialog-surface.js';
 import { t, statusLabel } from '../i18n/index.js';
 import { STATUS_VALUES } from '../graph/card-status.js';
 
+export const STATUS_AUTO = 'auto';
+
 /**
- * One shared status menu for every note chip. `current(id)` returns the status shown for the
- * note (or null when it may not change); `onApply(id, value)` commits and returns whether it did.
- * @param {{ current: (id: string) => string | null, onApply: (id: string, value: string) => boolean, fallback: (id: string) => HTMLElement | null | undefined }} ports
+ * One shared status menu for every note chip. `target` is an opaque value handed back to the
+ * ports. `current(target)` returns `{ value, derived? }` (the status shown, plus the derived status
+ * that an Auto option would give) or null when it may not change; a plain string means `{ value }`.
+ * `onApply(target, value)` commits and returns whether it did.
+ * @param {{ current: (target: unknown) => ({ value: string, derived?: string } | string | null), onApply: (target: unknown, value: string) => boolean, fallback: (target: unknown) => HTMLElement | null | undefined }} ports
  */
 export function createCardStatusPopover({ current, onApply, fallback }) {
   const element = document.createElement('dialog');
@@ -14,7 +18,7 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
   const menu = document.createElement('div');
   menu.setAttribute('role', 'menu');
   menu.className = 'card-status-menu';
-  const options = STATUS_VALUES.map((value) => {
+  const options = [STATUS_AUTO, ...STATUS_VALUES].map((value) => {
     const option = document.createElement('button');
     option.type = 'button';
     option.className = 'card-status-option';
@@ -26,21 +30,29 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
   });
   element.append(menu);
   document.body.append(element);
-  let id = null;
+  // Auto is only in the menu while the note has a derived status to follow.
+  const autoOption = options[0];
+  autoOption.remove();
+  let target = null;
+  let derived;
   const surface = dialogSurface(element, {
     onRequestClose: () => close(),
-    fallback: () => fallback(id),
+    fallback: () => fallback(target),
   });
   function close() {
     surface.close();
-    id = null;
+    target = null;
+  }
+  function visibleOptions() {
+    return options.filter((option) => option.isConnected);
   }
   function focusOption(index) {
-    options[(index + options.length) % options.length].focus({ preventScroll: true });
+    const visible = visibleOptions();
+    visible[(index + visible.length) % visible.length].focus({ preventScroll: true });
   }
   function choose(option) {
     // Apply before closing: the commit re-renders the chip, so focus must return to the new one.
-    if (option.dataset.status !== option.dataset.current) onApply(id, option.dataset.status);
+    if (option.dataset.status !== option.dataset.current) onApply(target, option.dataset.status);
     close();
   }
   menu.addEventListener('click', (e) => {
@@ -48,14 +60,15 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
     if (option) choose(option);
   });
   menu.addEventListener('keydown', (e) => {
-    const index = options.indexOf(document.activeElement);
+    const visible = visibleOptions();
+    const index = visible.indexOf(document.activeElement);
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (step) {
       e.preventDefault();
       focusOption(index + step);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      focusOption(e.key === 'Home' ? 0 : options.length - 1);
+      focusOption(e.key === 'Home' ? 0 : visible.length - 1);
     }
   });
   // The menu is anchored to a card that moves with pan/zoom/resize, so any viewport change closes it.
@@ -64,9 +77,10 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
     element.setAttribute('aria-label', t('statusChange'));
     menu.setAttribute('aria-label', t('statusChange'));
     for (const option of options)
-      option.querySelector('.card-status-option-label').textContent = statusLabel(
-        option.dataset.status,
-      );
+      option.querySelector('.card-status-option-label').textContent =
+        option === autoOption
+          ? t('statusAutoOption', { status: derived ? statusLabel(derived) : '' })
+          : statusLabel(option.dataset.status);
   }
   syncLocale();
   return {
@@ -74,11 +88,16 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
       return element.open;
     },
     syncLocale,
-    show(cardId, anchor) {
+    show(nextTarget, anchor) {
       if (element.open) return;
-      const status = current(cardId);
-      if (!status) return;
-      id = cardId;
+      const state = current(nextTarget);
+      if (!state) return;
+      const { value: status, derived: nextDerived } =
+        typeof state === 'string' ? { value: state, derived: undefined } : state;
+      target = nextTarget;
+      derived = nextDerived;
+      if (derived === undefined) autoOption.remove();
+      else menu.prepend(autoOption);
       syncLocale();
       for (const option of options) {
         const selected = option.dataset.status === status;
@@ -86,7 +105,7 @@ export function createCardStatusPopover({ current, onApply, fallback }) {
         option.setAttribute('aria-checked', String(selected));
         option.tabIndex = selected ? 0 : -1;
       }
-      surface.show(options[STATUS_VALUES.indexOf(status)]);
+      surface.show(options.find((option) => option.dataset.status === status));
       anchorDialog(element, anchor);
     },
   };

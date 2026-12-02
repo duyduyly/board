@@ -624,6 +624,18 @@
   content: '✓';
   font-weight: 700;
 }
+/* Auto = follow the notes: neutral surface and dashed border, no status icon. */
+.card-status-option[data-status='auto'] {
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.card-status-option[data-status='auto']::before {
+  content: none;
+}
+.card-status-option[data-status='auto'][aria-checked='true'] {
+  border-style: solid;
+}
 .card-status-option:hover {
   box-shadow: inset 0 0 0 1px currentColor;
 }

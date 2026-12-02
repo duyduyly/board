@@ -13,7 +13,7 @@ import {
   setEdgeMode,
 } from './graph/edge-routing.js';
 import { enableAutoRoutes } from './graph/auto-routing.js';
-import { timelineGroups } from './graph/timeline-groups.js';
+import { timelineGroups, groupStatus } from './graph/timeline-groups.js';
 import { createGroupEditor } from './ui/group-editor.js';
 import { createGroupDetail } from './detail/group-detail.js';
 import {
@@ -32,6 +32,8 @@ import {
   addCardsToGroup,
   removeCardsFromGroup,
   removeFromGroupIssue,
+  setGroupStatus,
+  setGroupBackground,
 } from './graph/card-groups.js';
 import { copyCards, pasteCards } from './graph/copy-cards.js';
 import { selectionLocked } from './graph/card-lock.js';
@@ -42,10 +44,12 @@ import { createCardDateEditor } from './ui/card-date-editor.js';
 import { createCardComments } from './ui/card-comments.js';
 import { addComment, removeComment } from './graph/card-comments.js';
 import { effectiveStatus, setStatus } from './graph/card-status.js';
-import { createCardStatusPopover } from './ui/card-status-popover.js';
+import { createCardStatusPopover, STATUS_AUTO } from './ui/card-status-popover.js';
 import { createGroupPickerPopover } from './ui/group-picker-popover.js';
 import {
   currentQuickBackground,
+  currentGroupQuickBackground,
+  groupQuickBackgroundValue,
   quickBackgroundValue,
   setQuickBackground,
   DEFAULT_BACKGROUND_ID,
@@ -54,7 +58,7 @@ import {
 import { createCardColorPopover } from './ui/card-color-popover.js';
 import { createCardScheduleEditor } from './ui/card-schedule-editor.js';
 import { createTimelineInfoEditor } from './ui/timeline-info-editor.js';
-import { createTimelineView } from './ui/timeline-view.js';
+import { createTimelineView, timelinePaper } from './ui/timeline-view.js';
 import { createBoardScopeBar } from './ui/board-scope-bar.js';
 import { overviewLayout } from './graph/board-overview.js';
 import {
@@ -736,19 +740,30 @@ const dateEditor = createCardDateEditor({
 });
 // Status changes only through this chip menu: one guarded command, so Undo is one step.
 const statusBlocked = () => detailOpen || draftDirty() || feedback.state || layoutPreview;
+const timelineGroup = (id) => timelineGroups(store.project).groups.find((g) => g.id === id);
 const statusPopover = createCardStatusPopover({
-  current: (id) => {
+  current: ({ kind, id }) => {
+    if (kind === 'group') {
+      const group = timelineGroup(id);
+      if (!group) return null;
+      const index = projectIndex(store.project);
+      const derived = groupStatus(group.memberIds.map((m) => effectiveStatus(index.cards.get(m))));
+      return { value: group.status ?? STATUS_AUTO, derived };
+    }
     const card = projectIndex(store.project).cards.get(id);
-    return card && !isPinned(card) ? effectiveStatus(card) : null;
+    return card && !isPinned(card) ? { value: effectiveStatus(card) } : null;
   },
-  fallback: (id) =>
-    (timelineActive && timeline.element(id, 'status')) ||
-    adapter.cards.get(id)?.querySelector('.card-status-chip'),
-  onApply: (id, value) => {
+  fallback: ({ kind, id }) =>
+    (timelineActive &&
+      (kind === 'group' ? timeline.groupElement(id, 'status') : timeline.element(id, 'status'))) ||
+    (kind === 'card' ? adapter.cards.get(id)?.querySelector('.card-status-chip') : null),
+  onApply: ({ kind, id }, value) => {
     if (statusBlocked()) {
       toast('statusChangeBlocked');
       return false;
     }
+    if (kind === 'group')
+      return change((p) => setGroupStatus(p, id, value === STATUS_AUTO ? null : value));
     const card = projectIndex(store.project).cards.get(id);
     if (!card || isPinned(card)) return false;
     return change((p) =>
@@ -837,7 +852,7 @@ function timelineStatus(id, anchor) {
     timelineInfoEditor.open
   )
     toast('statusChangeBlocked');
-  else statusPopover.show(id, anchor);
+  else statusPopover.show({ kind: 'card', id }, anchor);
 }
 function timelineSchedule(id, anchor) {
   const card = projectIndex(store.project).cards.get(id);
@@ -868,8 +883,31 @@ function timelineColor(id, anchor) {
     timelineInfoEditor.open
   )
     toast('quickColorBlocked');
-  else colorPopover.show(id, anchor);
+  else colorPopover.show({ kind: 'card', id }, anchor);
 }
+// Group chips follow the note guards; pinned members do not block a group's own status or colour.
+function timelineGroupPopover(popover, groupId, anchor, blockedKey) {
+  if (!timelineGroup(groupId) || popover.open) return;
+  if (inspector.hasPending()) {
+    void inspector.close();
+    return;
+  }
+  if (
+    statusBlocked() ||
+    statusPopover.open ||
+    colorPopover.open ||
+    dateEditor.open ||
+    overviewEditor.open ||
+    scheduleEditor.open ||
+    timelineInfoEditor.open
+  )
+    toast(blockedKey);
+  else popover.show({ kind: 'group', id: groupId }, anchor);
+}
+const timelineGroupStatus = (id, anchor) =>
+  timelineGroupPopover(statusPopover, id, anchor, 'statusChangeBlocked');
+const timelineGroupColor = (id, anchor) =>
+  timelineGroupPopover(colorPopover, id, anchor, 'quickColorBlocked');
 async function timelineOpen(id) {
   if (!(await guardDraft()) || !(await select({ kind: 'card', id }, false, true))) return;
   tab = 'overview';
@@ -1026,6 +1064,8 @@ const timeline = createTimelineView({
   onOpenBoard: (id) => enterBoard(id),
   onAddNote: () => timelineAddNote(),
   onAddGroup: () => createPaletteGroup(null),
+  onGroupStatus: timelineGroupStatus,
+  onGroupColor: timelineGroupColor,
   onGroupEdit: (groupId) => timelineGroupEdit(groupId),
   onGroupDetail: (groupId) => timelineGroupDetail(groupId),
   onGroupRemove: (groupId) => timelineGroupRemove(groupId),
@@ -1257,15 +1297,34 @@ async function exitOverview(target) {
 // would not show.
 const colorTargets = (id) =>
   selectedCards.size > 1 && selectedCards.has(id) ? [...selectedCards] : [id];
+const swatchIds = [DEFAULT_BACKGROUND_ID, ...QUICK_BACKGROUNDS.map((c) => c.id)];
+// The Default swatch of a group is the paper it shows without a stored colour.
+const groupPaper = (group) =>
+  timelinePaper(projectIndex(store.project).cards.get(group.memberIds[0])?.style.backgroundColor) ??
+  '#FFFFFF';
+function currentGroupColor(id) {
+  const group = timelineGroup(id);
+  if (!group) return null;
+  const paper = groupPaper(group);
+  return {
+    selected: currentGroupQuickBackground({ style: { backgroundColor: group.background } }),
+    swatches: Object.fromEntries(
+      swatchIds.map((swatch) => [
+        swatch,
+        swatch === DEFAULT_BACKGROUND_ID ? paper : groupQuickBackgroundValue(swatch),
+      ]),
+    ),
+    background: group.background ?? paper,
+    auto: true,
+  };
+}
 const colorPopover = createCardColorPopover({
-  current: (id) => {
+  current: ({ kind, id }) => {
+    if (kind === 'group') return currentGroupColor(id);
     const card = projectIndex(store.project).cards.get(id);
     if (!card || isPinned(card)) return null;
     const swatches = Object.fromEntries(
-      [DEFAULT_BACKGROUND_ID, ...QUICK_BACKGROUNDS.map((c) => c.id)].map((swatch) => [
-        swatch,
-        quickBackgroundValue(swatch, card),
-      ]),
+      swatchIds.map((swatch) => [swatch, quickBackgroundValue(swatch, card)]),
     );
     return {
       selected: currentQuickBackground(card),
@@ -1273,14 +1332,17 @@ const colorPopover = createCardColorPopover({
       background: card.style.backgroundColor,
     };
   },
-  fallback: (id) =>
-    (timelineActive && timeline.element(id, 'color')) ||
-    adapter.cards.get(id)?.querySelector('.card-color-button'),
-  onApply: (id, swatch) => {
+  fallback: ({ kind, id }) =>
+    (timelineActive &&
+      (kind === 'group' ? timeline.groupElement(id, 'color') : timeline.element(id, 'color'))) ||
+    (kind === 'card' ? adapter.cards.get(id)?.querySelector('.card-color-button') : null),
+  onApply: ({ kind, id }, swatch) => {
     if (statusBlocked()) {
       toast('quickColorBlocked');
       return false;
     }
+    if (kind === 'group')
+      return change((p) => setGroupBackground(p, id, groupQuickBackgroundValue(swatch)));
     const ids = new Set(colorTargets(id));
     return change((p) => {
       for (const card of p.cards.filter((c) => ids.has(c.id) && !isPinned(c))) {
@@ -1464,7 +1526,7 @@ export const adapter = new GraphAdapter($('#canvas-region'), $('#cards-layer'), 
       toast('statusChangeBlocked');
     else {
       selectMany([id]);
-      statusPopover.show(id, anchor);
+      statusPopover.show({ kind: 'card', id }, anchor);
     }
   },
   color: (id, anchor) => {
@@ -1478,7 +1540,7 @@ export const adapter = new GraphAdapter($('#canvas-region'), $('#cards-layer'), 
     else if (statusBlocked() || dateEditor.open || overviewEditor.open) toast('quickColorBlocked');
     else {
       if (!selectedCards.has(id)) selectMany([id]);
-      colorPopover.show(id, anchor);
+      colorPopover.show({ kind: 'card', id }, anchor);
     }
   },
   groupButtons: () => !boardOverview && !layoutPreview,

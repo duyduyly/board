@@ -626,6 +626,13 @@
   height: 18px;
   padding: 0;
   border: 0;
+  background: transparent;
+}
+.timeline-open::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: var(--timeline-card-soft);
   mask: url('../images/icons/card-open.svg') center / 14px no-repeat;
   -webkit-mask: url('../images/icons/card-open.svg') center / 14px no-repeat;
@@ -636,6 +643,13 @@
   height: 18px;
   padding: 0;
   border: 0;
+  background: transparent;
+}
+.timeline-color::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: var(--timeline-card-soft);
   mask: url('../images/icons/palette.svg') center / 14px no-repeat;
   -webkit-mask: url('../images/icons/palette.svg') center / 14px no-repeat;
@@ -646,6 +660,13 @@
   height: 18px;
   padding: 0;
   border: 0;
+  background: transparent;
+}
+.timeline-edit::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: var(--timeline-card-soft);
   mask: url('../images/icons/tab-edit.svg') center / 14px no-repeat;
   -webkit-mask: url('../images/icons/tab-edit.svg') center / 14px no-repeat;
@@ -660,14 +681,21 @@
   height: 18px;
   padding: 0;
   border: 0;
+  background: transparent;
+}
+.timeline-remove::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: var(--timeline-card-soft);
   mask: url('../images/icons/group-remove.svg') center / 14px no-repeat;
   -webkit-mask: url('../images/icons/group-remove.svg') center / 14px no-repeat;
 }
-.timeline-open:hover,
-.timeline-remove:hover,
-.timeline-edit:hover,
-.timeline-color:not([aria-disabled='true']):hover {
+.timeline-open:hover::before,
+.timeline-remove:hover::before,
+.timeline-edit:hover::before,
+.timeline-color:not([aria-disabled='true']):hover::before {
   background-color: var(--timeline-card-ink);
 }
 .timeline-summary-edit {
@@ -727,16 +755,15 @@
   font-size: 12px;
   white-space: nowrap;
   flex: none;
+  cursor: pointer;
 }
 .timeline-status-chip:hover {
   background: color-mix(in srgb, var(--timeline-card-ink) 10%, transparent);
 }
 .timeline-status-chip.is-derived {
-  cursor: default;
   outline: 1px dashed var(--timeline-card-soft);
   outline-offset: -1px;
 }
-.timeline-status-chip.is-derived:hover,
 .timeline-status-chip[aria-disabled='true']:hover {
   background: transparent;
 }
@@ -1326,16 +1353,18 @@
   outline-offset: 2px;
 }
 /* Row icons sit outside the card, so they take the page tokens instead of the card ink. */
-.timeline-unscheduled li .timeline-open,
-.timeline-unscheduled li .timeline-remove {
+.timeline-unscheduled li .timeline-open::before,
+.timeline-unscheduled li .timeline-remove::before {
   background-color: var(--muted);
 }
-.timeline-unscheduled li .timeline-open:hover,
-.timeline-unscheduled li .timeline-remove:hover {
+.timeline-unscheduled li .timeline-open:hover::before,
+.timeline-unscheduled li .timeline-remove:hover::before {
   background-color: var(--ink);
 }
 .timeline-open:focus-visible,
-.timeline-remove:focus-visible {
+.timeline-remove:focus-visible,
+.timeline-edit:focus-visible,
+.timeline-color:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

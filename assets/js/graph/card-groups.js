@@ -1,3 +1,5 @@
+import { STATUS_VALUES } from './card-status.js';
+
 export const GROUPS = 'card-atlas:groups';
 export const cardGroups = (project) => project.extensions?.[GROUPS]?.groups || [];
 
@@ -420,4 +422,47 @@ export function removeCardsFromGroup(project, ids) {
   const issue = removeFromGroupIssue(project, ids);
   if (issue) throw Error(issue);
   applyRemoval(project, ids);
+}
+
+/** @param {any} project @param {string} id */
+function findGroup(project, id) {
+  const group = cardGroups(project).find((g) => g.id === id);
+  if (!group) throw new Error('groupLinkMissing');
+  return group;
+}
+
+/** Manually set status of a group, or null when the group follows its notes (Auto). @param {any} group @returns {string | null} */
+export const groupManualStatus = (group) => group.status ?? null;
+
+/**
+ * Sets (or with null clears) the group's manual status inside a store command.
+ * @param {any} project @param {string} id @param {string | null} value @returns {boolean} changed
+ */
+export function setGroupStatus(project, id, value) {
+  if (value !== null && !STATUS_VALUES.includes(/** @type {any} */ (value)))
+    throw new Error('statusInvalid');
+  const group = findGroup(project, id);
+  if ((group.status ?? null) === value) return false;
+  if (value === null) delete group.status;
+  else group.status = value;
+  return true;
+}
+
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+/** Stored Timeline background of a group, or null (first member's colours). @param {any} group @returns {string | null} */
+export const groupBackground = (group) => group.style?.backgroundColor ?? null;
+
+/**
+ * Sets (uppercase #RRGGBB) or with null clears the group's Timeline background inside a store command.
+ * @param {any} project @param {string} id @param {string | null} color @returns {boolean} changed
+ */
+export function setGroupBackground(project, id, color) {
+  if (color !== null && !HEX_COLOR.test(color)) throw new Error('quickColorInvalid');
+  const group = findGroup(project, id);
+  const next = color === null ? null : color.toUpperCase();
+  if ((group.style?.backgroundColor ?? null) === next) return false;
+  if (next === null) delete group.style;
+  else group.style = { backgroundColor: next };
+  return true;
 }

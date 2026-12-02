@@ -280,7 +280,7 @@ export default {
   cornerGuide:
     'Orthogonal: drag squares1/2 in two dimensions to edit bends independently; the circle moves the whole route. card-atlas:edge may include corners:{card:{axis:"horizontal",source:{x:120,y:-180},target:{x:-120,y:-100}}}; mind works similarly. source/target are world-pixel control offsets from endpoint-card centers, not relation endpoint IDs; each coordinate is bounded to ±10000. corners takes precedence over adjustments in the same view. Reset removes both for the active view. Manual control does not automatically avoid obstacles.',
   groupsGuide:
-    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). Optional "document" (same shape as a note’s card-atlas:document) and "images" (same shape as card-atlas:images) hold the group’s Detail; on the Timeline the arrow icon of a group node opens it. An outermost group (no parentId) on the project board is also one Timeline node; a note outside it with a "links" arrow into the group is a chip.',
+    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). Optional "document" (same shape as a note’s card-atlas:document) and "images" (same shape as card-atlas:images) hold the group’s Detail; on the Timeline the arrow icon of a group node opens it. Optional group "status" is one of the five statuses (absent = derived from the notes) and "style":{"backgroundColor":"#E3EFE8"} sets the Timeline node color only (absent = first note’s color). An outermost group (no parentId) on the project board is also one Timeline node; a note outside it with a "links" arrow into the group is a chip.',
   routingGuide:
     'Connectors: open a relation and choose its route. Example: "card-atlas:edge":{"route":"orthogonal","adjustments":{"card":-200,"mind":100}}. Routes: curved, straight, orthogonal, zigzag. Optional per-view adjustments are world-pixel offsets from -2000 to 2000, for curved/orthogonal only. Use Adjust connector on Canvas, drag the handle or use arrow keys (Shift:10px), Reset or Done. Reset removes only the active view adjustment. Manual controls do not auto-route; use Automatic mode for obstacle avoidance. Pinned incident relations stay locked. Omit to retain legacy routing.',
   groupCreate: 'Create group',
@@ -1205,7 +1205,11 @@ export default {
     'Group “{name}” and its Detail are removed from the Timeline and Note Board. Its notes stay as loose notes.',
   confirmYes: 'Yes',
   confirmNo: 'No',
-  timelineGroupStatusDerived: 'Status derived from the notes: {status}',
+  statusAutoOption: 'Auto (from notes): {status}',
+  timelineGroupStatusAutoFor: 'Change group status: {status} (from the notes)',
+  timelineGroupStatusFor: 'Change group status: {status} (set manually)',
+  timelineGroupColor: 'Change background color of group {name}',
+  quickColorAuto: 'From first note',
   timelineGroupDateDerived: 'from notes',
   timelineGroupDateDerivedHint: 'Dates are derived from the notes in this group',
   speechListen: 'Listen',

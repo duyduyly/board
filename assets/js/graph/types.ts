@@ -20,6 +20,10 @@ export interface CardGroup {
   /** Image attachments the document references as attachment:<id>, like card-atlas:images. */
   images?: Record<string, { name: string; mimeType: string; data: string }>;
   links?: GroupLink[];
+  /** Manual Timeline status; absent means derived from the member notes. */
+  status?: 'new' | 'in-progress' | 'done' | 'blocked' | 'cancelled';
+  /** Timeline group node background; absent means the first member's colours. */
+  style?: { backgroundColor: string };
 }
 export interface ProjectGroups {
   groups: CardGroup[];

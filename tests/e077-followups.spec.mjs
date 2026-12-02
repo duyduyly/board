@@ -29,25 +29,29 @@ async function openProject(page, text, name) {
 
 const outlineStyle = (locator) =>
   locator.evaluate((el) => window.getComputedStyle(el).outlineStyle);
-const background = (locator) =>
-  locator.evaluate((el) => window.getComputedStyle(el).backgroundColor);
 
 test.describe('E077 follow-ups', () => {
-  test('F07: the derived status chip has a dashed outline and no hover change; the note chip has neither', async ({
+  test('F07: the Auto group chip has a dashed outline in light and dark; a manual chip has none', async ({
     page,
   }) => {
     await openProject(page, GROUPS, 'timeline-groups.json');
-    const derived = node(page, BEDROOM).locator('.timeline-status-chip.is-derived');
-    await expect(derived).toBeVisible();
+    const chip = node(page, BEDROOM).locator('button.timeline-status-chip');
+    await expect(chip).toHaveClass(/is-derived/);
     for (const mode of ['light', 'dark']) {
       const dark = (await page.locator('html').getAttribute('data-theme')) === 'dark';
       if ((mode === 'dark') !== dark) await theme(page);
-      expect(await outlineStyle(derived), mode).toBe('dashed');
-      const before = await background(derived);
-      await derived.hover();
-      expect(await background(derived), mode).toBe(before);
-      expect(await outlineStyle(derived), mode).toBe('dashed');
-      await page.mouse.move(2, 400);
+      expect(await outlineStyle(chip), mode).toBe('dashed');
+    }
+
+    await chip.click();
+    await page.locator('#card-status-popover [data-status=done]').click();
+    await expect(chip).not.toHaveClass(/is-derived/);
+    await expect(chip).toHaveAttribute('aria-label', /\(đặt tay\)/);
+    await page.mouse.move(2, 400);
+    for (const mode of ['dark', 'light']) {
+      const dark = (await page.locator('html').getAttribute('data-theme')) === 'dark';
+      if ((mode === 'dark') !== dark) await theme(page);
+      expect(await outlineStyle(chip), mode).toBe('none');
     }
   });
 
@@ -58,7 +62,7 @@ test.describe('E077 follow-ups', () => {
     expect(await outlineStyle(chip)).toBe('none');
   });
 
-  test('P1: a group node shows the pencil, not focusable by Tab; a note keeps its colour button', async ({
+  test('P1: a group node shows the pencil, not focusable by Tab, plus a palette button; a note keeps its colour button', async ({
     page,
   }) => {
     await openProject(page, GROUPS, 'timeline-groups.json');
@@ -67,7 +71,9 @@ test.describe('E077 follow-ups', () => {
     await expect(pencil).toBeVisible();
     await expect(pencil).toHaveAttribute('data-timeline-action', 'group-edit');
     await expect(pencil).toHaveAttribute('tabindex', '-1');
-    await expect(group.locator('button.timeline-color')).toHaveCount(0);
+    const palette = group.locator('button.timeline-color');
+    await expect(palette).toHaveCount(1);
+    await expect(palette).toHaveAttribute('data-timeline-action', 'group-color');
 
     await group.locator('button.timeline-group-title').focus();
     for (let i = 0; i < 4; i += 1) {

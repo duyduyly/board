@@ -8,9 +8,10 @@ const colorNameKey = (id) => 'quickColor' + id[0].toUpperCase() + id.slice(1);
 
 /**
  * One shared background-colour menu for every note. `current(id)` returns `{ selected, swatches }`
- * (the marked swatch id or null for a custom colour, the id -> CSS colour map, and the current colour) or null when the note may not
- * change; `onApply(id, swatch)` commits and returns whether it did.
- * @param {{ current: (id: string) => ({ selected: string | null, swatches: Record<string, string>, background: string }) | null, onApply: (id: string, swatch: string) => boolean, fallback: (id: string) => HTMLElement | null | undefined }} ports
+ * (the marked swatch id or null for a custom colour, the id -> CSS colour map, and the current colour; `auto` marks
+ * a colour that follows the derived default) or null when the target may not change. `target` is an opaque value
+ * handed back to the ports; `onApply(target, swatch)` commits and returns whether it did.
+ * @param {{ current: (target: unknown) => ({ selected: string | null, swatches: Record<string, string>, background: string, auto?: boolean }) | null, onApply: (target: unknown, swatch: string) => boolean, fallback: (target: unknown) => HTMLElement | null | undefined }} ports
  */
 export function createCardColorPopover({ current, onApply, fallback }) {
   const element = document.createElement('dialog');
@@ -41,14 +42,15 @@ export function createCardColorPopover({ current, onApply, fallback }) {
   menu.append(custom);
   element.append(menu);
   document.body.append(element);
-  let id = null;
+  let target = null;
+  let auto = false;
   const surface = dialogSurface(element, {
     onRequestClose: () => close(),
-    fallback: () => fallback(id),
+    fallback: () => fallback(target),
   });
   function close() {
     surface.close();
-    id = null;
+    target = null;
   }
   function focusOption(index) {
     options[(index + options.length) % options.length].focus({ preventScroll: true });
@@ -57,12 +59,12 @@ export function createCardColorPopover({ current, onApply, fallback }) {
     const option = e.target.closest('button.card-color-option');
     if (!option) return;
     // Apply before closing: the commit re-renders the card, so focus must return to the new button.
-    onApply(id, option.dataset.swatch);
+    onApply(target, option.dataset.swatch);
     close();
   });
   // Only the final change (picker closed) commits: one colour choice is one Undo step.
   input.addEventListener('change', () => {
-    onApply(id, input.value);
+    onApply(target, input.value);
     close();
   });
   menu.addEventListener('keydown', (e) => {
@@ -82,7 +84,8 @@ export function createCardColorPopover({ current, onApply, fallback }) {
     element.setAttribute('aria-label', t('quickColor'));
     menu.setAttribute('aria-label', t('quickColor'));
     for (const option of [...options.slice(0, -1), custom]) {
-      const name = t(colorNameKey(option.dataset.swatch));
+      const isAuto = auto && option.dataset.swatch === DEFAULT_BACKGROUND_ID;
+      const name = t(isAuto ? 'quickColorAuto' : colorNameKey(option.dataset.swatch));
       option.querySelector('.card-color-label').textContent = name;
       if (option !== custom) option.setAttribute('aria-label', name);
     }
@@ -94,11 +97,12 @@ export function createCardColorPopover({ current, onApply, fallback }) {
       return element.open;
     },
     syncLocale,
-    show(cardId, anchor) {
+    show(nextTarget, anchor) {
       if (element.open) return;
-      const state = current(cardId);
+      const state = current(nextTarget);
       if (!state) return;
-      id = cardId;
+      target = nextTarget;
+      auto = state.auto === true;
       syncLocale();
       const selectedId = state.selected ?? CUSTOM;
       for (const option of options.slice(0, -1)) {

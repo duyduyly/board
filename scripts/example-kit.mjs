@@ -175,15 +175,17 @@ export function relation(source, target, options) {
 }
 
 /**
- * @param {{ id: string, title: string, description?: string, parentId?: string, cardIds?: string[], links?: { id: string, source: string }[] }} spec
+ * @param {{ id: string, title: string, description?: string, parentId?: string, cardIds?: string[], links?: { id: string, source: string }[], status?: string, style?: { backgroundColor: string } }} spec
  */
-export function group({ id, title, description, parentId, cardIds = [], links }) {
+export function group({ id, title, description, parentId, cardIds = [], links, status, style }) {
   /** @type {Record<string, unknown>} */
   const result = { id, title };
   if (description !== undefined) result.description = description;
   if (parentId !== undefined) result.parentId = parentId;
   result.cardIds = cardIds;
   if (links !== undefined) result.links = links;
+  if (status !== undefined) result.status = status;
+  if (style !== undefined) result.style = style;
   return result;
 }
 

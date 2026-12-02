@@ -2209,7 +2209,10 @@
             "pp-kickoff",
             "pp-research",
             "pp-scope"
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#E3EFE8"
+          }
         },
         {
           "id": "pp-g-build",
@@ -2219,7 +2222,10 @@
             "pp-design",
             "pp-build",
             "pp-payment"
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#E8F0FB"
+          }
         },
         {
           "id": "pp-g-launch",
@@ -2235,7 +2241,11 @@
               "id": "pp-g-launch-link",
               "source": "pp-risks"
             }
-          ]
+          ],
+          "status": "new",
+          "style": {
+            "backgroundColor": "#FFF1DF"
+          }
         }
       ]
     }

@@ -89,6 +89,24 @@ function editButton(field, text, className, pinned) {
   return button;
 }
 
+/**
+ * Group variant: Auto (derived from the notes) looks softer; a manual status looks like a note's.
+ * @param {string} status @param {boolean} manual
+ */
+function groupStatusChip(status, manual) {
+  const chip = actionButton('group-status', '', 'timeline-status-chip');
+  const label = statusLabel(status);
+  chip.append(node('span', 'card-status-text', label));
+  chip.classList.toggle('is-derived', !manual);
+  const text = t(manual ? 'timelineGroupStatusFor' : 'timelineGroupStatusAutoFor', {
+    status: label,
+  });
+  chip.title = text;
+  chip.setAttribute('aria-label', text);
+  chip.setAttribute('aria-haspopup', 'menu');
+  return chip;
+}
+
 /** @param {string} status @param {boolean} pinned */
 function statusChipButton(status, pinned) {
   const chip = actionButton('status', '', 'timeline-status-chip');
@@ -109,44 +127,56 @@ function openDetailButton(card) {
 }
 
 /**
+ * The colour a note paper shows on the Timeline: the default yellow reads as a softer cream.
+ * @param {string | undefined} backgroundColor
+ */
+export const timelinePaper = (backgroundColor) =>
+  /^#fff2b0$/i.test(backgroundColor || '') ? TIMELINE_CREAM : backgroundColor;
+
+/** @param {HTMLElement} article @param {string | undefined} backgroundColor */
+function applyPaper(article, backgroundColor) {
+  const paper = timelinePaper(backgroundColor);
+  if (paper) article.style.setProperty('--card-background', paper);
+}
+
+/**
  * Same appearance variables as the canvas card, so the note keeps its own colours. The default
  * yellow note paper reads as a softer cream on the Timeline; other colours stay.
  * @param {HTMLElement} article @param {any} [card]
  */
 function applyCardColors(article, card) {
   const { backgroundColor, textColor, borderColor } = card?.style || {};
-  const paper = /^#fff2b0$/i.test(backgroundColor || '') ? TIMELINE_CREAM : backgroundColor;
-  if (paper) article.style.setProperty('--card-background', paper);
+  applyPaper(article, backgroundColor);
   if (textColor) article.style.setProperty('--card-ink', textColor);
   if (borderColor) article.style.setProperty('--card-border', borderColor);
-}
-
-/** Read-only status chip of a group node: looks like the note's chip but cannot be changed. @param {string} status */
-function derivedStatusChip(status) {
-  const label = statusLabel(status);
-  const chip = node('span', 'timeline-status-chip is-derived');
-  chip.append(node('span', 'card-status-text', label));
-  const text = t('timelineGroupStatusDerived', { status: label });
-  chip.title = text;
-  chip.setAttribute('aria-label', text);
-  return chip;
 }
 
 /**
  * Top-right icons of a group node: the pencil edits title and description (group editor), the arrow
  * opens the group's Detail like a note's, and the minus ungroups it after a confirmation.
- * @param {'color' | 'open' | 'remove'} kind @param {string} name
+ * @param {'paint' | 'color' | 'open' | 'remove'} kind @param {string} name
  */
 function groupIcon(kind, name) {
-  const action = { color: 'group-edit', open: 'group-detail', remove: 'group-remove' }[kind];
+  const action = {
+    paint: 'group-color',
+    color: 'group-edit',
+    open: 'group-detail',
+    remove: 'group-remove',
+  }[kind];
   const key = {
+    paint: 'timelineGroupColor',
     color: 'timelineGroupEdit',
     open: 'timelineGroupDetail',
     remove: 'timelineGroupRemove',
   }[kind];
   // The group editor gets a pencil (the palette means quick colour on notes) and is reached from the keyboard via the title.
-  const button = actionButton(action, '', kind === 'color' ? 'timeline-edit' : `timeline-${kind}`);
+  const button = actionButton(
+    action,
+    '',
+    { paint: 'timeline-color', color: 'timeline-edit' }[kind] || `timeline-${kind}`,
+  );
   if (kind === 'color') button.tabIndex = -1;
+  if (kind === 'paint') button.setAttribute('aria-haspopup', 'menu');
   const text = t(key, { name });
   button.title = text;
   button.setAttribute('aria-label', text);
@@ -179,6 +209,8 @@ function selectedIds(selection) {
  *   onGroupEdit: (groupId: string, anchor: HTMLElement) => void,
  *   onGroupDetail: (groupId: string, anchor: HTMLElement) => void,
  *   onGroupRemove: (groupId: string, anchor: HTMLElement) => void,
+ *   onGroupStatus?: (groupId: string, anchor: HTMLElement) => void,
+ *   onGroupColor?: (groupId: string, anchor: HTMLElement) => void,
  *   onGroupOpen: (groupId: string) => void,
  *   onAddGroup: () => void,
  *   isPinned: (id: string) => boolean,
@@ -199,6 +231,8 @@ export function createTimelineView({
   onGroupEdit,
   onGroupDetail,
   onGroupRemove,
+  onGroupStatus,
+  onGroupColor,
   onGroupOpen,
   onAddGroup,
   isPinned,
@@ -512,12 +546,14 @@ export function createTimelineView({
     const li = node('li', 'timeline-entry timeline-group-node');
     li.dataset.groupId = group.id;
     li.dataset.side = side;
-    // Status and colours are derived from the members (nothing stored): the first note sets the paper.
-    const status = groupStatus(group.memberIds.map((id) => effectiveStatus(cardsById.get(id))));
+    // Auto status and the default paper come from the members; a stored status/colour overrides them.
+    const derived = groupStatus(group.memberIds.map((id) => effectiveStatus(cardsById.get(id))));
+    const status = group.status ?? derived;
     li.dataset.cardStatus = status;
     const heading = node('h3');
     heading.append(
       title,
+      groupIcon('paint', group.title),
       groupIcon('color', group.title),
       groupIcon('open', group.title),
       groupIcon('remove', group.title),
@@ -528,9 +564,10 @@ export function createTimelineView({
     const summary = node('p', 'timeline-summary timeline-group-summary', group.description);
     summary.hidden = !group.description;
     const footer = node('footer', 'timeline-card-footer');
-    footer.append(derivedStatusChip(status), toggle);
+    footer.append(groupStatusChip(status, !!group.status), toggle);
     const article = node('article', 'timeline-card');
-    applyCardColors(article, cardsById.get(group.memberIds[0]));
+    if (group.background) applyPaper(article, group.background);
+    else applyCardColors(article, cardsById.get(group.memberIds[0]));
     article.append(heading, date, summary, footer);
     li.append(node('span', 'timeline-marker'), article);
     return li;
@@ -627,9 +664,12 @@ export function createTimelineView({
     const dated = [];
     const undated = [];
     for (const group of groupData.groups) {
-      const members = group.memberIds
-        .map((id) => cardsById.get(id))
-        .filter((card) => card && (!filter || effectiveStatus(card) === filter));
+      const all = group.memberIds.map((id) => cardsById.get(id)).filter(Boolean);
+      // A manual status matches on itself and then shows every member.
+      const members =
+        filter && group.status === filter
+          ? all
+          : all.filter((card) => !filter || effectiveStatus(card) === filter);
       if (members.length)
         (group.start === null ? undated : dated).push({
           kind: 'group',
@@ -824,7 +864,14 @@ export function createTimelineView({
       else if (kind === 'other') setHighlight({ kind: 'other' });
       else if (chipId) setHighlight({ kind: 'note', id: chipId });
     } else if (
-      ['group-edit', 'group-detail', 'group-remove', 'group-open'].includes(action || '')
+      [
+        'group-edit',
+        'group-detail',
+        'group-remove',
+        'group-open',
+        'group-status',
+        'group-color',
+      ].includes(action || '')
     ) {
       const groupId = /** @type {HTMLElement | null} */ (button.closest(GROUP_SELECTOR))?.dataset
         .groupId;
@@ -832,6 +879,8 @@ export function createTimelineView({
       if (action === 'group-edit') onGroupEdit(groupId, button);
       else if (action === 'group-detail') onGroupDetail(groupId, button);
       else if (action === 'group-remove') onGroupRemove(groupId, button);
+      else if (action === 'group-status') onGroupStatus?.(groupId, button);
+      else if (action === 'group-color') onGroupColor?.(groupId, button);
       else onGroupOpen(groupId);
     } else if (action === 'clear-filter') setFilter('');
     else if (id && action === 'open') onOpen(id);
@@ -940,7 +989,7 @@ export function createTimelineView({
 
   /**
    * A button of a group node or row, to return focus after its Detail closes.
-   * @param {string} groupId @param {'edit' | 'detail' | 'remove'} part
+   * @param {string} groupId @param {'edit' | 'detail' | 'remove' | 'status' | 'color'} part
    */
   function groupElement(groupId, part) {
     const owner = [...host.querySelectorAll(GROUP_SELECTOR)].find(

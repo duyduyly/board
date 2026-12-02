@@ -86,3 +86,5 @@ erDiagram
 | Relation | `id`, `source`, `target` | `label`, `description`, `type`, `style` | `edge` (route, corners, auto mode), `mind-map` (branch / reference, colour) | EV-007 |
 
 Limits: file ≤ 10 MiB, ≤ 500 cards, ≤ 2,000 relations, ≤ 100,000 content characters per card; documents ≤ 3,000 nodes and depth 32 (EV-006, EV-012). Personal data: the app collects none itself; any personal data is whatever the user writes into notes.
+
+**E081 group fields (append-only):** a group object may also carry `status` (a card status value; absent means Auto, derived from member notes) and `style` (`{ backgroundColor }` as `#RRGGBB`; absent means first member note colours). Both are optional, stored inside `card-atlas:groups`, and only the Timeline view uses them; Note Board and Mind Map frames ignore `style`.

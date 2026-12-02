@@ -257,6 +257,10 @@ schema.properties.extensions = extensions({
             },
             description: { type: 'string', maxLength: 500 },
             parentId: { $ref: '#/$defs/id' },
+            // Absent status means derived from the member notes (Auto); background colour is used
+            // by the Timeline group node only.
+            status: { enum: [...STATUS_VALUES] },
+            style: object({ backgroundColor: { $ref: '#/$defs/color' } }, ['backgroundColor']),
             // Same shape as a note's card-atlas:document and card-atlas:images; the content is
             // checked by documentIssues and imageAttachmentIssues (validator.js).
             document: { type: 'object' },
