@@ -435,6 +435,9 @@ for (const entry of catalog) {
   const result = stage(JSON.stringify(project));
   if (result.errors.length)
     throw new Error(entry.path + ': ' + JSON.stringify(result.errors?.slice(0, 3)));
-  await fs.writeFile(entry.path, JSON.stringify(project, null, 2) + '\n');
+  // Keep the file's checked-out line endings (CRLF under core.autocrlf) so a refresh
+  // only shows real content changes.
+  const eol = (await fs.readFile(entry.path, 'utf8')).includes('\r\n') ? '\r\n' : '\n';
+  await fs.writeFile(entry.path, (JSON.stringify(project, null, 2) + '\n').replace(/\n/g, eol));
   console.log(entry.id, language, guideCard ? 'guide updated' : 'no guide', '+', id);
 }
