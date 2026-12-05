@@ -7,13 +7,15 @@ import {
 } from './card-typography.js';
 import { isPinned } from './card-metadata.js';
 import { setGeometry } from './mind-map.js';
+import { titleIcon, setTitleIcon, validIconDataUrl } from './title-icon.js';
 import { APPEARANCE, appearance } from '../detail/appearance.js';
 
 /** @typedef {'title'|'summary'|'type'} TextField */
 /**
  * @typedef {{
  *   backgroundColor?: string, borderColor?: string, borderWidth?: number, textColor?: string,
- *   fontFamily?: 'system'|'serif'|'mono', fontSize?: Partial<Record<TextField, number>>
+ *   fontFamily?: 'system'|'serif'|'mono', fontSize?: Partial<Record<TextField, number>>,
+ *   titleIcon?: string|null
  * }} BulkFormatPatch
  */
 /**
@@ -23,6 +25,7 @@ import { APPEARANCE, appearance } from '../detail/appearance.js';
  * @typedef {{
  *   backgroundColor: string|null, borderColor: string|null, borderWidth: number|null,
  *   textColor: string|null, fontFamily: string|null, fontSize: Record<TextField, number|null>,
+ *   titleIcon: string|null,
  *   first: { backgroundColor?: string, borderColor?: string, textColor?: string }
  * }} BulkFormatValues
  */
@@ -72,6 +75,7 @@ export function bulkFormatValues(cards) {
     fontSize: Object.fromEntries(
       textFields.map((f) => [f, orNull(common(notes, (c) => fontSizeOf(c, f)))]),
     ),
+    titleIcon: colorOrNull(common(notes, (c) => titleIcon(c) ?? '')),
     first: {
       backgroundColor: upper(lead?.style.backgroundColor),
       borderColor: upper(lead?.style.borderColor),
@@ -94,6 +98,8 @@ export function bulkPatchIssues(patch) {
       if (!textFields.includes(field) || !isRange(size, BULK_LIMITS.fontSize))
         issues.push(`fontSize.${field}`);
   }
+  if ('titleIcon' in patch && patch.titleIcon !== null && !validIconDataUrl(patch.titleIcon))
+    issues.push('titleIcon');
   return issues;
 }
 
@@ -166,6 +172,7 @@ function writeFormat(card, patch) {
       changed = refit = true;
     }
   }
+  if ('titleIcon' in patch && setTitleIcon(card, patch.titleIcon)) changed = refit = true;
   return { changed, refit };
 }
 

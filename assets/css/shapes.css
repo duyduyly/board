@@ -396,39 +396,112 @@
 .card-status-strip > .card-status-chip:not([hidden]):has(+ .card-comment-count:not([hidden])) {
   margin-right: 0;
 }
+/* Colour rules key on data-status-color. The :not([data-status-color]) selectors keep the five
+   built-in ids coloured for elements that only carry the id; drop them once every renderer sets the key. */
+.graph-card[data-status-color='blue'],
+.graph-card[data-card-status='new']:not([data-status-color]),
+.card-status-option[data-status-color='blue'],
+.card-status-option[data-status='new']:not([data-status-color]),
+.timeline-entry[data-status-color='blue'],
+.timeline-entry[data-card-status='new']:not([data-status-color]) {
+  --status-chip-bg: var(--status-blue-bg);
+  --status-chip-ink: var(--status-blue-ink);
+}
+.graph-card[data-status-color='amber'],
+.graph-card[data-card-status='in-progress']:not([data-status-color]),
+.card-status-option[data-status-color='amber'],
+.card-status-option[data-status='in-progress']:not([data-status-color]),
+.timeline-entry[data-status-color='amber'],
+.timeline-entry[data-card-status='in-progress']:not([data-status-color]) {
+  --status-chip-bg: var(--status-amber-bg);
+  --status-chip-ink: var(--status-amber-ink);
+}
+.graph-card[data-status-color='green'],
+.graph-card[data-card-status='done']:not([data-status-color]),
+.card-status-option[data-status-color='green'],
+.card-status-option[data-status='done']:not([data-status-color]),
+.timeline-entry[data-status-color='green'],
+.timeline-entry[data-card-status='done']:not([data-status-color]) {
+  --status-chip-bg: var(--status-green-bg);
+  --status-chip-ink: var(--status-green-ink);
+}
+.graph-card[data-status-color='red'],
+.graph-card[data-card-status='blocked']:not([data-status-color]),
+.card-status-option[data-status-color='red'],
+.card-status-option[data-status='blocked']:not([data-status-color]),
+.timeline-entry[data-status-color='red'],
+.timeline-entry[data-card-status='blocked']:not([data-status-color]) {
+  --status-chip-bg: var(--status-red-bg);
+  --status-chip-ink: var(--status-red-ink);
+}
+.graph-card[data-status-color='slate'],
+.graph-card[data-card-status='cancelled']:not([data-status-color]),
+.card-status-option[data-status-color='slate'],
+.card-status-option[data-status='cancelled']:not([data-status-color]),
+.timeline-entry[data-status-color='slate'],
+.timeline-entry[data-card-status='cancelled']:not([data-status-color]) {
+  --status-chip-bg: var(--status-slate-bg);
+  --status-chip-ink: var(--status-slate-ink);
+}
+.graph-card[data-status-color='violet'],
+.card-status-option[data-status-color='violet'],
+.timeline-entry[data-status-color='violet'] {
+  --status-chip-bg: var(--status-violet-bg);
+  --status-chip-ink: var(--status-violet-ink);
+}
+.graph-card[data-status-color='teal'],
+.card-status-option[data-status-color='teal'],
+.timeline-entry[data-status-color='teal'] {
+  --status-chip-bg: var(--status-teal-bg);
+  --status-chip-ink: var(--status-teal-ink);
+}
+.graph-card[data-status-color='pink'],
+.card-status-option[data-status-color='pink'],
+.timeline-entry[data-status-color='pink'] {
+  --status-chip-bg: var(--status-pink-bg);
+  --status-chip-ink: var(--status-pink-ink);
+}
+.graph-card[data-status-color='brown'],
+.card-status-option[data-status-color='brown'],
+.timeline-entry[data-status-color='brown'] {
+  --status-chip-bg: var(--status-brown-bg);
+  --status-chip-ink: var(--status-brown-ink);
+}
+.graph-card[data-status-color='indigo'],
+.card-status-option[data-status-color='indigo'],
+.timeline-entry[data-status-color='indigo'] {
+  --status-chip-bg: var(--status-indigo-bg);
+  --status-chip-ink: var(--status-indigo-ink);
+}
+/* Custom statuses share one neutral icon; the built-in ids below override only the icon. */
+.graph-card[data-status-color],
+.card-status-option[data-status-color],
+.timeline-entry[data-status-color] {
+  --status-chip-icon: url('../images/icons/status-custom.svg');
+}
 .graph-card[data-card-status='new'],
 .card-status-option[data-status='new'],
 .timeline-entry[data-card-status='new'] {
-  --status-chip-bg: var(--status-new-bg);
-  --status-chip-ink: var(--status-new-ink);
   --status-chip-icon: url('../images/icons/status-new.svg');
 }
 .graph-card[data-card-status='in-progress'],
 .card-status-option[data-status='in-progress'],
 .timeline-entry[data-card-status='in-progress'] {
-  --status-chip-bg: var(--status-in-progress-bg);
-  --status-chip-ink: var(--status-in-progress-ink);
   --status-chip-icon: url('../images/icons/status-in-progress.svg');
 }
 .graph-card[data-card-status='done'],
 .card-status-option[data-status='done'],
 .timeline-entry[data-card-status='done'] {
-  --status-chip-bg: var(--status-done-bg);
-  --status-chip-ink: var(--status-done-ink);
   --status-chip-icon: url('../images/icons/status-done.svg');
 }
 .graph-card[data-card-status='blocked'],
 .card-status-option[data-status='blocked'],
 .timeline-entry[data-card-status='blocked'] {
-  --status-chip-bg: var(--status-blocked-bg);
-  --status-chip-ink: var(--status-blocked-ink);
   --status-chip-icon: url('../images/icons/status-blocked.svg');
 }
 .graph-card[data-card-status='cancelled'],
 .card-status-option[data-status='cancelled'],
 .timeline-entry[data-card-status='cancelled'] {
-  --status-chip-bg: var(--status-cancelled-bg);
-  --status-chip-ink: var(--status-cancelled-ink);
   --status-chip-icon: url('../images/icons/status-cancelled.svg');
 }
 /* Narrow strips keep only the icon so the chip never crowds the date or pin. */
@@ -636,8 +709,40 @@
 .card-status-option[data-status='auto'][aria-checked='true'] {
   border-style: solid;
 }
+.card-status-separator {
+  height: 1px;
+  margin: 2px 4px;
+  background: var(--border);
+}
+.card-status-edit {
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.card-status-edit:hover {
+  background: var(--hover);
+}
+.card-status-edit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .card-status-option:hover {
+  border-color: transparent;
+  background: var(--status-chip-bg);
   box-shadow: inset 0 0 0 1px currentColor;
+}
+.card-status-option[aria-checked='true']:hover {
+  border-color: currentColor;
+}
+.card-status-option[data-status='auto']:hover {
+  border-color: var(--border);
+  background: var(--surface);
 }
 .card-status-option:focus-visible {
   outline: 2px solid var(--accent);

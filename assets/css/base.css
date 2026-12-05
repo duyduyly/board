@@ -13,16 +13,26 @@
   --accent: #28594b;
   --border: #e1e7e3;
   --panel-width: 360px;
-  --status-new-bg: #1f5fae;
-  --status-new-ink: #ffffff;
-  --status-in-progress-bg: #a8590a;
-  --status-in-progress-ink: #ffffff;
-  --status-done-bg: #2e7d32;
-  --status-done-ink: #ffffff;
-  --status-blocked-bg: #c0392b;
-  --status-blocked-ink: #ffffff;
-  --status-cancelled-bg: #5f6b66;
-  --status-cancelled-ink: #ffffff;
+  --status-blue-bg: #1f5fae;
+  --status-blue-ink: #ffffff;
+  --status-amber-bg: #a8590a;
+  --status-amber-ink: #ffffff;
+  --status-green-bg: #2e7d32;
+  --status-green-ink: #ffffff;
+  --status-red-bg: #c0392b;
+  --status-red-ink: #ffffff;
+  --status-slate-bg: #5f6b66;
+  --status-slate-ink: #ffffff;
+  --status-violet-bg: #6a3fb5;
+  --status-violet-ink: #ffffff;
+  --status-teal-bg: #00796b;
+  --status-teal-ink: #ffffff;
+  --status-pink-bg: #ad1457;
+  --status-pink-ink: #ffffff;
+  --status-brown-bg: #795548;
+  --status-brown-ink: #ffffff;
+  --status-indigo-bg: #3949ab;
+  --status-indigo-ink: #ffffff;
   font:
     14px/1.5 'Segoe UI',
     system-ui,
@@ -291,6 +301,16 @@ select:focus-visible,
   overflow: hidden;
   text-overflow: ellipsis;
   letter-spacing: -0.3px;
+}
+/* Em-sized box so Fit measurement includes the icon without waiting for the image. */
+.graph-card h3[data-title-icon]::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+  background: var(--title-icon) center / contain no-repeat;
 }
 .graph-card .card-summary {
   margin: 0;

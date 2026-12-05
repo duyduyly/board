@@ -21,7 +21,7 @@ export interface CardGroup {
   images?: Record<string, { name: string; mimeType: string; data: string }>;
   links?: GroupLink[];
   /** Manual Timeline status; absent means derived from the member notes. */
-  status?: 'new' | 'in-progress' | 'done' | 'blocked' | 'cancelled';
+  status?: string;
   /** Timeline group node background; absent means the first member's colours. */
   style?: { backgroundColor: string };
 }
@@ -128,6 +128,19 @@ export type CardStatusValue = 'new' | 'in-progress' | 'done' | 'blocked' | 'canc
 
 export interface CardStatus {
   value: CardStatusValue;
+}
+
+/** Item of extensions["card-atlas:statuses"].items. */
+export interface StatusItem {
+  id: string;
+  label?: string;
+  color:
+    'blue' | 'amber' | 'green' | 'red' | 'slate' | 'violet' | 'teal' | 'pink' | 'brown' | 'indigo';
+}
+
+/** extensions["card-atlas:title-icon"]: a base64 PNG/WebP/JPEG/SVG data URL shown beside the title. */
+export interface CardTitleIcon {
+  src: string;
 }
 
 export interface CardSpeech {

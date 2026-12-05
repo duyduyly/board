@@ -240,6 +240,13 @@
   border-radius: var(--radius-md);
 }
 .card-overview-editor .overview-editor-section > h3 { display: none; }
+/* The icon row has no other visible name in the popup, so its heading stays. */
+.card-overview-editor .overview-editor-section > h3[data-overview-section='inspectorTitleIconSection'] {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
 #format-inspector .overview-editor-section {
   margin: 0 0 14px;
   padding: 12px;
@@ -257,6 +264,53 @@
   margin: 0 0 10px;
   border: 0;
   background: transparent;
+}
+/* Title icon: swatch + choose/remove row; also reused by the bulk Format row. */
+.title-icon-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.title-icon-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--surface) center / contain no-repeat;
+  color: var(--muted);
+}
+.title-icon-swatch[hidden],
+.title-icon-none[hidden] { display: none; }
+.title-icon-none {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.title-icon-choose,
+.title-icon-remove { white-space: nowrap; }
+.title-icon-swatch[data-title-icon] { background-image: var(--title-icon); }
+.title-icon-choose,
+.title-icon-remove {
+  min-height: 32px;
+  padding: 5px 10px;
+}
+.title-icon-error { margin: 0 0 8px; }
+.title-icon-error:empty { display: none; }
+.overview-preview[data-title-icon]::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+  background: var(--title-icon) center / contain no-repeat;
 }
 /* Compact editing controls in the dock; keep the standalone Detail form intact. */
 #format-inspector .format-section,
@@ -403,6 +457,8 @@
   padding: 0 6px;
   line-height: 1;
 }
+#inspector-bulk .bulk-format-row-icon > label { flex-basis: 100%; }
+#inspector-bulk .bulk-format-row-icon .bulk-format-reset { margin-inline-start: auto; }
 #inspector-bulk .bulk-format-hint { margin: 0; color: var(--muted); font-size: 12px; }
 #inspector-bulk .bulk-format-sizes {
   display: grid;
@@ -415,7 +471,7 @@
 #inspector-bulk .bulk-format-error {
   margin: 0 0 10px;
   padding: 8px 10px;
-  border: 1px solid var(--status-blocked-bg);
+  border: 1px solid var(--status-red-bg);
   border-inline-start-width: 4px;
   border-radius: var(--radius-md);
   color: var(--ink);

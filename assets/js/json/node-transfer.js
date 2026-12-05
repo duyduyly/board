@@ -1,4 +1,5 @@
 import { TYPOGRAPHY } from '../graph/card-typography.js';
+import { TITLE_ICON } from '../graph/title-icon.js';
 import { DOCUMENT, documentText } from '../graph/html-document.js';
 import { CARD_META } from '../graph/card-metadata.js';
 import { clone } from '../common/data.js';
@@ -8,8 +9,17 @@ import { APPEARANCE } from '../detail/appearance.js';
 import { IMAGE_NAMESPACE } from '../detail/attachments.js';
 import { TIMELINE } from '../graph/timeline.js';
 import { ownerOf, setOwner } from '../graph/card-scope.js';
+import { STATUSES, resetUnknownStatuses, unknownStatusCount } from '../graph/card-status.js';
 
-const known = new Set([CARD_META, TYPOGRAPHY, NODE, APPEARANCE, IMAGE_NAMESPACE, DOCUMENT]);
+const known = new Set([
+  CARD_META,
+  TYPOGRAPHY,
+  NODE,
+  APPEARANCE,
+  IMAGE_NAMESPACE,
+  DOCUMENT,
+  TITLE_ICON,
+]);
 export function transferError(code, issues = []) {
   const error = new Error(code);
   error.issues = issues;
@@ -50,7 +60,7 @@ export function assertReferences(card) {
 }
 export function excludedProjectNamespaces(project) {
   return Object.keys(project.extensions || {}).filter(
-    (key) => ![MIND, VIEWS, TIMELINE].includes(key),
+    (key) => ![MIND, VIEWS, TIMELINE, STATUSES].includes(key),
   );
 }
 export function nodeFile(project, card, { includeUnused = true, excludeUnknown = false } = {}) {
@@ -73,6 +83,8 @@ export function nodeFile(project, card, { includeUnused = true, excludeUnknown =
   const extensions = {};
   if (project.extensions?.[MIND]?.rootId === selected.id)
     extensions[MIND] = { rootId: selected.id };
+  // Carried so the file validates alone; a target project without the id resets it on merge.
+  if (project.extensions?.[STATUSES]) extensions[STATUSES] = clone(project.extensions[STATUSES]);
   const sourceView = project.extensions?.[VIEWS]?.mindMap;
   if (sourceView) {
     const view = {};
@@ -149,7 +161,7 @@ export function mergeNode(current, incoming, { takeFormat = false, takeUnknown =
       card.extensions[key] = clone(value);
   if (takeFormat) {
     card.style = clone(incoming.style);
-    for (const key of [NODE, APPEARANCE, TYPOGRAPHY]) {
+    for (const key of [NODE, APPEARANCE, TYPOGRAPHY, TITLE_ICON]) {
       if (incoming.extensions?.[key]) card.extensions[key] = clone(incoming.extensions[key]);
       else delete card.extensions[key];
     }
@@ -165,6 +177,7 @@ export function updateNodeProject(project, id, merged, source, view, takeFormat)
   const index = next.cards.findIndex((card) => card.id === id);
   if (index < 0) throw transferError('transferInvalid');
   next.cards[index] = clone(merged);
+  resetUnknownStatuses(next, [id]);
   if (takeFormat) setGeometry(next, id, view, 'size', geometry(source, source.cards[0], view).size);
   return assertProject(next);
 }
@@ -177,9 +190,12 @@ export function addNodeProject(project, source, id, view, position) {
   setOwner(card, null);
   assertReferences(card);
   next.cards.push(card);
+  resetUnknownStatuses(next, [id]);
   if (view === 'mind') {
     setGeometry(next, id, view, 'position', position);
     setGeometry(next, id, view, 'size', geometry(source, source.cards[0], view).size);
   }
   return assertProject(next);
 }
+// How many incoming statuses the target project does not define (toast count before add/update).
+export const nodeStatusResetCount = (project, source) => unknownStatusCount(project, source.cards);

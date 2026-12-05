@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Title icon views",
+    "description": "Fixture for title icon views."
+  },
+  "canvas": {
+    "zoom": 1,
+    "position": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "ti-a",
+      "title": "Alpha icon",
+      "summary": "Alpha icon summary",
+      "type": "task",
+      "tags": [],
+      "content": "Alpha icon",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 200
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-03-02",
+          "end": "2026-03-08"
+        },
+        "card-atlas:title-icon": {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABq0lEQVR4nO3asQ2AMBAEQVdCTBGUSIn0gouwkIV2go/Hlja88ZzXu3LHvXb8vf7Y/QC+APgC4AuALwC+APgC4AuALwC+APgC4AuALwC+APgC4H8SwN8/wF87AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9AcR9g5C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4L4C4bxAS9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9wUQ9w1C4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r4A4r5BSNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNwXQNw3CIn7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7Aoj7BiFxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxXwBxfwLpGYe9hu4fPwAAAABJRU5ErkJggg=="
+        }
+      }
+    },
+    {
+      "id": "ti-b",
+      "title": "Beta icon",
+      "summary": "Beta icon summary",
+      "type": "task",
+      "tags": [],
+      "content": "Beta icon",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "size": {
+        "width": 260,
+        "height": 200
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-03-09",
+          "end": "2026-03-15"
+        },
+        "card-atlas:title-icon": {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        }
+      }
+    },
+    {
+      "id": "ti-c",
+      "title": "Gamma plain",
+      "summary": "Gamma plain summary",
+      "type": "task",
+      "tags": [],
+      "content": "Gamma plain",
+      "position": {
+        "x": 0,
+        "y": 440
+      },
+      "size": {
+        "width": 260,
+        "height": 200
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-03-16",
+          "end": "2026-03-22"
+        }
+      }
+    },
+    {
+      "id": "ti-d",
+      "title": "Delta plain",
+      "summary": "Delta plain summary",
+      "type": "task",
+      "tags": [],
+      "content": "Delta plain",
+      "position": {
+        "x": 320,
+        "y": 440
+      },
+      "size": {
+        "width": 260,
+        "height": 200
+      },
+      "extensions": {
+        "card-atlas:schedule": {
+          "start": "2026-03-23",
+          "end": "2026-03-29"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "ti-ab",
+      "source": "ti-a",
+      "target": "ti-b"
+    }
+  ]
+}

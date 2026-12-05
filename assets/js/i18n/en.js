@@ -280,7 +280,7 @@ export default {
   cornerGuide:
     'Orthogonal: drag squares1/2 in two dimensions to edit bends independently; the circle moves the whole route. card-atlas:edge may include corners:{card:{axis:"horizontal",source:{x:120,y:-180},target:{x:-120,y:-100}}}; mind works similarly. source/target are world-pixel control offsets from endpoint-card centers, not relation endpoint IDs; each coordinate is bounded to ±10000. corners takes precedence over adjustments in the same view. Reset removes both for the active view. Manual control does not automatically avoid obstacles.',
   groupsGuide:
-    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). Optional "document" (same shape as a note’s card-atlas:document) and "images" (same shape as card-atlas:images) hold the group’s Detail; on the Timeline the arrow icon of a group node opens it. Optional group "status" is one of the five statuses (absent = derived from the notes) and "style":{"backgroundColor":"#E3EFE8"} sets the Timeline node color only (absent = first note’s color). An outermost group (no parentId) on the project board is also one Timeline node; a note outside it with a "links" arrow into the group is a chip.',
+    'Group frames: select two or more ungrouped cards, then Create group. Drag the frame title to move; pins stay fixed. Edit to rename/remove members; Ungroup keeps the cards. Example project extension: "card-atlas:groups":{"groups":[{"id":"group-1","title":"Group 1","cardIds":["card-1","card-2"]}]}. Member IDs must exist; at most one group per card (the innermost). Groups nest up to 3 levels through "parentId" (the parent group id); a parent may have "cardIds":[] when it has subgroups. Optional: "description" (up to 500 characters) shows under the frame title; "links":[{"id":"group-link-1","source":"card-3"}] draws an arrow from card-3 to the frame (drag the connector of a note onto the frame to create one). Optional "document" (same shape as a note’s card-atlas:document) and "images" (same shape as card-atlas:images) hold the group’s Detail; on the Timeline the arrow icon of a group node opens it. Optional group "status" is an id from the project status list, including custom ids (absent = derived from the notes) and "style":{"backgroundColor":"#E3EFE8"} sets the Timeline node color only (absent = first note’s color). An outermost group (no parentId) on the project board is also one Timeline node; a note outside it with a "links" arrow into the group is a chip.',
   routingGuide:
     'Connectors: open a relation and choose its route. Example: "card-atlas:edge":{"route":"orthogonal","adjustments":{"card":-200,"mind":100}}. Routes: curved, straight, orthogonal, zigzag. Optional per-view adjustments are world-pixel offsets from -2000 to 2000, for curved/orthogonal only. Use Adjust connector on Canvas, drag the handle or use arrow keys (Shift:10px), Reset or Done. Reset removes only the active view adjustment. Manual controls do not auto-route; use Automatic mode for obstacle avoidance. Pinned incident relations stay locked. Omit to retain legacy routing.',
   groupCreate: 'Create group',
@@ -1071,7 +1071,7 @@ export default {
   quickColorCustom: 'Choose another color',
   quickColorCurrent: 'In use',
   statusGuide:
-    'Note status lives in extensions["card-atlas:status"] shaped as {"value": "new" | "in-progress" | "done" | "blocked" | "cancelled"}. No key means the note has the default status "new". Status is assigned only by the user; the app never sets or changes it when you edit, move or format a note.',
+    'Note status lives in extensions["card-atlas:status"] shaped as {"value": id}, where id is a status of the project (default: "new", "in-progress", "done", "blocked", "cancelled"; see the custom list below). No key means the note has the default status "new". Status is assigned only by the user; the app never sets or changes it when you edit, move or format a note.',
   timelineView: 'Timeline',
   timelineAddNote: 'Add note',
   timelineCreated: 'Timeline created from your notes.',
@@ -1232,4 +1232,72 @@ export default {
   speechFailed: 'Could not read this text aloud.',
   speechGuide:
     'Optional speech object on a card: {"text": string up to 1000 characters, "lang": "en-US" or "en-GB", "rate": number from 0.5 to 2}. Default lang and rate are omitted from the JSON. Voices are never stored (no voiceURI). Empty text means no speech key and no speaker button.',
+  statusEditList: 'Edit status list…',
+  statusEditorTitle: 'Status list',
+  statusEditorHint:
+    'Rename, recolor, reorder or add statuses for this project. Click the colour chip to change its colour; the name on the right is the displayed name. Changes apply only when you press Save.',
+  statusEditorNameFor: 'Status {position} name',
+  statusEditorColorFor: 'Color of status {status}',
+  statusEditorPreview: 'Preview: {status}',
+  statusEditorUsage: '{count} notes use it',
+  statusEditorUsageOne: '1 note uses it',
+  statusEditorUsageGroups: '{count} groups use it',
+  statusEditorUsageGroupsOne: '1 group uses it',
+  statusEditorMoveUp: 'Move up: {status}',
+  statusEditorMoveDown: 'Move down: {status}',
+  statusEditorDelete: 'Delete status {status}',
+  statusEditorDefaultLocked: 'Default status, cannot be deleted.',
+  statusEditorAdd: 'Add status',
+  statusEditorNewName: 'New status',
+  statusEditorNewNameN: 'Status {position}',
+  statusEditorDefaultTag: 'Default · cannot be deleted',
+  statusEditorLimit: 'At most {max} statuses.',
+  statusEditorNameRequired: 'Enter a name for status {position}.',
+  statusEditorNameDuplicate: 'The name "{name}" is already used by another status.',
+  statusEditorSave: 'Save',
+  statusDeleteTitle: 'Delete status {status}?',
+  statusDeleteBody:
+    '{count} notes use this status. They will move to the status you choose below. Applied when you press Save.',
+  statusDeleteBodyOne:
+    '1 note uses this status. It will move to the status you choose below. Applied when you press Save.',
+  statusDeleteGroups: '{count} groups also set this status and will move with them.',
+  statusDeleteGroupsOne: '1 group also sets this status and will move with them.',
+  statusDeleteReplacement: 'Move to',
+  statusDeleteConfirm: 'Delete and move',
+  statusListSaved: 'Status list saved.',
+  statusListSavedMoved: 'Status list saved; {count} items moved to another status.',
+  statusListSavedMovedOne: 'Status list saved; 1 item moved to another status.',
+  statusUnknownReset:
+    '{count} notes had a status that is not in this project and were reset to "New".',
+  statusUnknownResetOne: '1 note had a status that is not in this project and was reset to "New".',
+  statusColorBlue: 'Blue',
+  statusColorAmber: 'Amber',
+  statusColorGreen: 'Green',
+  statusColorRed: 'Red',
+  statusColorSlate: 'Slate',
+  statusColorViolet: 'Violet',
+  statusColorTeal: 'Teal',
+  statusColorPink: 'Pink',
+  statusColorBrown: 'Brown',
+  statusColorIndigo: 'Indigo',
+  errorStatusUnknown: 'The status is not in the project status list.',
+  errorStatusDefaultMissing: 'The status list must include the default status "new".',
+  errorStatusLabelMissing: 'A custom status must have a "label" (display name).',
+  statusesGuide:
+    'The project status list lives in extensions["card-atlas:statuses"] shaped as {"items":[{"id":"review","label":"Review","color":"violet"}]}. It holds 1–12 items in display order. "id" is lowercase letters/digits joined by hyphens (up to 64 characters, unique); "label" is up to 40 characters and may be omitted only for the five built-in statuses (the translated name is used); "color" is one of blue, amber, green, red, slate, violet, teal, pink, brown, indigo; No key means the five built-in statuses (new, in-progress, done, blocked, cancelled). The "new" item is required (the default status, not deletable). A note "value" and a group "status" must be an id from the list. Only the built-in in-progress and done drive a group’s Auto mode on the Timeline; a custom status counts as neither.',
+  inspectorTitleIconSection: 'Title icon',
+  titleIconChoose: 'Choose image…',
+  titleIconChooseHint:
+    'Choose an icon shown before the note title from an image file on your computer',
+  titleIconRemove: 'Remove icon',
+  titleIconNone: 'No icon',
+  titleIconHint:
+    'Shown before the title. PNG, WebP, JPEG or SVG; pictures are scaled down to 64×64, SVG is sanitized.',
+  titleIconTooLarge:
+    'The image file is too large (up to 10 MB; SVG up to 64 KB). Choose a smaller file.',
+  titleIconInvalid: 'This image could not be read. Choose a PNG, WebP, JPEG or SVG file.',
+  errorTitleIconInvalid:
+    'A title icon must be a valid base64 PNG, WebP, JPEG or SVG data URL (up to 64 KB).',
+  titleIconGuide:
+    'Title icon: a note may carry a small icon shown before its title, in the note extensions: "card-atlas:title-icon":{"src":"data:image/png;base64,…"}. Optional; only the "src" key is allowed (a base64 PNG, WebP, JPEG or SVG data URL, up to 64 KB). Absent means no icon. Choose it only from a local image file; external URLs are not used.',
 };

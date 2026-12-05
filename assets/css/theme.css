@@ -13,16 +13,26 @@
   --border: #36493e;
   --active-background: #2b4739;
   --active-ink: #c7f0dc;
-  --status-new-bg: #3b82d6;
-  --status-new-ink: #111111;
-  --status-in-progress-bg: #e0912b;
-  --status-in-progress-ink: #111111;
-  --status-done-bg: #43a047;
-  --status-done-ink: #111111;
-  --status-blocked-bg: #e5534b;
-  --status-blocked-ink: #111111;
-  --status-cancelled-bg: #8a948f;
-  --status-cancelled-ink: #111111;
+  --status-blue-bg: #3b82d6;
+  --status-blue-ink: #111111;
+  --status-amber-bg: #e0912b;
+  --status-amber-ink: #111111;
+  --status-green-bg: #43a047;
+  --status-green-ink: #111111;
+  --status-red-bg: #e5534b;
+  --status-red-ink: #111111;
+  --status-slate-bg: #8a948f;
+  --status-slate-ink: #111111;
+  --status-violet-bg: #a58be0;
+  --status-violet-ink: #111111;
+  --status-teal-bg: #26a69a;
+  --status-teal-ink: #111111;
+  --status-pink-bg: #e06b9a;
+  --status-pink-ink: #111111;
+  --status-brown-bg: #b08a78;
+  --status-brown-ink: #111111;
+  --status-indigo-bg: #8c9eff;
+  --status-indigo-ink: #111111;
 }
 input {
   background: var(--surface);

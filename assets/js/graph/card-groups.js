@@ -1,4 +1,4 @@
-import { STATUS_VALUES } from './card-status.js';
+import { statusDefinitions } from './card-status.js';
 
 export const GROUPS = 'card-atlas:groups';
 export const cardGroups = (project) => project.extensions?.[GROUPS]?.groups || [];
@@ -439,7 +439,7 @@ export const groupManualStatus = (group) => group.status ?? null;
  * @param {any} project @param {string} id @param {string | null} value @returns {boolean} changed
  */
 export function setGroupStatus(project, id, value) {
-  if (value !== null && !STATUS_VALUES.includes(/** @type {any} */ (value)))
+  if (value !== null && !statusDefinitions(project).some((item) => item.id === value))
     throw new Error('statusInvalid');
   const group = findGroup(project, id);
   if ((group.status ?? null) === value) return false;

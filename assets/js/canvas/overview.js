@@ -1,14 +1,18 @@
 import { textFields, textStyle, fontFamilies } from '../graph/card-typography.js';
 import { cardMetadata } from '../graph/card-metadata.js';
 import { commentCount } from '../graph/card-comments.js';
-import { effectiveStatus } from '../graph/card-status.js';
+import { effectiveStatus, statusSet } from '../graph/card-status.js';
 import { hasSpeech } from '../graph/card-speech.js';
+import { titleIcon } from '../graph/title-icon.js';
+import { stampTitleIcon } from '../common/title-icon.js';
 import { nodeStyle } from '../graph/mind-map.js';
 import { attachmentDataURL, IMAGE_NAMESPACE } from '../detail/attachments.js';
 import { applyAppearance, appearance } from '../detail/appearance.js';
 import { applyShape } from './shape-view.js';
 import { t, getLocale, statusLabel } from '../i18n/index.js';
 const dateFormats = new Map();
+/** Colour for a status id the project no longer defines. */
+const UNKNOWN_STATUS_COLOR = 'slate';
 export const compactOverview = (card, size) =>
   nodeStyle(card).kind === 'text' && Boolean(card.summary) && size.height < 120;
 function dateFormat() {
@@ -42,6 +46,7 @@ export function overviewElement(card, view, size = card.size, renderShape = true
   const title = document.createElement('h3');
   title.textContent = card.title;
   title.title = card.title;
+  stampTitleIcon(title, titleIcon(card));
   const summary = document.createElement('p');
   summary.className = 'card-summary';
   summary.textContent = card.summary;
@@ -174,8 +179,8 @@ export function paintSpeak(button, speaking) {
   button.setAttribute('aria-label', name);
 }
 
-/** `boardCount`: notes on this card's own board (project board only); 0 hides the badge. */
-export function updateCardMetadata(el, card, boardCount = 0) {
+/** `boardCount`: notes on this card's own board (project board only); 0 hides the badge. `statuses`: `statusSet(project)` of the rendered project. */
+export function updateCardMetadata(el, card, boardCount = 0, statuses = statusSet(null)) {
   const meta = cardMetadata(card),
     date = el.querySelector('.card-created-date'),
     status = el.querySelector('.card-status-chip'),
@@ -217,8 +222,10 @@ export function updateCardMetadata(el, card, boardCount = 0) {
     );
   if (status) {
     const value = effectiveStatus(card),
-      label = statusLabel(value);
+      def = statuses.byId.get(value),
+      label = statusLabel(value, def?.label);
     el.dataset.cardStatus = value;
+    el.dataset.statusColor = def?.color ?? UNKNOWN_STATUS_COLOR;
     status.querySelector('.card-status-text').textContent = label;
     status.title = meta.pinned ? t('statusPinnedHint') : t('statusChangeFor', { status: label });
     status.setAttribute('aria-label', status.title);

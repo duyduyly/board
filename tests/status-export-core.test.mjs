@@ -83,3 +83,12 @@ test('the default New status is left out of headings and Meta lines', () => {
   const model = wordDocument(project([withNew, card('b', 'Beta')]), { labels: labelsWithNew });
   assert.deepEqual(headingTexts(model), ['Alpha', 'Beta']);
 });
+
+test('a custom status label from the project status set appears in the heading', () => {
+  const custom = card('a', 'Alpha');
+  custom.extensions = { [STATUS]: { version: 1, value: 'review' } };
+  const p = project([custom]);
+  const items = [{ id: 'review', label: 'Review', color: 'violet' }];
+  const withSet = { ...labels, statuses: Object.fromEntries(items.map((i) => [i.id, i.label])) };
+  assert.deepEqual(headingTexts(wordDocument(p, { labels: withSet })), ['Alpha [Review]']);
+});

@@ -1,5 +1,6 @@
 import { escapeHTML as esc } from '../common/html.js';
 import { download } from '../common/download.js';
+import { statusResetNotice } from './feedback.js';
 import { t, issueMessage, dictionaries, getLocale } from '../i18n/index.js';
 import { filename, LIMITS } from '../json/validator.js';
 import { renderLegacySource } from '../detail/legacy-source.js';
@@ -13,6 +14,7 @@ import {
   extensionConflicts,
   mergeNode,
   updateNodeProject,
+  nodeStatusResetCount,
   addNodeProject,
   transferError,
 } from '../json/node-transfer.js';
@@ -229,6 +231,7 @@ export function createDocumentTransfer({ context, isCurrent, useDraft, addNode, 
       takeUnknown = false,
       acknowledged = false,
       candidate = null,
+      resetCount = 0,
       error = null;
     const excluded = excludedProjectNamespaces(source);
     const conflicts = extensionConflicts(ctx.current, incoming);
@@ -252,9 +255,19 @@ export function createDocumentTransfer({ context, isCurrent, useDraft, addNode, 
               ? mergeNode(ctx.current, incoming, { takeFormat, takeUnknown })
               : { card: incoming, remapped: [] };
           candidate = merged.card;
-          if (mode === 'update')
-            updateNodeProject(ctx.draftProject, ctx.id, candidate, source, ctx.view, takeFormat);
-          else {
+          resetCount = 0;
+          if (mode === 'update') {
+            resetCount = nodeStatusResetCount(ctx.draftProject, { cards: [candidate] });
+            const next = updateNodeProject(
+              ctx.draftProject,
+              ctx.id,
+              candidate,
+              source,
+              ctx.view,
+              takeFormat,
+            );
+            candidate = next.cards.find((c) => c.id === ctx.id);
+          } else {
             let previewId = incoming.id + '-preview';
             while (ctx.project.cards.some((c) => c.id === previewId)) previewId += '-new';
             addNodeProject(ctx.project, source, previewId, ctx.view, { x: 0, y: 0 });
@@ -353,7 +366,7 @@ export function createDocumentTransfer({ context, isCurrent, useDraft, addNode, 
     if (mode === 'add') await addNode(source);
     else {
       useDraft(candidate, takeFormat ? source : null);
-      toast('transferDraftReady');
+      toast('transferDraftReady', statusResetNotice(resetCount));
     }
   }
   function mount(host) {

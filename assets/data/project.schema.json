@@ -72,13 +72,9 @@
                     "$ref": "#/$defs/id"
                   },
                   "status": {
-                    "enum": [
-                      "new",
-                      "in-progress",
-                      "done",
-                      "blocked",
-                      "cancelled"
-                    ]
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "maxLength": 64
                   },
                   "style": {
                     "type": "object",
@@ -152,6 +148,54 @@
           },
           "required": [
             "version"
+          ],
+          "additionalProperties": false
+        },
+        "card-atlas:statuses": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "maxLength": 64
+                  },
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 40
+                  },
+                  "color": {
+                    "enum": [
+                      "blue",
+                      "amber",
+                      "green",
+                      "red",
+                      "slate",
+                      "violet",
+                      "teal",
+                      "pink",
+                      "brown",
+                      "indigo"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "color"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "items"
           ],
           "additionalProperties": false
         },
@@ -459,13 +503,9 @@
               "type": "object",
               "properties": {
                 "value": {
-                  "enum": [
-                    "new",
-                    "in-progress",
-                    "done",
-                    "blocked",
-                    "cancelled"
-                  ]
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "maxLength": 64
                 }
               },
               "required": [
@@ -499,6 +539,20 @@
               },
               "required": [
                 "nodeId"
+              ],
+              "additionalProperties": false
+            },
+            "card-atlas:title-icon": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^data:image/(?:(?:png|webp|jpeg)|svg\\+xml);base64,[A-Za-z0-9+/]+={0,2}$",
+                  "maxLength": 65536
+                }
+              },
+              "required": [
+                "src"
               ],
               "additionalProperties": false
             },

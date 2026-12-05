@@ -43,6 +43,10 @@ export function issueMessage(issue) {
     groupScope: 'errorGroupScope',
     mindRootScope: 'errorMindRootScope',
     mindBoardRootScope: 'errorMindBoardRootScope',
+    statusUnknown: 'errorStatusUnknown',
+    statusDefaultMissing: 'errorStatusDefaultMissing',
+    statusLabelMissing: 'errorStatusLabelMissing',
+    titleIconInvalid: 'errorTitleIconInvalid',
   }[issue.code];
   return key ? t(key) : t('errorSchema', { code: issue.code });
 }
@@ -53,7 +57,8 @@ const statusKeys = {
   blocked: 'statusBlocked',
   cancelled: 'statusCancelled',
 };
-export function statusLabel(value) {
+export function statusLabel(value, label = null) {
+  if (label) return label;
   return Object.hasOwn(statusKeys, value) ? t(statusKeys[value]) : value;
 }
 export function number(n) {

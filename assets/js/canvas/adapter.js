@@ -1,5 +1,6 @@
 import { overviewElement, updateCardMetadata, paintSpeak } from './overview.js';
 import { isPinned } from '../graph/card-metadata.js';
+import { statusSet } from '../graph/card-status.js';
 import { cardGroups } from '../graph/card-groups.js';
 import { edgeRoute } from '../graph/edge-routing.js';
 import { createEdgeEditor, applyEdgePath } from './edge-editor.js';
@@ -234,11 +235,13 @@ export class GraphAdapter {
           const more = el.querySelector('.more-tags');
           if (more) more.title = t('moreTags', { tags: more.dataset.tags });
         }
+        const statuses = statusSet(project);
         for (const [id, el] of this.cards)
           updateCardMetadata(
             el,
             projectIndex(project).cards.get(id),
             this.callbacks.boardCount(id),
+            statuses,
           );
         this.lastLocale = getLocale();
       }
@@ -255,6 +258,7 @@ export class GraphAdapter {
     this.lastProject = project;
     const info = branchInfo(project);
     const index = projectIndex(project);
+    const statuses = statusSet(project);
     const visible = visibility(project, view === 'mind' ? options.collapsed : undefined);
     this.hiddenNodes = view === 'mind' ? visible.hidden : new Set();
     const { degrees } = index;
@@ -371,7 +375,7 @@ export class GraphAdapter {
         const date = el.querySelector('.card-created-date');
         date.tabIndex = isPinned(c) ? -1 : 0;
         date.setAttribute('aria-disabled', String(isPinned(c)));
-        updateCardMetadata(el, c, this.callbacks.boardCount(c.id));
+        updateCardMetadata(el, c, this.callbacks.boardCount(c.id), statuses);
         date.onpointerdown = (e) => e.stopPropagation();
         date.ondblclick = (e) => e.stopPropagation();
         const openDate = () => {

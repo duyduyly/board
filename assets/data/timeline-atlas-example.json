@@ -1885,6 +1885,9 @@
             }
           ]
         },
+        "card-atlas:status": {
+          "value": "status-review"
+        },
         "card-atlas:owner": {
           "nodeId": "ta-p2-api"
         }
@@ -1960,6 +1963,9 @@
               ]
             }
           ]
+        },
+        "card-atlas:status": {
+          "value": "status-review"
         },
         "card-atlas:owner": {
           "nodeId": "ta-p2-api"
@@ -2472,7 +2478,7 @@
         "example"
       ],
       "position": {
-        "x": 2620,
+        "x": 2704,
         "y": 0
       },
       "size": {
@@ -3772,6 +3778,35 @@
             "ta-p3-docs-context",
             "ta-p3-docs-container"
           ]
+        }
+      ]
+    },
+    "card-atlas:statuses": {
+      "items": [
+        {
+          "id": "new",
+          "color": "blue"
+        },
+        {
+          "id": "in-progress",
+          "color": "amber"
+        },
+        {
+          "id": "done",
+          "color": "green"
+        },
+        {
+          "id": "blocked",
+          "color": "red"
+        },
+        {
+          "id": "cancelled",
+          "color": "slate"
+        },
+        {
+          "id": "status-review",
+          "label": "Review",
+          "color": "violet"
         }
       ]
     },

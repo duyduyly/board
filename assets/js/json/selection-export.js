@@ -2,10 +2,11 @@ import { clone } from '../common/data.js';
 import { GROUPS } from '../graph/card-groups.js';
 import { MIND, VIEWS } from '../graph/mind-map.js';
 import { TIMELINE } from '../graph/timeline.js';
+import { STATUSES } from '../graph/card-status.js';
 import { ownerOf, setOwner } from '../graph/card-scope.js';
 import { serialize, stage } from './validator.js';
 
-const supportedProjectExtensions = new Set([GROUPS, MIND, VIEWS, TIMELINE]);
+const supportedProjectExtensions = new Set([GROUPS, MIND, VIEWS, TIMELINE, STATUSES]);
 
 // Derive a portable project without mutating the live project or its selection.
 // Unknown project namespaces may contain references that cannot safely be
@@ -107,6 +108,8 @@ export function selectionFile(project, selectedIds, { viewport, viewports } = {}
   }
   // Timeline is project-level view configuration with no card references, so it travels unchanged.
   if (source[TIMELINE]) extensions[TIMELINE] = clone(source[TIMELINE]);
+  // The status list has no card references; card and group status values need it to validate alone.
+  if (source[STATUSES]) extensions[STATUSES] = clone(source[STATUSES]);
   if (Object.keys(extensions).length) output.extensions = extensions;
 
   const text = serialize(output, viewport || output.canvas, viewports || null);

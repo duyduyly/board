@@ -1,8 +1,15 @@
 import { COMMENTS, COMMENT_LIMITS } from '../graph/card-comments.js';
-import { STATUS, STATUS_VALUES } from '../graph/card-status.js';
+import {
+  STATUS,
+  STATUSES,
+  STATUS_COLORS,
+  STATUS_ID_PATTERN,
+  STATUS_LIMITS,
+} from '../graph/card-status.js';
 import { SCHEDULE, TIMELINE, TIMELINE_INFO_LIMITS } from '../graph/timeline.js';
 import { OWNER } from '../graph/card-scope.js';
 import { SPEECH, SPEECH_LANGS, SPEECH_LIMITS } from '../graph/card-speech.js';
+import { TITLE_ICON, ICON_LIMITS, ICON_DATA_URL_PATTERN } from '../graph/title-icon.js';
 const schema = {
   $schema: 'http://json-schema.org/draft-07/schema#',
   title: 'Card Atlas Project 1.0',
@@ -237,6 +244,12 @@ schema.$defs.mindView = object({
   ),
 });
 const scheduleDate = { type: 'string', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' };
+// Membership in the project's status list is checked by statusIssues (validator.js).
+const statusId = {
+  type: 'string',
+  pattern: STATUS_ID_PATTERN.source,
+  maxLength: STATUS_LIMITS.id,
+};
 const extensions = (properties) => ({ ...schema.$defs.extensions, properties });
 schema.properties.extensions = extensions({
   'card-atlas:groups': object(
@@ -259,7 +272,7 @@ schema.properties.extensions = extensions({
             parentId: { $ref: '#/$defs/id' },
             // Absent status means derived from the member notes (Auto); background colour is used
             // by the Timeline group node only.
-            status: { enum: [...STATUS_VALUES] },
+            status: statusId,
             style: object({ backgroundColor: { $ref: '#/$defs/color' } }, ['backgroundColor']),
             // Same shape as a note's card-atlas:document and card-atlas:images; the content is
             // checked by documentIssues and imageAttachmentIssues (validator.js).
@@ -291,6 +304,24 @@ schema.properties.extensions = extensions({
       },
     },
     ['version'],
+  ),
+  [STATUSES]: object(
+    {
+      items: {
+        type: 'array',
+        minItems: 1,
+        maxItems: STATUS_LIMITS.count,
+        items: object(
+          {
+            id: statusId,
+            label: { type: 'string', pattern: '\\S', maxLength: STATUS_LIMITS.label },
+            color: { enum: [...STATUS_COLORS] },
+          },
+          ['id', 'color'],
+        ),
+      },
+    },
+    ['items'],
   ),
   'card-atlas:views': object({ mindMap: { $ref: '#/$defs/mindView' } }),
   'card-atlas:mind-map': object({
@@ -341,9 +372,16 @@ schema.$defs.card.properties.extensions = extensions({
     },
     ['version', 'items'],
   ),
-  [STATUS]: object({ value: { enum: [...STATUS_VALUES] } }, ['value']),
+  [STATUS]: object({ value: statusId }, ['value']),
   [SCHEDULE]: object({ start: scheduleDate, end: scheduleDate }, ['start']),
   [OWNER]: object({ nodeId: { $ref: '#/$defs/id' } }, ['nodeId']),
+  // Decodable base64 and safe SVG markup are checked by titleIconIssues (validator.js).
+  [TITLE_ICON]: object(
+    {
+      src: { type: 'string', pattern: ICON_DATA_URL_PATTERN, maxLength: ICON_LIMITS.dataUrl },
+    },
+    ['src'],
+  ),
   [SPEECH]: object(
     {
       text: { type: 'string', minLength: 1, maxLength: SPEECH_LIMITS.text, pattern: '\\S' },

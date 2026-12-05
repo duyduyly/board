@@ -53,6 +53,7 @@ test('Canvas popup inherits global locale, edits text/style atomically and reset
   await title.press('Enter');
   await page.locator('#overview-text').fill('Cancelled');
   await page.keyboard.press('Escape');
+  await page.locator('#modal [data-choice=discard]').click();
   await expect(title).toHaveText('New title');
   await page.locator('#theme-toggle').click();
   await title.click();

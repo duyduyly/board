@@ -2,6 +2,8 @@ import { t, getLocale } from '../i18n/index.js';
 import { fontFamilies, textFields } from '../graph/card-typography.js';
 import { BULK_LIMITS } from '../graph/bulk-format.js';
 import { formatPropertyIcon } from './format-property-icons.js';
+import { ICON_FILE_ACCEPT, readIconFile } from './icon-file.js';
+import { stampTitleIcon } from '../common/title-icon.js';
 
 /** @typedef {import('../graph/bulk-format.js').BulkFormatPatch} BulkFormatPatch */
 /** @typedef {import('../graph/bulk-format.js').BulkFormatValues} BulkFormatValues */
@@ -39,6 +41,8 @@ export function createBulkFormat({ host, current, onApply }) {
   let renderedLocale = null;
   let form = null;
   let applying = false;
+  /** Re-shows a pending title icon value on the freshly built row (locale rebuild). */
+  let showTitleIcon = null;
 
   const dirty = () => pending.size > 0;
 
@@ -53,11 +57,11 @@ export function createBulkFormat({ host, current, onApply }) {
     return patch;
   }
 
-  function row(property, labelKey, control, mixed, onReset) {
+  function row(property, labelKey, control, mixed, onReset, iconKey = property.split('.')[0]) {
     const wrap = document.createElement('div');
     wrap.className = 'bulk-format-row';
     const label = document.createElement('label');
-    label.insertAdjacentHTML('afterbegin', icon(property.split('.')[0]));
+    label.insertAdjacentHTML('afterbegin', icon(iconKey));
     label.append(document.createTextNode(t(labelKey)));
     label.append(control);
     wrap.append(label);
@@ -161,6 +165,98 @@ export function createBulkFormat({ host, current, onApply }) {
     return wrap;
   }
 
+  function titleIconRow(values) {
+    const initial = values.titleIcon;
+    const choose = document.createElement('button');
+    choose.type = 'button';
+    choose.name = 'titleIcon';
+    choose.className = 'title-icon-choose';
+    choose.textContent = t('titleIconChoose');
+    const file = document.createElement('input');
+    file.type = 'file';
+    file.accept = ICON_FILE_ACCEPT;
+    file.hidden = true;
+    file.tabIndex = -1;
+    const swatch = document.createElement('span');
+    swatch.className = 'title-icon-swatch';
+    swatch.setAttribute('role', 'img');
+    const none = document.createElement('span');
+    none.className = 'title-icon-none';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'title-icon-remove';
+    remove.textContent = t('titleIconRemove');
+    const error = document.createElement('p');
+    error.className = 'title-icon-error';
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+    const wrap = row(
+      'titleIcon',
+      'inspectorTitleIconSection',
+      choose,
+      initial === null,
+      () => {
+        show(initial);
+        error.hidden = true;
+      },
+      'imageSettings',
+    );
+    wrap.classList.add('bulk-format-row-icon');
+    // `shown`: a data URL, '' for none, null for mixed.
+    function show(shown) {
+      stampTitleIcon(swatch, shown || null);
+      swatch.hidden = !shown;
+      none.hidden = shown !== '';
+      none.textContent = t('titleIconNone');
+      swatch.setAttribute('aria-label', t('inspectorTitleIconSection'));
+      remove.disabled = shown === '';
+    }
+    function set(next) {
+      // Mixed (initial null) means any choice, including Remove, is a change.
+      const changed = initial === null || (next !== initial && !(next === null && initial === ''));
+      if (changed) pending.set('titleIcon', next);
+      else pending.delete('titleIcon');
+      show(next === null ? '' : next);
+      markRow(wrap, changed);
+      refresh();
+    }
+    showTitleIcon = (value) => {
+      show(value === null ? '' : value);
+      markRow(wrap, true);
+    };
+    show(initial);
+    choose.addEventListener('click', () => file.click());
+    remove.addEventListener('click', () => {
+      error.hidden = true;
+      set(null);
+    });
+    file.addEventListener('change', async () => {
+      const [picked] = file.files;
+      file.value = '';
+      if (!picked) return;
+      try {
+        set(await readIconFile(picked));
+        error.hidden = true;
+      } catch (e) {
+        error.textContent = t(e?.reason === 'tooLarge' ? 'titleIconTooLarge' : 'titleIconInvalid');
+        error.hidden = false;
+      }
+    });
+    // Stacked row: label, then state + Choose + Remove, with the reset last (like other rows).
+    wrap.querySelector('label').htmlFor = choose.id = 'bulk-title-icon-choose';
+    wrap.append(
+      swatch,
+      none,
+      ...wrap.querySelectorAll('.bulk-format-mixed'),
+      choose,
+      remove,
+      wrap.querySelector('.bulk-format-reset'),
+      file,
+      error,
+    );
+    return wrap;
+  }
+
   function build(snapshot) {
     const { values } = snapshot;
     form = document.createElement('form');
@@ -214,6 +310,7 @@ export function createBulkFormat({ host, current, onApply }) {
       hint,
       colorRow('textColor', 'textColor', values),
       fontFamilyRow(values),
+      titleIconRow(values),
       sizeHint,
       sizes,
     );
@@ -317,6 +414,10 @@ export function createBulkFormat({ host, current, onApply }) {
   function restorePending() {
     if (!form || pending.size === 0) return;
     for (const [key, value] of pending) {
+      if (key === 'titleIcon') {
+        showTitleIcon?.(value);
+        continue;
+      }
       const input = form.elements.namedItem(key);
       if (!input) continue;
       input.value = input.type === 'color' ? String(value).toLowerCase() : String(value);

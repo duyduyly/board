@@ -1,5 +1,5 @@
 import { ownedCounts } from '../graph/card-scope.js';
-import { effectiveStatus } from '../graph/card-status.js';
+import { effectiveStatus, statusSet } from '../graph/card-status.js';
 import {
   filterEntries,
   timelineEntries,
@@ -7,6 +7,8 @@ import {
   todayIndex,
   todayKey,
 } from '../graph/timeline.js';
+import { stampTitleIcon } from '../common/title-icon.js';
+import { titleIcon } from '../graph/title-icon.js';
 import { groupStatus, timelineGroups } from '../graph/timeline-groups.js';
 import { calendarDate, dateRange, getLocale, statusLabel, t } from '../i18n/index.js';
 
@@ -89,13 +91,25 @@ function editButton(field, text, className, pinned) {
   return button;
 }
 
+/** Project label (custom) or the built-in translation, plus the colour token for CSS. */
+function statusInfo(project, status) {
+  const def = statusSet(project).byId.get(status);
+  return { label: statusLabel(status, def?.label), color: def?.color };
+}
+
+/** Stamps the status id and its colour so CSS can paint custom and built-in statuses alike. */
+function stampStatus(el, status, color) {
+  el.dataset.cardStatus = status;
+  if (color) el.dataset.statusColor = color;
+}
+
 /**
  * Group variant: Auto (derived from the notes) looks softer; a manual status looks like a note's.
  * @param {string} status @param {boolean} manual
  */
-function groupStatusChip(status, manual) {
+function groupStatusChip(info, manual) {
   const chip = actionButton('group-status', '', 'timeline-status-chip');
-  const label = statusLabel(status);
+  const label = info.label;
   chip.append(node('span', 'card-status-text', label));
   chip.classList.toggle('is-derived', !manual);
   const text = t(manual ? 'timelineGroupStatusFor' : 'timelineGroupStatusAutoFor', {
@@ -107,10 +121,10 @@ function groupStatusChip(status, manual) {
   return chip;
 }
 
-/** @param {string} status @param {boolean} pinned */
-function statusChipButton(status, pinned) {
+/** @param {{ label: string }} info @param {boolean} pinned */
+function statusChipButton(info, pinned) {
   const chip = actionButton('status', '', 'timeline-status-chip');
-  const label = statusLabel(status);
+  const label = info.label;
   chip.append(node('span', 'card-status-text', label));
   chip.setAttribute('aria-label', t('statusChangeFor', { status: label }));
   if (pinned) chip.setAttribute('aria-disabled', 'true');
@@ -307,7 +321,8 @@ export function createTimelineView({
     const range = dateRange(entry.start, entry.end);
     const li = node('li', 'timeline-entry');
     li.dataset.cardId = card.id;
-    li.dataset.cardStatus = status;
+    const info = statusInfo(current.project, status);
+    stampStatus(li, status, info.color);
     li.dataset.side = side;
     li.dataset.dateSource = entry.source;
 
@@ -318,6 +333,7 @@ export function createTimelineView({
     if (pinned) date.setAttribute('aria-disabled', 'true');
 
     const title = node('h3');
+    stampTitleIcon(title, titleIcon(card));
     const colorButton = actionButton('color', '', 'timeline-color');
     const colorText = t(pinned ? 'quickColorPinnedHint' : 'quickColor');
     colorButton.title = colorText;
@@ -330,7 +346,7 @@ export function createTimelineView({
       openDetailButton(card),
     );
 
-    const chip = statusChipButton(status, pinned);
+    const chip = statusChipButton(info, pinned);
 
     const footer = node('footer', 'timeline-card-footer');
     footer.append(chip, boardButton(card.title, counts.get(card.id) || 0));
@@ -549,7 +565,8 @@ export function createTimelineView({
     // Auto status and the default paper come from the members; a stored status/colour overrides them.
     const derived = groupStatus(group.memberIds.map((id) => effectiveStatus(cardsById.get(id))));
     const status = group.status ?? derived;
-    li.dataset.cardStatus = status;
+    const info = statusInfo(current.project, status);
+    stampStatus(li, status, info.color);
     const heading = node('h3');
     heading.append(
       title,
@@ -564,7 +581,7 @@ export function createTimelineView({
     const summary = node('p', 'timeline-summary timeline-group-summary', group.description);
     summary.hidden = !group.description;
     const footer = node('footer', 'timeline-card-footer');
-    footer.append(groupStatusChip(status, !!group.status), toggle);
+    footer.append(groupStatusChip(info, !!group.status), toggle);
     const article = node('article', 'timeline-card');
     if (group.background) applyPaper(article, group.background);
     else applyCardColors(article, cardsById.get(group.memberIds[0]));
@@ -580,6 +597,23 @@ export function createTimelineView({
     li.dataset.groupId = group.id;
     li.append(title, groupIcon('open', group.title), groupIcon('remove', group.title), toggle);
     return li;
+  }
+
+  // The filter lists the project's statuses in order; "All" stays the static first option.
+  function renderFilterOptions(project) {
+    const { items, byId } = statusSet(project);
+    if (filter && !byId.has(filter)) filter = '';
+    const all = filterSelect.options[0];
+    filterSelect.replaceChildren(
+      all,
+      ...items.map((item) => {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = statusLabel(item.id, item.label);
+        return option;
+      }),
+    );
+    filterSelect.value = filter;
   }
 
   function rebuild() {
@@ -600,7 +634,7 @@ export function createTimelineView({
     painted = new Set();
     selectedNodes = new Set();
     todayEl = null;
-    filterSelect.value = filter;
+    renderFilterOptions(project);
     const model = timelineEntries(project);
     const counts = ownedCounts(project);
     const cards = cardsById;

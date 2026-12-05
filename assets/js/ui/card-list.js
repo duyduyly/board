@@ -1,8 +1,10 @@
 import { t, number, getLocale, statusLabel } from '../i18n/index.js';
 import { search, searchExcerpt } from '../store/project-store.js';
-import { effectiveStatus } from '../graph/card-status.js';
+import { effectiveStatus, statusSet } from '../graph/card-status.js';
 import { projectIndex } from '../graph/project-index.js';
 import { ownerOf } from '../graph/card-scope.js';
+import { stampTitleIcon } from '../common/title-icon.js';
+import { titleIcon } from '../graph/title-icon.js';
 export function createCardList({ host, status, onSelect }) {
   let listProject = null,
     listQuery = null,
@@ -36,8 +38,13 @@ export function createCardList({ host, status, onSelect }) {
     listLocale = getLocale();
     listSelection = selection?.kind === 'card' ? selection.id : null;
     const { degrees } = projectIndex(project);
+    const { byId: statusById } = statusSet(project);
+    const labelOf = (card) => {
+      const id = effectiveStatus(card);
+      return statusLabel(id, statusById.get(id)?.label);
+    };
     host.replaceChildren();
-    const cards = search(project.cards, query, (c) => statusLabel(effectiveStatus(c)));
+    const cards = search(project.cards, query, labelOf);
     setCount(cards.length, query);
     if (!cards.length && query) {
       const p = document.createElement('p');
@@ -60,6 +67,7 @@ export function createCardList({ host, status, onSelect }) {
       const name = document.createElement('span');
       name.className = 'name';
       name.textContent = c.title;
+      stampTitleIcon(name, titleIcon(c));
       const degree = document.createElement('span');
       degree.className = 'degree';
       degree.textContent = number(degrees.get(c.id) || 0);
@@ -68,7 +76,8 @@ export function createCardList({ host, status, onSelect }) {
       const badge = document.createElement('span');
       badge.className = 'card-row-status';
       badge.dataset.cardStatus = cardStatus;
-      badge.textContent = statusLabel(cardStatus);
+      badge.dataset.statusColor = statusById.get(cardStatus)?.color ?? '';
+      badge.textContent = labelOf(c);
       btn.append(badge);
       btn.append(degree);
       const ownerId = ownerOf(c);

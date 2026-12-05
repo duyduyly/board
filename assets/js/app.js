@@ -37,13 +37,21 @@ import {
 } from './graph/card-groups.js';
 import { copyCards, pasteCards } from './graph/copy-cards.js';
 import { selectionLocked } from './graph/card-lock.js';
+import { setTitleIcon } from './graph/title-icon.js';
 import { moveCards } from './graph/move-cards.js';
 import { createCardOverviewEditor } from './ui/card-overview-editor.js';
 import { setOverview, uniformProfile, applyUniformStyles } from './graph/card-typography.js';
 import { createCardDateEditor } from './ui/card-date-editor.js';
 import { createCardComments } from './ui/card-comments.js';
 import { addComment, removeComment } from './graph/card-comments.js';
-import { effectiveStatus, setStatus } from './graph/card-status.js';
+import {
+  effectiveStatus,
+  setStatus,
+  statusSet,
+  resetUnknownStatuses,
+} from './graph/card-status.js';
+import { applyStatusList } from './graph/status-list.js';
+import { createStatusEditor } from './ui/status-editor.js';
 import { createCardStatusPopover, STATUS_AUTO } from './ui/card-status-popover.js';
 import { createGroupPickerPopover } from './ui/group-picker-popover.js';
 import {
@@ -95,7 +103,7 @@ import { resizeShape } from './graph/shape-registry.js';
 import { dialogSurface } from './ui/dialog-surface.js';
 import { createTemplateGallery } from './ui/template-gallery.js';
 import { createDocumentTransfer } from './ui/document-transfer.js';
-import { addNodeProject } from './json/node-transfer.js';
+import { addNodeProject, nodeStatusResetCount } from './json/node-transfer.js';
 import { createCardList } from './ui/card-list.js';
 import { createNoteSearch } from './ui/note-search.js';
 import { projectIndex } from './graph/project-index.js';
@@ -106,7 +114,7 @@ import { clone } from './common/data.js';
 import { download } from './common/download.js';
 import { editorFields } from './detail/editor-fields.js';
 import { createFormatGuide } from './ui/format-guide.js';
-import { createFeedback } from './ui/feedback.js';
+import { createFeedback, statusResetNotice } from './ui/feedback.js';
 import { createSpeechPlayer } from './ui/speech-player.js';
 import { createCardSpeechEditor } from './ui/card-speech-editor.js';
 import { cardSpeech, setSpeech } from './graph/card-speech.js';
@@ -144,7 +152,7 @@ import {
 } from './store/project-store.js';
 import { blank, stage, validate, serialize, filename, LIMITS } from './json/validator.js';
 import { selectionFile } from './json/selection-export.js';
-import { t, setLocale, issueMessage, number } from './i18n/index.js';
+import { t, setLocale, issueMessage, number, statusLabel } from './i18n/index.js';
 import { GraphAdapter } from './canvas/adapter.js';
 import { renderLegacySource } from './detail/legacy-source.js';
 import { DOCUMENT, documentText } from './graph/html-document.js';
@@ -306,13 +314,7 @@ const inspector = createFormatInspector({
   }),
   onOutsideClose: () => toast('inspectorRepeatAction'),
   guard: async () => {
-    if (overviewEditor.dirty) {
-      const choice = await dialog('draftTitle', () => '<p>' + esc(t('draftBody')) + '</p>', [
-        ['cancel', 'cancel'],
-        ['discard', 'discard'],
-      ]);
-      if (choice !== 'discard') return false;
-    }
+    if (overviewEditor.dirty && !(await confirmOverviewDiscard())) return false;
     overviewEditor.close();
     return guardDraft();
   },
@@ -500,6 +502,7 @@ const documentTransfer = createDocumentTransfer({
     const rect = $('#canvas-region').getBoundingClientRect();
     const center = adapter.graphPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
     const id = newId('card');
+    const reset = nodeStatusResetCount(store.project, source);
     const next = addNodeProject(store.project, source, id, store.activeView, {
       x: center.x - size.width / 2,
       y: center.y - size.height / 2,
@@ -518,7 +521,7 @@ const documentTransfer = createDocumentTransfer({
     draftOriginal = null;
     render();
     $('#panel-title').focus({ preventScroll: true });
-    toast('transferNodeAdded');
+    toast('transferNodeAdded', statusResetNotice(reset));
   },
   dialog,
   toast,
@@ -741,7 +744,46 @@ const dateEditor = createCardDateEditor({
 // Status changes only through this chip menu: one guarded command, so Undo is one step.
 const statusBlocked = () => detailOpen || draftDirty() || feedback.state || layoutPreview;
 const timelineGroup = (id) => timelineGroups(store.project).groups.find((g) => g.id === id);
+const statusAnchor = ({ kind, id }) =>
+  (timelineActive &&
+    (kind === 'group' ? timeline.groupElement(id, 'status') : timeline.element(id, 'status'))) ||
+  (kind === 'card' ? adapter.cards.get(id)?.querySelector('.card-status-chip') : null);
+const statusEditor = createStatusEditor({
+  dialog,
+  finish: finishDialog,
+  rerender: renderModal,
+  project: () => store.project,
+  builtinLabel: (id) => statusLabel(id),
+  newId,
+  onApply: (draft) => {
+    let result = null;
+    if (
+      !change(
+        (p) => (result = applyStatusList(p, draft, { builtinLabel: (id) => statusLabel(id) })),
+      )
+    )
+      return;
+    if (!result.changed) return;
+    const moved = result.moved.cards + result.moved.groups;
+    if (moved) toast(plural('statusListSavedMoved', moved), { params: { count: moved } });
+    else toast('statusListSaved');
+  },
+});
+async function editStatusList(target) {
+  if (inspector.hasPending()) {
+    void inspector.close();
+    return;
+  }
+  if (statusBlocked() || dateEditor.open || overviewEditor.open || scheduleEditor.open) {
+    toast('statusChangeBlocked');
+    return;
+  }
+  await statusEditor.editStatuses();
+  statusAnchor(target)?.focus({ preventScroll: true });
+}
 const statusPopover = createCardStatusPopover({
+  statuses: () => statusSet(store.project).items,
+  onEditList: editStatusList,
   current: ({ kind, id }) => {
     if (kind === 'group') {
       const group = timelineGroup(id);
@@ -753,10 +795,7 @@ const statusPopover = createCardStatusPopover({
     const card = projectIndex(store.project).cards.get(id);
     return card && !isPinned(card) ? { value: effectiveStatus(card) } : null;
   },
-  fallback: ({ kind, id }) =>
-    (timelineActive &&
-      (kind === 'group' ? timeline.groupElement(id, 'status') : timeline.element(id, 'status'))) ||
-    (kind === 'card' ? adapter.cards.get(id)?.querySelector('.card-status-chip') : null),
+  fallback: statusAnchor,
   onApply: ({ kind, id }, value) => {
     if (statusBlocked()) {
       toast('statusChangeBlocked');
@@ -770,6 +809,7 @@ const statusPopover = createCardStatusPopover({
       setStatus(
         p.cards.find((c) => c.id === id),
         value,
+        p,
       ),
     );
   },
@@ -1379,7 +1419,15 @@ function syncStatusDisplay() {
   button.setAttribute('aria-pressed', String(showStatus));
   button.dataset.i18nTitle = showStatus ? 'statusDisplayHide' : 'statusDisplayShow';
 }
+async function confirmOverviewDiscard() {
+  const choice = await dialog('draftTitle', () => '<p>' + esc(t('draftBody')) + '</p>', [
+    ['cancel', 'cancel'],
+    ['discard', 'discard'],
+  ]);
+  return choice === 'discard';
+}
 const overviewEditor = createCardOverviewEditor({
+  confirmDiscard: confirmOverviewDiscard,
   onClose: () => updateStatus(),
   context: () => ({
     draft: Boolean(detailOpen && draft),
@@ -1414,6 +1462,7 @@ const overviewEditor = createCardOverviewEditor({
     const candidate = clone(source);
     const profile = shared ? uniformProfile(source, styles) : null;
     setOverview(candidate, values, profile || styles);
+    if ('titleIcon' in values) setTitleIcon(candidate, values.titleIcon);
     let fitted = null;
     if (appearance(candidate).sizeMode === 'fit') {
       fitted = measureOverview(candidate, null, store.activeView);
@@ -3089,15 +3138,17 @@ async function pasteSnapshot(snapshot, offset) {
     toast('pasteLimit');
     return false;
   }
-  let ids = [];
+  let ids = [],
+    reset = 0;
   if (
     !change((p) => {
       ids = pasteCards(p, snapshot, { offset, newId });
+      reset = resetUnknownStatuses(p, ids);
     })
   )
     return false;
   selectMany(ids);
-  toast('cardsPasted', { params: { count: ids.length } });
+  toast('cardsPasted', { params: { count: ids.length }, ...statusResetNotice(reset) });
   return true;
 }
 async function pasteSelection() {

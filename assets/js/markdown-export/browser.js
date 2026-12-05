@@ -7,7 +7,7 @@ export async function exportMarkdownFile(project, { view }) {
   const name = filename(project.metadata.title).replace(/\.json$/, '');
   const { bytes, skippedImages } = buildMarkdownZip(project, {
     view,
-    labels: wordLabels(),
+    labels: wordLabels(project),
     name,
     logo: await brandLogo(),
   });

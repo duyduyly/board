@@ -10,12 +10,23 @@ export function toastDuration(text) {
   const extra = Math.max(0, text.length - TOAST_FREE_CHARS);
   return Math.min(TOAST_MAX_MS, TOAST_MS + extra * TOAST_MS_PER_EXTRA_CHAR);
 }
+// Toast options that append the "unknown status reset" notice to the action's own toast.
+export const statusResetNotice = (count) =>
+  count
+    ? {
+        detail: count === 1 ? 'statusUnknownResetOne' : 'statusUnknownReset',
+        detailParams: { count },
+      }
+    : {};
 export function createFeedback() {
   let modalState = null,
     toastTimer = null;
-  function toast(key, { position = 'bottom', detail = null, params = {}, duration = null } = {}) {
+  function toast(
+    key,
+    { position = 'bottom', detail = null, detailParams = {}, params = {}, duration = null } = {},
+  ) {
     clearTimeout(toastTimer);
-    const text = t(key, params) + (detail ? ' ' + t(detail) : '');
+    const text = t(key, params) + (detail ? ' ' + t(detail, detailParams) : '');
     $('#toast').textContent = text;
     $('#toast').dataset.position = position;
     $('#toast').hidden = false;

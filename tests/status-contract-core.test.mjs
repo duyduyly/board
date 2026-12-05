@@ -5,7 +5,13 @@ import schema from '../assets/js/json/schema.js';
 import { blank, serialize, stage } from '../assets/js/json/validator.js';
 import { ProjectStore, newCard } from '../assets/js/store/project-store.js';
 import { togglePinned } from '../assets/js/graph/card-metadata.js';
-import { STATUS, STATUS_VALUES, cardStatus, setStatus } from '../assets/js/graph/card-status.js';
+import {
+  STATUS,
+  STATUS_ID_PATTERN,
+  STATUS_VALUES,
+  cardStatus,
+  setStatus,
+} from '../assets/js/graph/card-status.js';
 import { copyCards, pasteCards } from '../assets/js/graph/copy-cards.js';
 import { selectionFile } from '../assets/js/json/selection-export.js';
 import { stageNode } from '../assets/js/json/node-transfer.js';
@@ -30,8 +36,9 @@ const withStatus = (value) => {
 };
 const rejects = (value) => assert.notDeepEqual(stage(withStatus(value)).errors, []);
 
-test('schema enum comes from STATUS_VALUES', () => {
-  assert.deepEqual(statusSchema.properties.value.enum, [...STATUS_VALUES]);
+test('schema value is the id pattern and every built-in id matches it', () => {
+  assert.equal(statusSchema.properties.value.pattern, STATUS_ID_PATTERN.source);
+  for (const id of STATUS_VALUES) assert.match(id, STATUS_ID_PATTERN);
   assert.deepEqual(statusSchema.required, ['value']);
 });
 
@@ -47,7 +54,7 @@ test('every status value round-trips through stage and serialize', () => {
 
 test('contract rejects malformed status', () => {
   assert.deepEqual(stage(withStatus({ value: 'done' })).errors, []);
-  rejects({ value: 'finished' });
+  rejects({ value: 'finished' }); // well-formed but not defined by the project
   rejects({ value: 'Done' });
   rejects({ value: 'done', extra: true });
   rejects({});

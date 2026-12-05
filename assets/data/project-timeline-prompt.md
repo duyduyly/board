@@ -2,7 +2,7 @@ Hãy sắp xếp lại project Card Atlas (JSON đính kèm bên dưới) theo c
 
 ## 1. Giữ nguyên (tuyệt đối)
 
-- Mọi card hiện có: giữ `id`, `title`, `summary`, `content`, `tags`, `style`, `type`, và các extension `card-atlas:document` (nội dung HTML), `card-atlas:images`/attachments, `card-atlas:comments`, `card-atlas:status`, `card-atlas:schedule`, `card-atlas:appearance`, `card-atlas:typography`, `card-atlas:metadata`. Không xóa, gộp, tách hay viết lại note; không sửa chữ trong tài liệu.
+- Mọi card hiện có: giữ `id`, `title`, `summary`, `content`, `tags`, `style`, `type`, và các extension `card-atlas:document` (nội dung HTML), `card-atlas:images`/attachments, `card-atlas:comments`, `card-atlas:status`, `card-atlas:statuses`, `card-atlas:schedule`, `card-atlas:appearance`, `card-atlas:typography`, `card-atlas:metadata`. Không xóa, gộp, tách hay viết lại note; không sửa chữ trong tài liệu.
 - Mọi relation hiện có (giữ `id`, `source`, `target`); chỉ được bổ sung `label`, `type`, `style`.
 - Giữ `"version": "1.0"` và đúng contract JSON 1.0: chỉ dùng trường có trong schema; dữ liệu thêm chỉ đặt trong `extensions` có namespace `card-atlas:*`. Không thêm trường lạ, không đổi tên key, enum hay id.
 - Giới hạn: tối đa 500 cards, 2000 relations, 100000 ký tự nội dung mỗi card, JSON dưới 10 MiB.
@@ -28,7 +28,7 @@ Hãy sắp xếp lại project Card Atlas (JSON đính kèm bên dưới) theo c
 - Ngày của node nhóm không được ghi riêng: Card Atlas tự suy ra từ lịch của các note thành viên (sớm nhất đến muộn nhất). Nhóm mà không note nào có ngày sẽ hiện ở "Chưa xếp lịch".
 - Lịch của note: `extensions["card-atlas:schedule"] = {"start": "YYYY-MM-DD", "end"?: "YYYY-MM-DD"}`, `end` không trước `start`. Khoảng cho việc, một ngày cho mốc.
 - Ngày thật có sẵn trong nguồn (schedule cũ, ngày trong tài liệu hoặc tiêu đề) thì chuyển thành `card-atlas:schedule`. KHÔNG BAO GIỜ bịa ngày: note chưa có ngày thì để không có schedule; chúng hiện ở mục "Chưa xếp lịch" và người dùng sẽ đặt ngày sau bằng nút lịch.
-- Giữ nguyên `card-atlas:status` ({"value": "new"|"in-progress"|"done"|"blocked"|"cancelled"}); không tự đổi trạng thái.
+- Giữ nguyên `card-atlas:status` ({"value": "<id trạng thái>"}); không tự đổi trạng thái. Giá trị phải là `id` có trong danh sách trạng thái của dự án: mặc định `new`, `in-progress`, `done`, `blocked`, `cancelled`, hoặc các trạng thái tự đặt trong `extensions["card-atlas:statuses"]` ({"items": [{"id", "label", "color"}]}). Giữ nguyên extension `card-atlas:statuses` nếu có; không tự thêm, đổi tên hay xóa trạng thái.
 
 ## 5. Quan hệ có nghĩa (BP-05)
 

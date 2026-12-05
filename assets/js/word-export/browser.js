@@ -1,10 +1,10 @@
 import { dateRange, dateTime, statusLabel, t } from '../i18n/index.js';
 import { download } from '../common/download.js';
-import { STATUS_VALUES } from '../graph/card-status.js';
+import { statusSet } from '../graph/card-status.js';
 import { filename } from '../json/validator.js';
 import { buildDocx, DOCX_MIME } from './index.js';
 
-export function wordLabels() {
+export function wordLabels(project = null) {
   return {
     ungrouped: t('wordUngrouped'),
     links: t('wordLinks'),
@@ -23,7 +23,9 @@ export function wordLabels() {
     status: t('statusField'),
     schedule: t('scheduleTitle'),
     dateRange,
-    statuses: Object.fromEntries(STATUS_VALUES.map((value) => [value, statusLabel(value)])),
+    statuses: Object.fromEntries(
+      statusSet(project).items.map((item) => [item.id, statusLabel(item.id, item.label)]),
+    ),
   };
 }
 
@@ -78,7 +80,7 @@ export function brandLogo() {
 export async function exportWordFile(project, { view }) {
   const { bytes, skippedImages } = await buildDocx(project, {
     view,
-    labels: wordLabels(),
+    labels: wordLabels(project),
     transcode: transcodeToPng,
     logo: await brandLogo(),
   });

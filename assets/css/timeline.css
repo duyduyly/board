@@ -1251,35 +1251,75 @@
 
 /* Timeline accent palette: the chip hues in muted shades that sit on the cream paper cards;
    lighter shades of the same hues on the charcoal theme. */
-.timeline-entry[data-card-status='new'] {
+.timeline-entry[data-status-color='blue'],
+.timeline-entry[data-card-status='new']:not([data-status-color]) {
   --timeline-status: #5b83b4;
 }
-.timeline-entry[data-card-status='in-progress'] {
+.timeline-entry[data-status-color='amber'],
+.timeline-entry[data-card-status='in-progress']:not([data-status-color]) {
   --timeline-status: #c49a48;
 }
-.timeline-entry[data-card-status='done'] {
+.timeline-entry[data-status-color='green'],
+.timeline-entry[data-card-status='done']:not([data-status-color]) {
   --timeline-status: #63966f;
 }
-.timeline-entry[data-card-status='blocked'] {
+.timeline-entry[data-status-color='red'],
+.timeline-entry[data-card-status='blocked']:not([data-status-color]) {
   --timeline-status: #ba6862;
 }
-.timeline-entry[data-card-status='cancelled'] {
+.timeline-entry[data-status-color='slate'],
+.timeline-entry[data-card-status='cancelled']:not([data-status-color]) {
   --timeline-status: #9ca09b;
 }
-:root[data-theme='dark'] .timeline-entry[data-card-status='new'] {
+.timeline-entry[data-status-color='violet'] {
+  --timeline-status: #8a6cb8;
+}
+.timeline-entry[data-status-color='teal'] {
+  --timeline-status: #4a9a8e;
+}
+.timeline-entry[data-status-color='pink'] {
+  --timeline-status: #c06a90;
+}
+.timeline-entry[data-status-color='brown'] {
+  --timeline-status: #9a7b6a;
+}
+.timeline-entry[data-status-color='indigo'] {
+  --timeline-status: #6f7fc0;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='blue'],
+:root[data-theme='dark'] .timeline-entry[data-card-status='new']:not([data-status-color]) {
   --timeline-status: #8aaad3;
 }
-:root[data-theme='dark'] .timeline-entry[data-card-status='in-progress'] {
+:root[data-theme='dark'] .timeline-entry[data-status-color='amber'],
+:root[data-theme='dark'] .timeline-entry[data-card-status='in-progress']:not([data-status-color]) {
   --timeline-status: #d9b56e;
 }
-:root[data-theme='dark'] .timeline-entry[data-card-status='done'] {
+:root[data-theme='dark'] .timeline-entry[data-status-color='green'],
+:root[data-theme='dark'] .timeline-entry[data-card-status='done']:not([data-status-color]) {
   --timeline-status: #8cbf98;
 }
-:root[data-theme='dark'] .timeline-entry[data-card-status='blocked'] {
+:root[data-theme='dark'] .timeline-entry[data-status-color='red'],
+:root[data-theme='dark'] .timeline-entry[data-card-status='blocked']:not([data-status-color]) {
   --timeline-status: #d98c86;
 }
-:root[data-theme='dark'] .timeline-entry[data-card-status='cancelled'] {
+:root[data-theme='dark'] .timeline-entry[data-status-color='slate'],
+:root[data-theme='dark'] .timeline-entry[data-card-status='cancelled']:not([data-status-color]) {
   --timeline-status: #a9ada8;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='violet'] {
+  --timeline-status: #b5a0d8;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='teal'] {
+  --timeline-status: #6fc0b4;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='pink'] {
+  --timeline-status: #dc9ab8;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='brown'] {
+  --timeline-status: #c4a595;
+}
+:root[data-theme='dark'] .timeline-entry[data-status-color='indigo'] {
+  --timeline-status: #a3b0e6;
 }
 /* Hover and selection: the whole card outline takes the status colour (same width, so nothing
    shifts). */
@@ -1378,4 +1418,16 @@
   .timeline-group-row.is-dimmed {
     transition: none;
   }
+}
+
+/* Em-sized box, same as the card title icon; the flex h3 must not shrink it. */
+.timeline-card h3[data-title-icon]::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+  background: var(--title-icon) center / contain no-repeat;
 }

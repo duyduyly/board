@@ -147,13 +147,16 @@ test('keyboard: Enter opens the menu, Arrow moves, Enter applies and focus retur
   expect(await storedStatus(page, AUTO_GROUP)).toBe('in-progress');
   await expect(chip(page, AUTO_GROUP)).toBeFocused();
   await expect(chip(page, AUTO_GROUP)).toContainText('Đang làm');
-  // Space opens it again; ArrowUp from Auto wraps to the last option.
+  // Space opens it again; ArrowUp from Auto wraps to the last menu item (the edit-list action).
   await page.keyboard.press('Space');
   await expect(option(page, 'in-progress')).toBeFocused();
   await page.keyboard.press('Home');
   await expect(option(page, 'auto')).toBeFocused();
   await page.keyboard.press('ArrowUp');
-  await expect(option(page, 'cancelled')).toBeFocused();
+  await expect(popover(page).locator('button.card-status-edit')).toBeFocused();
+  await expect(popover(page).locator('button.card-status-edit')).toContainText(
+    'Sửa danh sách trạng thái',
+  );
   await page.keyboard.press('Escape');
   await expect(popover(page)).not.toBeVisible();
   await expect(chip(page, AUTO_GROUP)).toBeFocused();

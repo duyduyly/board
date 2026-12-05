@@ -8,6 +8,13 @@ const chip = (page) => card(page).locator('.card-status-chip');
 const popover = (page) => page.locator('#card-status-popover');
 const option = (page, value) => popover(page).locator(`[data-status="${value}"]`);
 const VALUES = ['new', 'in-progress', 'done', 'blocked', 'cancelled'];
+const COLOR_KEYS = {
+  new: 'blue',
+  'in-progress': 'amber',
+  done: 'green',
+  blocked: 'red',
+  cancelled: 'slate',
+};
 
 async function start(page) {
   await page.goto('/?examples=all');
@@ -95,7 +102,7 @@ test('the menu lists five coloured options, marks the current one and works by k
       const result = [style.backgroundColor, style.color];
       probe.remove();
       return result;
-    }, value);
+    }, COLOR_KEYS[value]);
     expect(colours).toEqual(expected);
   }
   await page.keyboard.press('ArrowDown');

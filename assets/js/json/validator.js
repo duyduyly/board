@@ -6,6 +6,8 @@ import { DOCUMENT, documentIssues } from '../graph/html-document.js';
 import { routingIssues } from '../graph/edge-routing.js';
 import { GROUPS, groupIssues } from '../graph/card-groups.js';
 import { mindIssues, VIEWS } from '../graph/mind-map.js';
+import { statusIssues } from '../graph/card-status.js';
+import { titleIconIssues } from '../graph/title-icon.js';
 import { appearanceIssues } from '../detail/appearance.js';
 import { IMAGE_NAMESPACE, imageAttachmentIssues } from '../detail/attachments.js';
 import Ajv from '../../vendor/ajv-entry.js';
@@ -78,6 +80,7 @@ export function validate(raw) {
     errors.push(...scheduleIssues(c, 'cards[' + i + ']'));
     errors.push(...appearanceIssues(c, 'cards[' + i + '].extensions.card-atlas:appearance'));
     errors.push(...imageAttachmentIssues(c, 'cards[' + i + '].extensions.card-atlas:images'));
+    errors.push(...titleIconIssues(c, 'cards[' + i + ']'));
     if (ids.has(c.id)) errors.push({ path: 'cards[' + i + '].id', code: 'duplicateId' });
     ids.add(c.id);
   });
@@ -101,6 +104,7 @@ export function validate(raw) {
   errors.push(...mindIssues(raw));
   errors.push(...routingIssues(raw));
   errors.push(...groupIssues(raw));
+  errors.push(...statusIssues(raw));
   errors.push(...groupDocumentIssues(raw));
   errors.push(...scopeIssues(raw, { timeline: hasTimeline(raw) }));
   return { errors, warnings };

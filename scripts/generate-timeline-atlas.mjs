@@ -11,6 +11,9 @@ const CREATED = '2026-11-20T09:00:00.000Z';
 const PAPER = { yellow: '#FFF2B0', green: '#E3EFE8', blue: '#E8F0FB', rose: '#F4E4EF' };
 const BORDER = '#B8B488';
 const TEXT = '#23332D';
+// One custom status next to the built-ins, used only by notes that have no other stored status.
+const REVIEW_STATUS = 'status-review';
+const REVIEW_TOPICS = new Set(['paging', 'version']);
 
 // Document builders (html-bs5 components).
 const node = (tag, children, cls) => ({
@@ -457,6 +460,7 @@ const apiCards = [
       y: 400,
       color: PAPER.blue,
       owner: 'ta-p2-api',
+      status: REVIEW_TOPICS.has(key) ? REVIEW_STATUS : undefined,
       body: [h(2, 'Ví dụ'), ul(items)],
     }),
   ),
@@ -600,6 +604,16 @@ let project = {
         'Mở note “Thử nhanh” trong “Chưa xếp lịch” để bắt đầu. Mỗi khung nhóm ngoài cùng trên Note Board là một chip nhóm. Ví dụ đầy đủ: lịch theo ngày, trạng thái, bình luận, nhóm từ khung nhóm trên board, board con có Mind Map và nhóm lồng nhau.',
     },
     'card-atlas:groups': { groups },
+    'card-atlas:statuses': {
+      items: [
+        { id: 'new', color: 'blue' },
+        { id: 'in-progress', color: 'amber' },
+        { id: 'done', color: 'green' },
+        { id: 'blocked', color: 'red' },
+        { id: 'cancelled', color: 'slate' },
+        { id: REVIEW_STATUS, label: 'Review', color: 'violet' },
+      ],
+    },
   },
 };
 

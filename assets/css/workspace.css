@@ -354,6 +354,238 @@
 .group-members input {
   width: auto;
 }
+/* Status list editor: one wrapping row per status; the chip colours come from the status tokens. */
+#modal:has(.status-editor) {
+  overflow: hidden;
+}
+#modal:has(.status-editor) .modal-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  box-sizing: border-box;
+}
+#modal:has(.status-editor) h2,
+#modal:has(.status-editor) .modal-actions {
+  flex: none;
+}
+#modal:has(.status-editor) .modal-body {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.status-editor {
+  display: grid;
+  gap: 12px;
+  min-width: min(560px, 80vw);
+}
+.status-editor-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.status-editor-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.status-editor-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) repeat(3, 32px);
+  gap: 6px 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+@media (max-width: 1100px) {
+  .status-editor-row {
+    grid-template-columns: 120px minmax(0, 1fr) repeat(3, 32px);
+  }
+}
+.status-editor-row .status-editor-name {
+  min-width: 0;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--sketch-radius, 7px);
+  background: var(--surface);
+}
+.status-editor-row .status-editor-name:hover {
+  border-color: var(--pencil-stroke, var(--border));
+}
+.status-editor-row .status-editor-name:focus-visible {
+  border-color: var(--accent);
+}
+/* The colour button is the live status chip: it shows the colour, icon and name together. */
+.status-editor .status-editor-color,
+.status-editor .status-editor-color:hover,
+.status-editor .status-editor-swatch,
+.status-editor .status-editor-swatch:hover {
+  background: var(--swatch);
+  color: var(--swatch-ink);
+}
+.status-editor-color {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong, color-mix(in srgb, var(--ink) 45%, transparent));
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.status-editor-color::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: currentColor;
+  mask: var(--chip-icon) center / contain no-repeat;
+  -webkit-mask: var(--chip-icon) center / contain no-repeat;
+}
+.status-editor-color::after {
+  content: '';
+  width: 0;
+  height: 0;
+  flex: none;
+  border-inline: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+.status-editor-chip-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status-editor-color:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.status-editor-swatches {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+.status-editor-swatch {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--sketch-radius, 7px);
+  box-shadow: inset 0 0 0 1px var(--border-strong, color-mix(in srgb, var(--ink) 45%, transparent));
+}
+.status-editor-swatch:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.status-editor-swatch[aria-checked='true'] {
+  border-color: var(--ink);
+}
+.status-editor-swatch[aria-checked='true']::after {
+  content: '✓';
+  font-weight: 700;
+}
+.status-editor-name[aria-invalid='true'] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.status-editor-usage {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font-size: 12px;
+}
+.status-editor-usage:empty {
+  display: none;
+}
+.status-editor-up,
+.status-editor-down,
+.status-editor-delete {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--sketch-radius, 7px);
+}
+.status-editor-up::before,
+.status-editor-down::before,
+.status-editor-delete::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
+.status-editor-up::before {
+  mask-image: url('../images/icons/move-up.svg');
+  -webkit-mask-image: url('../images/icons/move-up.svg');
+}
+.status-editor-down::before {
+  mask-image: url('../images/icons/move-down.svg');
+  -webkit-mask-image: url('../images/icons/move-down.svg');
+}
+.status-editor-delete::before {
+  mask-image: url('../images/icons/status-delete.svg');
+  -webkit-mask-image: url('../images/icons/status-delete.svg');
+}
+.status-editor-delete[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.status-editor-add {
+  justify-self: start;
+}
+.status-editor :is(button, input, select):focus-visible,
+.status-editor-confirm :is(button, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.status-editor-error:empty {
+  display: none;
+}
+/* The text, not colour alone, carries the error meaning; the border echoes the group-editor notice. */
+.status-editor-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13px;
+}
+.status-editor-confirm {
+  display: grid;
+  gap: 10px;
+  min-width: min(420px, 80vw);
+}
+.status-editor-confirm p {
+  margin: 0;
+}
+.status-editor-replacement {
+  display: grid;
+  gap: 4px;
+}
+.status-editor-replacement label {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-editor * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 .group-drag-layer {
   position: absolute;
   left: 0;
@@ -1621,29 +1853,69 @@ dialog.detail-panel .editor .editor-actions:has(button[type='submit']) {
   display: none;
 }
 
+/* Colour rules key on data-status-color. The :not([data-status-color]) selectors keep the five
+   built-in ids coloured for elements that only carry the id; drop them once every renderer sets the key. */
+.card-row-status[data-status-color='blue'],
+.card-row-status[data-card-status='new']:not([data-status-color]) {
+  --status-chip-bg: var(--status-blue-bg);
+  --status-chip-ink: var(--status-blue-ink);
+}
+.card-row-status[data-status-color='amber'],
+.card-row-status[data-card-status='in-progress']:not([data-status-color]) {
+  --status-chip-bg: var(--status-amber-bg);
+  --status-chip-ink: var(--status-amber-ink);
+}
+.card-row-status[data-status-color='green'],
+.card-row-status[data-card-status='done']:not([data-status-color]) {
+  --status-chip-bg: var(--status-green-bg);
+  --status-chip-ink: var(--status-green-ink);
+}
+.card-row-status[data-status-color='red'],
+.card-row-status[data-card-status='blocked']:not([data-status-color]) {
+  --status-chip-bg: var(--status-red-bg);
+  --status-chip-ink: var(--status-red-ink);
+}
+.card-row-status[data-status-color='slate'],
+.card-row-status[data-card-status='cancelled']:not([data-status-color]) {
+  --status-chip-bg: var(--status-slate-bg);
+  --status-chip-ink: var(--status-slate-ink);
+}
+.card-row-status[data-status-color='violet'] {
+  --status-chip-bg: var(--status-violet-bg);
+  --status-chip-ink: var(--status-violet-ink);
+}
+.card-row-status[data-status-color='teal'] {
+  --status-chip-bg: var(--status-teal-bg);
+  --status-chip-ink: var(--status-teal-ink);
+}
+.card-row-status[data-status-color='pink'] {
+  --status-chip-bg: var(--status-pink-bg);
+  --status-chip-ink: var(--status-pink-ink);
+}
+.card-row-status[data-status-color='brown'] {
+  --status-chip-bg: var(--status-brown-bg);
+  --status-chip-ink: var(--status-brown-ink);
+}
+.card-row-status[data-status-color='indigo'] {
+  --status-chip-bg: var(--status-indigo-bg);
+  --status-chip-ink: var(--status-indigo-ink);
+}
+.card-row-status[data-status-color] {
+  --status-chip-icon: url('../images/icons/status-custom.svg');
+}
 .card-row-status[data-card-status='new'] {
-  --status-chip-bg: var(--status-new-bg);
-  --status-chip-ink: var(--status-new-ink);
   --status-chip-icon: url('../images/icons/status-new.svg');
 }
 .card-row-status[data-card-status='in-progress'] {
-  --status-chip-bg: var(--status-in-progress-bg);
-  --status-chip-ink: var(--status-in-progress-ink);
   --status-chip-icon: url('../images/icons/status-in-progress.svg');
 }
 .card-row-status[data-card-status='done'] {
-  --status-chip-bg: var(--status-done-bg);
-  --status-chip-ink: var(--status-done-ink);
   --status-chip-icon: url('../images/icons/status-done.svg');
 }
 .card-row-status[data-card-status='blocked'] {
-  --status-chip-bg: var(--status-blocked-bg);
-  --status-chip-ink: var(--status-blocked-ink);
   --status-chip-icon: url('../images/icons/status-blocked.svg');
 }
 .card-row-status[data-card-status='cancelled'] {
-  --status-chip-bg: var(--status-cancelled-bg);
-  --status-chip-ink: var(--status-cancelled-ink);
   --status-chip-icon: url('../images/icons/status-cancelled.svg');
 }
 
@@ -1693,4 +1965,16 @@ dialog.detail-panel .editor .editor-actions:has(button[type='submit']) {
   margin: 4px 0 0 24px;
   font-size: 12px;
   color: var(--muted);
+}
+
+/* Em-sized box, keeps the ellipsis of the row name working. */
+.card-row .name[data-title-icon]::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+  background: var(--title-icon) center / contain no-repeat;
 }
