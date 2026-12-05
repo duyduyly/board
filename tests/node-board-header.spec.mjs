@@ -97,6 +97,8 @@ test.describe('Node board header', () => {
     await summaryBtn(page).click();
     await page.locator('#overview-text').fill('Discarded');
     await page.keyboard.press('Escape');
+    // A dirty draft asks before discarding (E083 Escape guard).
+    await page.locator('#modal [data-choice=discard]').click();
     await expect(editor(page)).not.toBeVisible();
     await expect(summaryBtn(page)).toHaveClass(/is-empty/);
     await expect(summaryBtn(page)).toBeFocused();
