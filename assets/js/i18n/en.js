@@ -475,6 +475,7 @@ export default {
   bulkFormatTextTabHint:
     'Unavailable while several notes are selected. Use the Note tab to format them together.',
   bulkFormatTextHint: 'Applies to the selected notes only; note content is unchanged.',
+  bulkTitleIconNoTitle: 'Picture notes have no title, so no icon is added.',
   bulkFormatApplied: 'Formatted {count} notes.',
   bulkFormatAppliedOne: 'Formatted {count} note.',
   bulkFormatAppliedSkipped: 'Formatted {count} notes, skipped {pinned} pinned.',

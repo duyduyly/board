@@ -21,7 +21,7 @@ export function enableAutoRoutes(project, view, include = () => true) {
       skipped++;
       continue;
     }
-    if (edgeMode(r, view) !== 'auto') {
+    if (config?.modes?.[view] !== 'auto') {
       setEdgeMode(r, view, 'auto');
       changed++;
     }

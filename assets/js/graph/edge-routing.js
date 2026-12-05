@@ -1,7 +1,17 @@
 export const EDGE = 'card-atlas:edge';
 export const routeTypes = ['curved', 'straight', 'orthogonal', 'zigzag'];
 export const edgeRoute = (relation) => relation.extensions?.[EDGE]?.route || 'curved';
-export const edgeMode = (relation, view) => relation.extensions?.[EDGE]?.modes?.[view] || 'manual';
+// Orthogonal relations with no stored mode or stored manual geometry avoid notes by default (derived, never written).
+export function edgeMode(relation, view) {
+  const config = relation.extensions?.[EDGE];
+  if (config?.modes?.[view]) return config.modes[view];
+  const derivedAuto =
+    view !== 'mind' &&
+    edgeRoute(relation) === 'orthogonal' &&
+    !config?.corners?.[view] &&
+    config?.adjustments?.[view] === undefined;
+  return derivedAuto ? 'auto' : 'manual';
+}
 export function setEdgeMode(relation, view, value) {
   relation.extensions ||= {};
   const config = (relation.extensions[EDGE] ||= { route: edgeRoute(relation) });

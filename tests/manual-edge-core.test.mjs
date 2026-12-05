@@ -7,6 +7,8 @@ import {
   initialCorners,
   orthogonalCorners,
   setEdgeCorners,
+  edgeMode,
+  setEdgeMode,
 } from '../assets/js/graph/edge-routing.js';
 import { blank, validate, stage, serialize } from '../assets/js/json/validator.js';
 import { ProjectStore, newCard, newRelation } from '../assets/js/store/project-store.js';
@@ -136,4 +138,25 @@ test('independent corners retain orthogonal legs, view-specific reset and pin pr
     () => s.commit((p) => setEdgeCorners(p.relations[0], 'card', initialCorners(a, b, 80))),
     /pinnedCardLocked/,
   );
+});
+
+test('edgeMode defaults to auto only for orthogonal relations without stored mode or manual geometry', () => {
+  const p = blank();
+  p.cards = [newCard({ x: 0, y: 0 }), newCard({ x: 600, y: 0 })];
+  const relation = newRelation(p.cards[0].id, p.cards[1].id);
+  assert.equal(edgeMode(relation, 'card'), 'manual');
+  relation.extensions = { [EDGE]: { route: 'orthogonal' } };
+  assert.equal(edgeMode(relation, 'card'), 'auto');
+  assert.equal(edgeMode(relation, 'mind'), 'manual');
+  setEdgeCorners(relation, 'card', initialCorners({ x: 0, y: 0 }, { x: 600, y: 0 }));
+  assert.equal(edgeMode(relation, 'card'), 'manual');
+  setEdgeOffset(relation, 'card', null);
+  assert.equal(edgeMode(relation, 'card'), 'auto');
+  setEdgeMode(relation, 'card', 'manual');
+  assert.equal(edgeMode(relation, 'card'), 'manual');
+  relation.extensions[EDGE].route = 'curved';
+  delete relation.extensions[EDGE].modes;
+  assert.equal(edgeMode(relation, 'card'), 'manual');
+  p.relations = [relation];
+  assert.equal(stage(serialize(p)).errors.length, 0);
 });

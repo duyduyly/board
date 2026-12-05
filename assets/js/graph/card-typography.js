@@ -1,4 +1,4 @@
-import { setGeometry } from './mind-map.js';
+import { geometry, setGeometry } from './mind-map.js';
 import { isPinned } from './card-metadata.js';
 export const TYPOGRAPHY = 'card-atlas:typography';
 export const textFields = ['title', 'summary', 'type'];
@@ -61,4 +61,20 @@ export function applyUniformStyles(project, profile, view, measure, include = ()
     if (!size) throw new Error('fitOverflow');
     setGeometry(project, card.id, view, 'size', size);
   }
+}
+// Re-measures the unpinned Fit notes of a freshly staged project in one view and writes back
+// only the stored sizes that differ (Mind Map: only notes that already have one); returns how many changed. Notes that cannot fit keep their size.
+export function refitProject(project, view, measure) {
+  let changed = 0;
+  for (const card of project.cards) {
+    if (isPinned(card) || card.extensions?.['card-atlas:appearance']?.sizeMode !== 'fit') continue;
+    if (view === 'mind' && !project.extensions?.['card-atlas:views']?.mindMap?.sizes?.[card.id])
+      continue;
+    const size = measure(card);
+    const current = geometry(project, card, view).size;
+    if (!size || (size.width === current.width && size.height === current.height)) continue;
+    setGeometry(project, card.id, view, 'size', size);
+    changed++;
+  }
+  return changed;
 }

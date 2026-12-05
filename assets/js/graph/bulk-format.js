@@ -6,7 +6,7 @@ import {
   TYPOGRAPHY,
 } from './card-typography.js';
 import { isPinned } from './card-metadata.js';
-import { setGeometry } from './mind-map.js';
+import { setGeometry, nodeStyle } from './mind-map.js';
 import { titleIcon, setTitleIcon, validIconDataUrl } from './title-icon.js';
 import { APPEARANCE, appearance } from '../detail/appearance.js';
 
@@ -25,7 +25,7 @@ import { APPEARANCE, appearance } from '../detail/appearance.js';
  * @typedef {{
  *   backgroundColor: string|null, borderColor: string|null, borderWidth: number|null,
  *   textColor: string|null, fontFamily: string|null, fontSize: Record<TextField, number|null>,
- *   titleIcon: string|null,
+ *   titleIcon: string|null, titleIconNotes: number,
  *   first: { backgroundColor?: string, borderColor?: string, textColor?: string }
  * }} BulkFormatValues
  */
@@ -43,6 +43,9 @@ const fontFamilyOf = (card, field) => textStyle(card, field).fontFamily ?? 'syst
 const fontSizeOf = (card, field) => uniformProfile(card, fieldStyles(card))[field].fontSize;
 const isRange = (value, [min, max]) =>
   typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+
+// Picture notes render no title, so a title icon on them would stay dormant.
+const hasTitle = (card) => !['image', 'image-text'].includes(nodeStyle(card).kind);
 
 const MIXED = Symbol('mixed');
 
@@ -66,6 +69,7 @@ const colorOrNull = (value) => (value === MIXED ? null : (value ?? ''));
 export function bulkFormatValues(cards) {
   const notes = cards.filter((card) => !isPinned(card));
   const [lead] = notes;
+  const titled = notes.filter(hasTitle);
   return {
     backgroundColor: colorOrNull(common(notes, (c) => upper(c.style.backgroundColor))),
     borderColor: colorOrNull(common(notes, (c) => upper(c.style.borderColor))),
@@ -75,7 +79,8 @@ export function bulkFormatValues(cards) {
     fontSize: Object.fromEntries(
       textFields.map((f) => [f, orNull(common(notes, (c) => fontSizeOf(c, f)))]),
     ),
-    titleIcon: colorOrNull(common(notes, (c) => titleIcon(c) ?? '')),
+    titleIcon: titled.length ? colorOrNull(common(titled, (c) => titleIcon(c) ?? '')) : '',
+    titleIconNotes: titled.length,
     first: {
       backgroundColor: upper(lead?.style.backgroundColor),
       borderColor: upper(lead?.style.borderColor),
@@ -172,7 +177,8 @@ function writeFormat(card, patch) {
       changed = refit = true;
     }
   }
-  if ('titleIcon' in patch && setTitleIcon(card, patch.titleIcon)) changed = refit = true;
+  if ('titleIcon' in patch && hasTitle(card) && setTitleIcon(card, patch.titleIcon))
+    changed = refit = true;
   return { changed, refit };
 }
 

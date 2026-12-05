@@ -7,7 +7,7 @@ import {
 } from '../assets/js/graph/bulk-format.js';
 import { TITLE_ICON, titleIcon } from '../assets/js/graph/title-icon.js';
 import { CARD_META } from '../assets/js/graph/card-metadata.js';
-import { geometry } from '../assets/js/graph/mind-map.js';
+import { geometry, NODE } from '../assets/js/graph/mind-map.js';
 import { APPEARANCE } from '../assets/js/detail/appearance.js';
 import { blank } from '../assets/js/json/validator.js';
 import { newCard } from '../assets/js/store/project-store.js';
@@ -89,4 +89,31 @@ test('fitOverflow throws so the caller can discard the clone', () => {
     () => applyBulkFormat(p, ids(p), { titleIcon: PNG }, { view: 'card', measure: () => null }),
     { message: 'fitOverflow' },
   );
+});
+
+const asKind = (card, kind) => {
+  card.extensions = { ...card.extensions, [NODE]: { kind } };
+};
+
+test('values and apply ignore picture notes for the title icon', () => {
+  const p = project();
+  asKind(p.cards[0], 'image');
+  asKind(p.cards[1], 'image-text');
+  give(p.cards[2], PNG);
+  const values = bulkFormatValues(p.cards);
+  assert.equal(values.titleIcon, PNG);
+  assert.equal(values.titleIconNotes, 1);
+  const r = applyBulkFormat(p, ids(p), { titleIcon: SVG, borderWidth: 3 }, opts);
+  assert.equal(r.changed, 3);
+  assert.equal(titleIcon(p.cards[0]), null);
+  assert.equal(titleIcon(p.cards[1]), null);
+  assert.equal(titleIcon(p.cards[2]), SVG);
+});
+
+test('only picture notes selected: no title icon target', () => {
+  const p = project(2);
+  p.cards.forEach((c) => asKind(c, 'image'));
+  const values = bulkFormatValues(p.cards);
+  assert.deepEqual([values.titleIcon, values.titleIconNotes], ['', 0]);
+  assert.equal(applyBulkFormat(p, ids(p), { titleIcon: PNG }, opts).changed, 0);
 });

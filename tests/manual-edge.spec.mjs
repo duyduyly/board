@@ -33,7 +33,12 @@ for (const route of ['curved', 'orthogonal'])
             source: 'a',
             target: 'b',
             label: 'link',
-            extensions: { 'card-atlas:edge': { route } },
+            extensions: {
+              'card-atlas:edge': {
+                route,
+                ...(route === 'orthogonal' ? { modes: { card: 'manual' } } : {}),
+              },
+            },
           },
         ],
       };
@@ -131,7 +136,7 @@ test('independent corner drags detour obstacle with90degree legs and survive exp
         source: 'a',
         target: 'b',
         label: 'link',
-        extensions: { 'card-atlas:edge': { route: 'orthogonal' } },
+        extensions: { 'card-atlas:edge': { route: 'orthogonal', modes: { card: 'manual' } } },
       },
     ],
   };

@@ -165,7 +165,7 @@ export function createBulkFormat({ host, current, onApply }) {
     return wrap;
   }
 
-  function titleIconRow(values) {
+  function titleIconRow(values, snapshotEligible) {
     const initial = values.titleIcon;
     const choose = document.createElement('button');
     choose.type = 'button';
@@ -244,6 +244,10 @@ export function createBulkFormat({ host, current, onApply }) {
     });
     // Stacked row: label, then state + Choose + Remove, with the reset last (like other rows).
     wrap.querySelector('label').htmlFor = choose.id = 'bulk-title-icon-choose';
+    if (values.titleIconNotes === 0) {
+      choose.disabled = remove.disabled = true;
+      none.hidden = false;
+    }
     wrap.append(
       swatch,
       none,
@@ -254,6 +258,13 @@ export function createBulkFormat({ host, current, onApply }) {
       file,
       error,
     );
+    // Also covers a mixed selection: picture notes are skipped, so say so.
+    if (values.titleIconNotes < snapshotEligible) {
+      const note = document.createElement('p');
+      note.className = 'bulk-format-hint';
+      note.textContent = t('bulkTitleIconNoTitle');
+      wrap.append(note);
+    }
     return wrap;
   }
 
@@ -310,7 +321,7 @@ export function createBulkFormat({ host, current, onApply }) {
       hint,
       colorRow('textColor', 'textColor', values),
       fontFamilyRow(values),
-      titleIconRow(values),
+      titleIconRow(values, snapshot.eligible),
       sizeHint,
       sizes,
     );

@@ -468,6 +468,7 @@ export default {
   bulkFormatTextTabHint:
     'Không dùng được khi đang chọn nhiều note. Hãy dùng tab Note để định dạng chung.',
   bulkFormatTextHint: 'Chỉ áp dụng cho note đang chọn; nội dung note không đổi.',
+  bulkTitleIconNoTitle: 'Note ảnh không có tiêu đề nên không gắn biểu tượng.',
   bulkFormatApplied: 'Đã định dạng {count} note.',
   bulkFormatAppliedOne: 'Đã định dạng {count} note.',
   bulkFormatAppliedSkipped: 'Đã định dạng {count} note, bỏ qua {pinned} note đã ghim.',

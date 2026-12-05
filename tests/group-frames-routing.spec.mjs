@@ -186,7 +186,7 @@ test('routing editor persists straight, orthogonal and zigzag with Undo, preserv
   await expect(page.locator('[name=edge-route]')).toBeVisible();
   for (const [route, style] of [
     ['straight', 'straight'],
-    ['orthogonal', 'taxi'],
+    ['orthogonal', 'segments'], // derived auto routing draws explicit segments; manual uses taxi
     ['zigzag', 'segments'],
     ['curved', 'bezier'],
   ]) {

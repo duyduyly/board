@@ -4,7 +4,6 @@ import { applyUniformStyles, TYPOGRAPHY } from '../assets/js/graph/card-typograp
 import { enableAutoRoutes } from '../assets/js/graph/auto-routing.js';
 import { convertMind } from '../assets/js/graph/convert-mind.js';
 import { ownerOf, setOwner } from '../assets/js/graph/card-scope.js';
-import { edgeMode } from '../assets/js/graph/edge-routing.js';
 import { geometry } from '../assets/js/graph/mind-map.js';
 import { newCard, newRelation } from '../assets/js/store/project-store.js';
 import { TIMELINE } from '../assets/js/graph/timeline.js';
@@ -54,8 +53,8 @@ test('enableAutoRoutes only touches relations accepted by the predicate', () => 
   const some = make();
   const result = enableAutoRoutes(some, 'board', (r) => r.id === 'r1');
   assert.equal(result.changed, 1);
-  assert.notEqual(edgeMode(some.relations[0], 'board'), 'auto');
-  assert.equal(edgeMode(some.relations[1], 'board'), 'auto');
+  assert.equal(some.relations[0].extensions['card-atlas:edge'].modes, undefined);
+  assert.equal(some.relations[1].extensions['card-atlas:edge'].modes.board, 'auto');
 });
 
 test('convertMind at the project root leaves owned cards untouched', () => {

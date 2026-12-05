@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Fit on load"
+  },
+  "cards": [
+    {
+      "id": "big",
+      "title": "Large fit title",
+      "summary": "Short summary",
+      "type": "note",
+      "tags": [],
+      "content": "",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 220,
+        "height": 120
+      },
+      "extensions": {
+        "card-atlas:appearance": {
+          "sizeMode": "fit"
+        },
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 72,
+            "fontFamily": "system"
+          }
+        }
+      }
+    },
+    {
+      "id": "fixed",
+      "title": "Large fixed title",
+      "summary": "Short summary",
+      "type": "note",
+      "tags": [],
+      "content": "",
+      "position": {
+        "x": 600,
+        "y": 0
+      },
+      "size": {
+        "width": 220,
+        "height": 120
+      },
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 72,
+            "fontFamily": "system"
+          }
+        }
+      }
+    },
+    {
+      "id": "mfit",
+      "title": "Large mind title",
+      "summary": "Short summary",
+      "type": "note",
+      "tags": [],
+      "content": "",
+      "position": {
+        "x": 0,
+        "y": 400
+      },
+      "size": {
+        "width": 220,
+        "height": 120
+      },
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 72,
+            "fontFamily": "system"
+          }
+        },
+        "card-atlas:appearance": {
+          "sizeMode": "fit"
+        }
+      }
+    },
+    {
+      "id": "mmanual",
+      "title": "Large mind title",
+      "summary": "Short summary",
+      "type": "note",
+      "tags": [],
+      "content": "",
+      "position": {
+        "x": 600,
+        "y": 400
+      },
+      "size": {
+        "width": 220,
+        "height": 120
+      },
+      "extensions": {
+        "card-atlas:typography": {
+          "title": {
+            "fontSize": 72,
+            "fontFamily": "system"
+          }
+        }
+      }
+    }
+  ],
+  "relations": [],
+  "extensions": {
+    "card-atlas:mind-map": {
+      "rootId": "big"
+    },
+    "card-atlas:views": {
+      "mindMap": {
+        "positions": {
+          "big": {
+            "x": 0,
+            "y": 0
+          },
+          "fixed": {
+            "x": 0,
+            "y": 300
+          },
+          "mfit": {
+            "x": 0,
+            "y": 600
+          },
+          "mmanual": {
+            "x": 600,
+            "y": 600
+          }
+        },
+        "sizes": {
+          "big": {
+            "width": 220,
+            "height": 60
+          },
+          "fixed": {
+            "width": 220,
+            "height": 60
+          },
+          "mfit": {
+            "width": 220,
+            "height": 60
+          },
+          "mmanual": {
+            "width": 220,
+            "height": 60
+          }
+        }
+      }
+    }
+  }
+}

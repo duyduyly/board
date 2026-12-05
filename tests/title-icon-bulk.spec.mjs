@@ -31,7 +31,14 @@ const note = (id, x, y, extensions = {}) => ({
 const cards = () => [
   note('a', 50, 50),
   note('b', 320, 50, { [METADATA]: { pinned: true } }),
-  note('c', 590, 50, { [APPEARANCE]: { sizeMode: 'fit' } }),
+  // A large title that nearly fills its lines, so the icon wraps one more word and the fitted size grows.
+  {
+    ...note('c', 590, 50, {
+      [APPEARANCE]: { sizeMode: 'fit' },
+      [TYPOGRAPHY]: { ...SIZES, title: { fontSize: 32 } },
+    }),
+    title: 'Note c title nearly fills',
+  },
   note('e', 50, 300),
 ];
 

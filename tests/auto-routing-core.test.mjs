@@ -84,7 +84,7 @@ test('mode lifecycle keeps manual controls/inactive view, skips pins and is atom
     assert.equal(result.changed, 3);
     assert.equal(result.skipped, 3);
   });
-  assert.equal(edgeMode(s.project.relations[0], 'card'), 'manual');
+  assert.equal(s.project.relations[0].extensions?.[EDGE]?.modes?.card, undefined);
   assert.equal(edgeMode(s.project.relations[3], 'card'), 'auto');
   assert.equal(edgeMode(s.project.relations[3], 'mind'), 'manual');
   const before = serialize(s.project);

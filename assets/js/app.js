@@ -40,7 +40,12 @@ import { selectionLocked } from './graph/card-lock.js';
 import { setTitleIcon } from './graph/title-icon.js';
 import { moveCards } from './graph/move-cards.js';
 import { createCardOverviewEditor } from './ui/card-overview-editor.js';
-import { setOverview, uniformProfile, applyUniformStyles } from './graph/card-typography.js';
+import {
+  setOverview,
+  uniformProfile,
+  applyUniformStyles,
+  refitProject,
+} from './graph/card-typography.js';
 import { createCardDateEditor } from './ui/card-date-editor.js';
 import { createCardComments } from './ui/card-comments.js';
 import { addComment, removeComment } from './graph/card-comments.js';
@@ -3594,7 +3599,17 @@ async function replaceProject(p, adjusted = false) {
   overviewReturn = null;
   scopeViewports.clear();
   timeline.reset();
-  store.replace(p, adjusted);
+  // Stored sizes of Fit notes can be stale (hand-edited or older files); a corrected size counts
+  // as an import adjustment so the project is dirty, but it creates no Undo step.
+  const refitted = ['card', 'mind'].reduce(
+    (sum, view) =>
+      sum +
+      refitProject(p, view, (card) =>
+        measureOverview({ ...card, size: geometry(p, card, view).size }, null, view),
+      ),
+    0,
+  );
+  store.replace(p, adjusted || refitted > 0);
   adapter.setViewport(store.viewport);
   return true;
 }
